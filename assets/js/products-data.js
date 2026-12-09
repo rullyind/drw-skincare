@@ -212,7 +212,7 @@ const PRODUCTS = [
         id: "paket-radiant-acne-repair",
         name: "Paket Radiant Acne Repair",
         category: "Paket Perawatan",
-        image: IMAGE_FOLDER + "Paket Basic RAR.webp",
+        image: IMAGE_FOLDER + "Paket Radiant Acne Repair.png",
         price: 270000,
         rating: 4.9,
         reviews: 1647,
@@ -985,7 +985,170 @@ manfaat: [
         ],
 
     },
+"day-white-cream" : {
+    caraPakai: [
+        "Gunakan setelah mencuci wajah di pagi hari.", 
+        "Oleskan Day Cream secara merata pada wajah dan leher sekitar 15–20 menit sebelum beraktivitas.",
+        "Ratakan hingga menyatu dengan warna kulit.",
+        "Gunakan kembali setiap 2–3 jam, terutama jika banyak beraktivitas di luar ruangan, berkeringat, atau setelah mencuci wajah.",
+    ],
+    manfaat: [
+        "Memberikan perlindungan terhadap sinar UV dan polusi.",
+        "Membantu mengontrol produksi minyak berlebih pada kulit.",
+        "Membantu mencegah timbulnya jerawat baru.",
+        "Membantu menjaga kelembapan kulit sepanjang hari.",
+        "Memberikan efek ringan dan nyaman di kulit.",
+        "Membantu mencerahkan kulit secara bertahap dengan penggunaan rutin.",
+    ],
+    description: [
+        "Krim Siang dengan Hasil Cerah, Natural, dan Siap Beraktivitas",
+        "Day Cream White DRW Skincare merupakan krim siang yang diformulasikan untuk membantu menjaga kelembapan kulit sekaligus memberikan tampilan wajah yang lebih cerah, halus, dan segar. Memiliki foundation berwarna putih (tone-up) yang membantu meratakan tampilan warna kulit sehingga wajah tampak lebih bersih, cerah, dan siap digunakan sebagai dasar makeup.",
+        "Teksturnya lembut, mudah diratakan, tidak terasa berat, serta nyaman digunakan untuk aktivitas sehari-hari. Cocok digunakan sebagai bagian dari rutinitas perawatan kulit di pagi hari.",
+        "Cocok Digunakan Untuk",
+        "Kulit normal.",
+        "Kulit normal cenderung kering.",
+        "Pengguna yang menginginkan tampilan wajah lebih cerah dan glowing.",
+        "Pengguna yang menyukai hasil akhir tone-up dengan foundation berwarna putih.",
+    ],
 
+},
+
+"flawless-bb-cushion" : {
+"caraPakai": [
+    "Bersihkan wajah terlebih dahulu.",
+    "Gunakan rangkaian skincare dan sunscreen DRW Skincare.",
+    "Tekan puff secara perlahan pada cushion hingga produk menempel secukupnya.",
+    "Tepuk-tepuk lembut ke seluruh wajah mulai dari bagian tengah ke arah luar.",
+    "Tambahkan lapisan tipis pada area yang membutuhkan coverage lebih tinggi.",
+    "Gunakan kembali saat touch-up agar makeup tetap segar sepanjang hari.",
+    ],
+"manfaat": [
+    "Memberikan coverage ringan hingga sedang untuk menyamarkan noda dan ketidaksempurnaan kulit.",
+    "Melembapkan kulit dan memberikan efek glowing.",
+    "Membantu meratakan warna kulit wajah.",
+ "Menyamarkan noda hitam, bekas jerawat, dan kemerahan",
+    "Memberikan hasil makeup yang halus (flawless finish).",
+    "Membuat wajah tampak lebih cerah secara natural.",
+    "Tekstur ringan, nyaman dipakai sepanjang hari.",
+    "Membantu mengontrol tampilan wajah agar tidak mudah kusam.",
+    "Mudah diaplikasikan dan menyatu dengan kulit.",
+    "Praktis untuk touch-up kapan saja.",
+    "Cocok digunakan untuk aktivitas sehari-hari maupun acara formal.",
+],
+},
+
+"exfoliating-apple-gel" : {
+    caraPakai: [
+        "Bersihkan wajah terlebih dahulu menggunakan Facial Wash DRW Skincare.",
+        "Ambil secukupnya exfoliating gel dengan ujung jari.",
+        "Oleskan gel secara merata ke seluruh wajah, hindari area mata dan bibir.",
+        "Pijat dengan lembut menggunakan gerakan memutar selama beberapa menit.",
+        "Bilas wajah dengan air bersih hingga bersih.",
+    ],
+    manfaat: [
+        "Mengangkat sel kulit mati secara lembut.",
+        "Membantu meratakan tekstur kulit dan mengurangi tampilan pori-pori.",
+        "Memberikan efek glowing dan membuat wajah tampak lebih segar.",
+        "Meningkatkan serapan produk perawatan berikutnya.",
+    ],
+"description": [
+    "Exfoliating Apple Gel DRW Skincare adalah gel exfoliasi yang diformulasikan khusus untuk membantu mengangkat sel kulit mati, meratakan tekstur kulit, dan memberikan efek glowing.",
+    "Dengan kandungan bahan aktif seperti AHA, BHA, dan ekstrak apel, gel ini bekerja secara efektif untuk membersihkan pori-pori, mengurangi tampilan noda hitam, dan memberikan efek cerah yang alami.",
+    "Cocok untuk semua jenis kulit, terutama bagi mereka yang ingin mendapatkan kulit yang lebih halus dan sehat."
+],
+},
+
+"exfoliating-strawberry-gel" : {
+    caraPakai: [
+        "Bersihkan wajah terlebih dahulu menggunakan Facial Wash DRW Skincare.",
+        "Ambil secukupnya exfoliating gel dengan ujung jari.", 
+        "Oleskan gel secara merata ke seluruh wajah, hindari area mata dan bibir.",
+        "Pijat dengan lembut menggunakan gerakan memutar selama beberapa menit.",
+        "Bilas wajah dengan air bersih hingga bersih.",
+    ],
+    manfaat: [
+        "Mengangkat sel kulit mati secara lembut.",
+        "Membantu meratakan tekstur kulit dan mengurangi tampilan pori-pori.",
+        "Memberikan efek glowing dan membuat wajah tampak lebih segar.",
+        "Meningkatkan serapan produk perawatan berikutnya.",
+    ],
+"description": [
+    "Exfoliating Strawberry Gel DRW Skincare adalah gel exfoliasi yang diformulasikan khusus untuk membantu mengangkat sel kulit mati, meratakan tekstur kulit, dan memberikan efek glowing.",
+    "Dengan kandungan bahan aktif seperti AHA, BHA, dan ekstrak stroberi, gel ini bekerja secara efektif untuk membersihkan pori-pori, mengurangi tampilan noda hitam, dan memberikan efek cerah yang alami.",
+    "Cocok untuk semua jenis kulit, terutama bagi mereka yang ingin mendapatkan kulit yang lebih halus dan sehat."
+],
+},
+
+"paket-radiant-acne-repair" : {
+    caraPakai: [
+"Pada Pagi Hari Cuci wajah menggunakan Facial Wash Oily & Acne",
+"Keringkan wajah dengan handuk bersih",
+"Oleskan Sunscreen Oily & Acne secara merata pada wajah dan leher sekitar 15–20 menit sebelum beraktivitas di luar ruangan",
+],
+    caraPakai : [
+"Pada Malam Hari",
+"Bersihkan wajah menggunakan Facial Wash Oily & Acne",
+"Keringkan wajah hingga bersih",
+"Oleskan Cream Malam Radiant Acne Repair secara tipis dan merata pada wajah, hindari area mata dan bibir",
+],
+
+"manfaat": [
+    "Membantu mengontrol produksi minyak berlebih pada kulit.",
+    "Membantu mencegah timbulnya jerawat baru.",
+    "Membantu merawat kulit yang berjerawat dan beruntusan.",
+    "Membantu membersihkan wajah dari minyak, debu, dan sisa kotoran.",
+    "Membantu menjaga kulit tetap bersih dan segar.",
+    "Membantu mengurangi tampilan minyak berlebih pada wajah.",
+    "Membantu menjaga kelembapan kulit agar tetap nyaman.",
+    "Membantu membuat kulit tampak lebih halus dan terawat.",
+    "Membantu menjaga kulit dari paparan sinar matahari dengan penggunaan sunscreen pada pagi hari.",
+    "Cocok digunakan sebagai perawatan harian untuk kulit berminyak dan rentan berjerawat.",
+],
+"description": [
+    "Paket Radiant Acne Repair DRW Skincare adalah rangkaian perawatan kulit yang dirancang khusus untuk membantu mengontrol minyak berlebih, mencegah jerawat, dan merawat kulit yang rentan berjerawat.",
+    "Dengan kombinasi produk seperti Facial Wash Oily & Acne, Cream Malam Radiant Acne Repair, dan Sunscreen Oily & Acne, paket ini bekerja secara efektif untuk membersihkan kulit, menjaga kelembapan, dan memberikan perlindungan dari sinar UV.",
+    "Cocok untuk digunakan setiap hari sebagai bagian dari rutinitas perawatan kulit bagi mereka yang memiliki kulit berminyak dan rentan berjerawat.",
+],
+},
+
+"paket-radiant-bright-ultimate" : {
+caraPakai: [
+"Pada Pagi hari Cuci wajah menggunakan Facial Wash Oily Acne",
+"Keringkan wajah dengan handuk bersih",
+"Oleskan Sunscreen Oily Acne secara merata pada wajah dan leher",
+"Gunakan kembali sunscreen bila beraktivitas di luar ruangan dalam waktu lama",
+"yaitu dengan Cara Mengulang Mengoleskan Lagi Sunscreen ke Wajah setiap 2 Jam atau 3 Jam Sekalli",
+
+"Pada Malam Hari Cuci Wajah dengan menggunakan Facial Wash Oily Acne",
+"Kemudian Keringkan wajah",
+"Jika Wajah sudah kering, Oleskan Cream Malam Radiant Bright Ultimate secara tipis dan merata pada wajah",
+"Disarankan mengoleskan Cream Malam Setipis Mungkin, sangat tidak dianjurkan mengoleskan Cream Malam dengan tebal pada Wajah.",
+],
+
+"manfaat": [
+    "Membantu Mencerahkan Wajah yang Kusam dan Gelap",
+    "Membantu Meratakan Warna kulit",
+    "Membantu menjaga kelembapan kulit sehingga terasa lebih lembut.",
+    "Membantu mengurangi produksi minyak berlebih pada kulit berminyak.",
+    "Membantu menjaga kulit tetap bersih dari debu, minyak, dan sisa makeup.",
+    "Membantu melindungi kulit dari paparan sinar UVA & UVB yang dapat memicu munculnya flek baru",
+    "Menjadikan kulit tampak lebih sehat, bersih,  Putihj dan Cerah alami."
+],
+
+"description": [
+    "Solusi Perawatan wajah untuk Wajah Kusam dan berminyak",
+    "Paket Radiant Bright Ultimate DRW Skincare merupakan rangkaian perawatan harian yang diformulasikan untuk membantu mencerahkan Wajah yang Sulit Cerah, warna kulit tidak merata, dan kulit terlihat selalu kusam. Dengan penggunaan secara rutin dan disertai perlindungan dari sinar matahari, kulit tampak lebih cerah, halus, dan sehat.",
+   "Paket Ini Cocok Digunakan Untuk :",
+    "Mencerahkan Wajah Kusam.",
+    "Menghilangkan Bekas jerawat",
+    "Menghilangkan Flek Ringan",
+    "Meratakan Warna kulit.",
+    "Melindungi Kulit dari Sinar UV .",
+    "Melembutkan dan Menjaga Kulit wajah tidak kusam lagi",
+],
+
+
+},
 }
 
 /* =====================================================
