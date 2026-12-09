@@ -172,7 +172,7 @@ const PRODUCTS = [
         id: "day-white-cream",
         name: "Day White Cream",
         category: "Cream Siang",
-        image: IMAGE_FOLDER + "Day White Cream.webp",
+        image: IMAGE_FOLDER + "Day Cream White.webp",
         price: 100000,
         rating: 4.8,
         reviews: 1247,
