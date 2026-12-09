@@ -300,7 +300,7 @@ body {
         id="raraWaMessage"
         onclick="raraOpenWhatsApp()"
     >
-        💬 Order atau Konsultasi? Klik WhatsApp
+        Order atau Konsultasi? Klik WhatsApp
     </div>
 
     <!-- BUTTON -->
@@ -453,7 +453,7 @@ raraWaMessage.addEventListener(
 </style>
 
 <div id="drwMusicLabel">
-    🎵 Putar Musik
+    ðŸŽµ Putar Musik
 </div>
 
 <button
@@ -461,7 +461,7 @@ raraWaMessage.addEventListener(
     type="button"
     aria-label="Putar musik"
     title="Putar musik DRW Skincare">
-    🎵
+    ðŸŽµ
 </button>
 
 <script>
@@ -492,12 +492,12 @@ raraWaMessage.addEventListener(
     // ================================
     function updateButton() {
         if (music.paused) {
-            button.textContent = "🎵";
+            button.textContent = "ðŸŽµ";
             button.classList.remove("playing");
             button.setAttribute("aria-label", "Putar musik");
             button.title = "Putar musik DRW Skincare";
         } else {
-            button.textContent = "🔊";
+            button.textContent = "ðŸ”Š";
             button.classList.add("playing");
             button.setAttribute("aria-label", "Matikan musik");
             button.title = "Matikan musik DRW Skincare";
@@ -1459,858 +1459,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <footer class="products-footer">
 
-        Â© 2026 DRW Skincare.
+        Ã‚Â© 2026 DRW Skincare.
         All Rights Reserved.
 
     </footer>
 
 </div>
-
-
-
-<script>
-/* =========================================
-   DRW SKINCARE â€” PRODUCT DATABASE 2026
-   Nama & harga: daftar harga 2026 (kolom Umum)
-   Foto: dicocokkan berdasarkan nama produk/asset yang tersedia
-========================================= */
-window.DRW_PRODUCTS = [
-    {
-        "id": "3-in-1-exfoliating-gel-100-ml",
-        "name": "3 in 1 Exfoliating Gel 100 ml",
-        "category": "Paket Perawatan Wajah",
-        "price": 130000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "acne-cream-3",
-        "name": "Acne Cream 3",
-        "category": "Cream Malam",
-        "price": 100000,
-        "image": "assets/images/products/Cream Malam/Acne Cream 3/Acne Cream 3.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "bamboo-charcoal-soap-premium",
-        "name": "Bamboo Charcoal Soap Premium",
-        "category": "Facial Wash",
-        "price": 55000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "bb-cream-air-cushion-shade-ivory",
-        "name": "BB Cream Air Cushion Shade Ivory",
-        "category": "Cream Malam",
-        "price": 125000,
-        "image": "assets/images/products/Bedak/BB Cream Air Cushion Shade Ivory TO.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "beauty-dna-salmon-spray",
-        "name": "Beauty DNA Salmon Spray",
-        "category": "Serum",
-        "price": 90000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "breast-cream",
-        "name": "Breast Cream",
-        "category": "Cream Malam",
-        "price": 130000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "brightening-cream",
-        "name": "Brightening Cream",
-        "category": "Cream Malam",
-        "price": 100000,
-        "image": "assets/images/products/Cream Malam/Brightening Cream/Brightening Cream.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "brightening-peel-off-mask-with-charcoal-60-ml",
-        "name": "Brightening Peel Off Mask with Charcoal 60 ml",
-        "category": "Paket Perawatan Wajah",
-        "price": 110000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "cleansing-milk-with-green-tea-110-ml",
-        "name": "Cleansing Milk With Green Tea 110 ml",
-        "category": "Facial Wash",
-        "price": 80000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "cleansing-milk-with-green-tea-63-ml",
-        "name": "Cleansing Milk With Green Tea 63 ml",
-        "category": "Facial Wash",
-        "price": 65000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "compact-powder-natural-whitening",
-        "name": "Compact Powder Natural Whitening",
-        "category": "Make Up & Riasan",
-        "price": 100000,
-        "image": "assets/images/products/Bedak/Daily Compact Powder Natural Whitening Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "coolbright-deo-herba",
-        "name": "Coolbright Deo Herba",
-        "category": "Body Care",
-        "price": 85000,
-        "image": "assets/images/products/deodorant/Coolbright Deo Herba.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "coolbright-deo-herba-strong",
-        "name": "Coolbright Deo Herba Strong",
-        "category": "Body Care",
-        "price": 90000,
-        "image": "assets/images/products/deodorant/Coolbright Deo Herba trong.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "daily-ceramoist-hydra-gel",
-        "name": "Daily Ceramoist Hydra Gel",
-        "category": "Paket Perawatan Wajah",
-        "price": 120000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "daily-compact-powder-beige",
-        "name": "Daily Compact Powder Beige",
-        "category": "Make Up & Riasan",
-        "price": 100000,
-        "image": "assets/images/products/Bedak/Daily Compact Powder Natural Whitening Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "daily-compact-powder-natural",
-        "name": "Daily Compact Powder Natural",
-        "category": "Make Up & Riasan",
-        "price": 100000,
-        "image": "assets/images/products/Bedak/Daily Compact Powder Natural Whitening Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "daily-compact-powder-pink",
-        "name": "Daily Compact Powder Pink",
-        "category": "Make Up & Riasan",
-        "price": 100000,
-        "image": "assets/images/products/Bedak/Daily Compact Powder Natural Whitening Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "day-acne-cream-1",
-        "name": "Day Acne Cream 1",
-        "category": "Cream Siang",
-        "price": 100000,
-        "image": "assets/images/products/Cream Siang/Day Cream Acne 1/Day Cream Acne 1 TO.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "day-acne-cream-2",
-        "name": "Day Acne Cream 2",
-        "category": "Cream Siang",
-        "price": 100000,
-        "image": "assets/images/products/Cream Siang/Day Cream Acne 1/Day Cream Acne 1 TO.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "day-body-foundation-premium",
-        "name": "Day Body Foundation Premium",
-        "category": "Body Care",
-        "price": 80000,
-        "image": "assets/images/products/Lotion/day body foundation premium.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "day-body-lotion-premium-110-ml",
-        "name": "Day Body Lotion Premium 110 ml",
-        "category": "Body Care",
-        "price": 80000,
-        "image": "assets/images/products/Lotion/day body lotion Premium Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "day-pink-cream",
-        "name": "Day Pink Cream",
-        "category": "Cream Siang",
-        "price": 100000,
-        "image": "assets/images/products/Cream Siang/Day Cream Pink/Day Cream Pink TO.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "day-white-cream",
-        "name": "Day White Cream",
-        "category": "Cream Siang",
-        "price": 100000,
-        "image": "assets/images/products/Cream Siang/Day Cream White/11.-Day-White-Cream-scaled.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "dna-salmon-extra-marine-collagen-and-hyaluronic-acid-30-ml",
-        "name": "DNA Salmon Extra Marine Collagen and Hyaluronic Acid 30 ml",
-        "category": "Serum",
-        "price": 155000,
-        "image": "assets/images/products/Serum/serum DNA Salmond/drwskincare_drwskincare_serum_wajah_dna_salmon_with_extra_marine_collagen_-_hyaluronic_acid_full03_31dcbd7d.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "drw-kapsul-gemuk-badan-isi-60",
-        "name": "DRW Kapsul Gemuk Badan isi 60",
-        "category": "Paket Perawatan Wajah",
-        "price": 225000,
-        "image": "assets/images/products/Suplemen/Drw Kapsul Gemuk Badan Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "drw-slimming-capsule-isi-60",
-        "name": "DRW Slimming Capsule isi 60",
-        "category": "Paket Perawatan Wajah",
-        "price": 225000,
-        "image": "assets/images/products/Suplemen/DRW Slimming Capsule Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "exfoliating-apple-gel",
-        "name": "Exfoliating Apple Gel",
-        "category": "Paket Perawatan Wajah",
-        "price": 100000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "exfoliating-strawberry-gel",
-        "name": "Exfoliating Strawberry Gel",
-        "category": "Paket Perawatan Wajah",
-        "price": 100000,
-        "image": "assets/images/products/Exfoliating/Peeling Gel Strawberry.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "face-mist-centella-asiatica",
-        "name": "Face Mist Centella Asiatica",
-        "category": "Toner",
-        "price": 75000,
-        "image": "assets/images/products/Facemist/face mist centella asiatica.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "facial-wash-for-normal-skin-110-ml",
-        "name": "Facial Wash For Normal Skin 110 ml",
-        "category": "Facial Wash",
-        "price": 100000,
-        "image": "assets/images/products/Facial wash/Facial Wash Normal Skin/Facial Wash Normal Skin 110 ml 2.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "facial-wash-for-normal-skin-63-ml",
-        "name": "Facial Wash For Normal Skin 63 ml",
-        "category": "Facial Wash",
-        "price": 80000,
-        "image": "assets/images/products/Facial wash/Facial Wash Normal Skin/Facial Wash Normal Skin 110 ml 2.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "facial-wash-oily-acne-110-ml",
-        "name": "Facial Wash Oily Acne 110 ml",
-        "category": "Facial Wash",
-        "price": 105000,
-        "image": "assets/images/products/Facial wash/Facial Wash Oily & Acne/Facial Wash Oily & Acne 110 ml TO.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "facial-wash-oily-acne-63-ml",
-        "name": "Facial Wash Oily Acne 63 ml",
-        "category": "Facial Wash",
-        "price": 85000,
-        "image": "assets/images/products/Facial wash/Facial Wash Oily & Acne/Facial Wash Oily & Acne 110 ml TO.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "facial-wash-pink-brightening-110-ml",
-        "name": "Facial Wash Pink Brightening 110 ml",
-        "category": "Facial Wash",
-        "price": 100000,
-        "image": "assets/images/products/Facial wash/Facial Wash Brightening Pink/Facial Wash Brightening Pink 110 ml.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "facial-wash-pink-brightening-63-ml",
-        "name": "Facial Wash Pink Brightening 63 ml",
-        "category": "Facial Wash",
-        "price": 80000,
-        "image": "assets/images/products/Facial wash/Facial Wash Brightening Pink/Facial Wash Brightening Pink 110 ml.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "facial-wash-tea-tree-oil-110-ml",
-        "name": "Facial Wash Tea Tree Oil 110 ml",
-        "category": "Facial Wash",
-        "price": 100000,
-        "image": "assets/images/products/Facial wash/Facial Wash For Men/facial wash tea tree oil men 2.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "facial-wash-tea-tree-oil-63-ml",
-        "name": "Facial Wash Tea Tree Oil 63 ml",
-        "category": "Facial Wash",
-        "price": 80000,
-        "image": "assets/images/products/Facial wash/Facial Wash For Men/facial wash tea tree oil men 2.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "firming-body-cream-pink",
-        "name": "Firming Body Cream Pink",
-        "category": "Cream Malam",
-        "price": 100000,
-        "image": "assets/images/products/Perawatan Badan/57.-Firming-Body-Cream-Green-scaled.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "flawless-bb-cushion",
-        "name": "Flawless BB Cushion",
-        "category": "Make Up & Riasan",
-        "price": 125000,
-        "image": "assets/images/products/Bedak/Flawless BB Cushion Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "green-tea-face-mask-premium",
-        "name": "Green Tea Face Mask Premium",
-        "category": "Paket Perawatan Wajah",
-        "price": 75000,
-        "image": "assets/images/products/Masker/Masker Green Tea.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "hair-serum-premium",
-        "name": "Hair Serum Premium",
-        "category": "Serum",
-        "price": 120000,
-        "image": "assets/images/products/Serum/Serum Bulu Mata/hair serum.jfif",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "hair-tonic-normal-220-ml",
-        "name": "Hair Tonic Normal 220 ml",
-        "category": "Hair Care",
-        "price": 120000,
-        "image": "assets/images/products/Perawatan Rambut/Hair Tonic Normal.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "hb-dosting-75-gram",
-        "name": "HB Dosting 75 gram",
-        "category": "Paket Perawatan Wajah",
-        "price": 120000,
-        "image": "assets/images/products/HB Dosting/hb dosting Rara Drw skincare 2.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "kojic-acid-milk-soap",
-        "name": "Kojic Acid Milk Soap",
-        "category": "Facial Wash",
-        "price": 80000,
-        "image": "assets/images/products/Perawatan Badan/kojic/kojic acid milk soap.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "lipgloss-beauty-gold",
-        "name": "Lipgloss Beauty Gold",
-        "category": "Make Up & Riasan",
-        "price": 100000,
-        "image": "assets/images/products/Lips/Lipgloss Beauty Gold.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "lipgloss-beauty-gold-vit-e",
-        "name": "Lipgloss Beauty Gold + Vit E",
-        "category": "Make Up & Riasan",
-        "price": 110000,
-        "image": "assets/images/products/Lips/Lipgloss Beauty Gold.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "lipgloss-beauty-pink",
-        "name": "Lipgloss Beauty Pink",
-        "category": "Make Up & Riasan",
-        "price": 100000,
-        "image": "assets/images/products/Lips/Lipgloss Beauty Pink.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "lipgloss-beauty-pink-vit-e",
-        "name": "Lipgloss Beauty Pink + Vit E",
-        "category": "Make Up & Riasan",
-        "price": 110000,
-        "image": "assets/images/products/Lips/Lipgloss Beauty Pink.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "lipscare",
-        "name": "Lipscare",
-        "category": "Make Up & Riasan",
-        "price": 135000,
-        "image": "assets/images/products/Lips/lipscare new.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "lulur-brightening-premium",
-        "name": "Lulur Brightening Premium",
-        "category": "Body Care",
-        "price": 100000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "luminous-brightening-vitamin-c-plus-collagen-serum",
-        "name": "Luminous Brightening Vitamin C plus Collagen Serum",
-        "category": "Serum",
-        "price": 120000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "moisturizer-gel-aloe-vera",
-        "name": "Moisturizer Gel Aloe Vera",
-        "category": "Paket Perawatan Wajah",
-        "price": 85000,
-        "image": "assets/images/products/Masker/Moisture Gel Aloevera.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "moisturizer-gel-avocado",
-        "name": "Moisturizer Gel Avocado",
-        "category": "Paket Perawatan Wajah",
-        "price": 85000,
-        "image": "assets/images/products/Masker/Moisture Gel Avocado.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "moisturizer-gel-cucumber-vit-e",
-        "name": "Moisturizer Gel Cucumber Vit E",
-        "category": "Paket Perawatan Wajah",
-        "price": 85000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "rice-face-mask-limpasu",
-        "name": "Rice Face Mask Limpasu",
-        "category": "Paket Perawatan Wajah",
-        "price": 75000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "serum-aha-bha",
-        "name": "Serum AHA BHA",
-        "category": "Serum",
-        "price": 110000,
-        "image": "assets/images/products/Serum/Serum AHA BHA/Serum AHA BHA.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "serum-brightening-glowing",
-        "name": "Serum Brightening Glowing",
-        "category": "Serum",
-        "price": 100000,
-        "image": "assets/images/products/Serum/Serum Brightening Glow/serum brightening glow rara drw skincare 2.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "serum-brightening-with-vit-c-e",
-        "name": "Serum Brightening With Vit C & E",
-        "category": "Serum",
-        "price": 90000,
-        "image": "assets/images/products/Serum/Serum Brightening VIt CE/37.-Serum-Brightening-With-Vit-C-E-2-scaled.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "serum-for-acne-skin",
-        "name": "Serum For Acne Skin",
-        "category": "Serum",
-        "price": 100000,
-        "image": "assets/images/products/Serum/Serum For Acne Skin/1779248778210-1779248778207-foto-0-764e5ea3-497e-4210-ac5c-6a84678b5439.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "serum-retinol",
-        "name": "Serum Retinol",
-        "category": "Serum",
-        "price": 120000,
-        "image": "assets/images/products/Serum/Retinol/Serum Retinol;.jfif",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "silky-soft-face-powder-beige",
-        "name": "Silky Soft Face Powder Beige",
-        "category": "Make Up & Riasan",
-        "price": 100000,
-        "image": "assets/images/products/Bedak/Silky Soft Powder Beige Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "silky-soft-face-powder-ivory",
-        "name": "Silky Soft Face Powder Ivory",
-        "category": "Make Up & Riasan",
-        "price": 100000,
-        "image": "assets/images/products/Bedak/Silky Soft Powder Ivory Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "silky-soft-face-powder-natural",
-        "name": "Silky Soft Face Powder Natural",
-        "category": "Make Up & Riasan",
-        "price": 100000,
-        "image": "assets/images/products/Bedak/Silky Soft Powder Natural Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "snail-cream-anti-aging",
-        "name": "Snail Cream Anti Aging",
-        "category": "Cream Malam",
-        "price": 120000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "strawberry-micellar-water-100-ml",
-        "name": "Strawberry Micellar Water 100 ml",
-        "category": "Paket Perawatan Wajah",
-        "price": 60000,
-        "image": "assets/images/products/Micellar Water/Micellar water 100 ml 2.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "strawberry-micellar-water-63-ml",
-        "name": "Strawberry Micellar Water 63 ml",
-        "category": "Paket Perawatan Wajah",
-        "price": 50000,
-        "image": "assets/images/products/Micellar Water/Micellar water 100 ml 2.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "stretchmark-cream-with-olive-oil",
-        "name": "Stretchmark Cream With Olive Oil",
-        "category": "Cream Malam",
-        "price": 130000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "sulfur-soap-plus-milk",
-        "name": "Sulfur Soap Plus Milk",
-        "category": "Facial Wash",
-        "price": 80000,
-        "image": "assets/images/products/Perawatan Badan/kojic/84.-Sulfur-Soap-Plus-Milk-1-2048x2047.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "sunscreen-glowing",
-        "name": "Sunscreen Glowing",
-        "category": "Cream Siang",
-        "price": 100000,
-        "image": "assets/images/products/Cream Siang/sunscreen glowing/Sunscreen Glowing.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "sunscreen-for-oily-and-acne-new",
-        "name": "Sunscreen For Oily and Acne New",
-        "category": "Cream Siang",
-        "price": 105000,
-        "image": "assets/images/products/Cream Siang/Sunscreen For Men/Sunscreen Oily n Acne for Men.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "sunscreen-natural-glow-for-normal-skin-new-sunscreen-normal-skin-for-men",
-        "name": "Sunscreen Natural Glow For Normal Skin New Sunscreen Normal Skin for Men",
-        "category": "Cream Siang",
-        "price": 100000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "sunscreen-oily-acne-for-men",
-        "name": "Sunscreen Oily Acne For Men",
-        "category": "Cream Siang",
-        "price": 90000,
-        "image": "assets/images/products/Cream Siang/Sunscreen For Men/Sunscreen Oily n Acne for Men.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "toner-honey-premium-110-ml-new",
-        "name": "Toner Honey Premium 110 ml New",
-        "category": "Toner",
-        "price": 90000,
-        "image": "assets/images/products/Toner/Toner Honey/Toner Honey 110 ml 2.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "toner-honey-premium-63-ml",
-        "name": "Toner Honey Premium 63 ml",
-        "category": "Toner",
-        "price": 65000,
-        "image": "assets/images/products/Toner/Toner Honey/Toner Honey 110 ml 2.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "toner-honey-premium-63-ml-new",
-        "name": "Toner Honey Premium 63 ml New",
-        "category": "Toner",
-        "price": 70000,
-        "image": "assets/images/products/Toner/Toner Honey/Toner Honey 110 ml 2.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "toner-lime-premium-110-ml",
-        "name": "Toner Lime Premium 110 ml",
-        "category": "Toner",
-        "price": 80000,
-        "image": "assets/images/products/Toner/Toner Lime/Toner lime 110 ml Rara .jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "toner-lime-premium-110-ml-new",
-        "name": "Toner Lime Premium 110 ml New",
-        "category": "Toner",
-        "price": 90000,
-        "image": "assets/images/products/Toner/Toner Lime/Toner lime 110 ml Rara .jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "toner-lime-premium-63-ml",
-        "name": "Toner Lime Premium 63 ml",
-        "category": "Toner",
-        "price": 65000,
-        "image": "assets/images/products/Toner/Toner Lime/Toner Lime Premium 63 ml .png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-acne-for-men",
-        "name": "Paket Acne For Men",
-        "category": "Paket Perawatan Wajah",
-        "price": 250000,
-        "image": "assets/images/products/Cream Siang/Sunscreen For Men/Sunscreen Oily n Acne for Men.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-acne-micellar-for-men",
-        "name": "Paket Acne Micellar For Men",
-        "category": "Paket Perawatan Wajah",
-        "price": 300000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-body-brightening",
-        "name": "Paket Body Brightening",
-        "category": "Body Care",
-        "price": 330000,
-        "image": "assets/images/products/Paket Body Lotion/Paket Body Lotion Rejuvenation.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-body-lotion-rejuvenation",
-        "name": "Paket Body Lotion Rejuvenation",
-        "category": "Body Care",
-        "price": 395000,
-        "image": "assets/images/products/Paket Body Lotion/Paket Body Lotion Rejuvenation.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-brightening-1",
-        "name": "Paket Brightening 1",
-        "category": "Paket Perawatan Wajah",
-        "price": 260000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-brightening-2",
-        "name": "Paket Brightening 2",
-        "category": "Paket Perawatan Wajah",
-        "price": 260000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-brightening-3",
-        "name": "Paket Brightening 3",
-        "category": "Paket Perawatan Wajah",
-        "price": 260000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-brightening-custom",
-        "name": "Paket Brightening Custom",
-        "category": "Paket Perawatan Wajah",
-        "price": 260000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-brightening-glow-100ml",
-        "name": "Paket Brightening Glow 100ml",
-        "category": "Paket Perawatan Wajah",
-        "price": 300000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-brightening-glow-60-ml",
-        "name": "Paket Brightening Glow 60 ml",
-        "category": "Paket Perawatan Wajah",
-        "price": 290000,
-        "image": "assets/images/products/Paket Ceramois/paket ceramois glowing.jfif",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-brightening-oily-custom",
-        "name": "Paket Brightening Oily Custom",
-        "category": "Paket Perawatan Wajah",
-        "price": 260000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-ceramoist-acne",
-        "name": "Paket Ceramoist Acne",
-        "category": "Paket Perawatan Wajah",
-        "price": 280000,
-        "image": "assets/images/products/Paket Acne Cream 3/paket acne cream 3 drw skincare.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-ceramoist-glowing",
-        "name": "Paket Ceramoist Glowing",
-        "category": "Paket Perawatan Wajah",
-        "price": 280000,
-        "image": "assets/images/products/Paket Ceramois/paket ceramois glowing.jfif",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-custom-for-men",
-        "name": "Paket Custom For Men",
-        "category": "Paket Perawatan Wajah",
-        "price": 250000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-glow-for-men",
-        "name": "Paket Glow For Men",
-        "category": "Paket Perawatan Wajah",
-        "price": 250000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-hemat-radiant-acne-brightening-milk-cleanser",
-        "name": "Paket Hemat Radiant Acne Brightening Milk Cleanser",
-        "category": "Paket Perawatan Wajah",
-        "price": 350000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-hemat-radiant-acne-micellar",
-        "name": "Paket Hemat Radiant Acne Micellar",
-        "category": "Paket Perawatan Wajah",
-        "price": 285000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-lotion-rejuvenation",
-        "name": "Paket Lotion Rejuvenation",
-        "category": "Paket Perawatan Wajah",
-        "price": 255000,
-        "image": "assets/images/products/Paket Body Lotion/Paket Body Lotion Rejuvenation.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-normal-for-men",
-        "name": "Paket Normal For Men",
-        "category": "Paket Perawatan Wajah",
-        "price": 250000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-normal-micellar-for-men",
-        "name": "Paket Normal Micellar For Men",
-        "category": "Paket Perawatan Wajah",
-        "price": 300000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-oily-acne-abha-100-ml",
-        "name": "Paket Oily Acne Abha 100 ml",
-        "category": "Paket Perawatan Wajah",
-        "price": 300000,
-        "image": "assets/images/products/Paket Oily Acne ABHA/Paket Oily Acne ABHA.jfif",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-oily-acne-abha-3",
-        "name": "Paket Oily Acne Abha 3",
-        "category": "Paket Perawatan Wajah",
-        "price": 275000,
-        "image": "assets/images/products/Paket Oily Acne ABHA/Paket Oily Acne ABHA.jfif",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-oily-acne-abha-60ml",
-        "name": "Paket Oily Acne Abha 60ml",
-        "category": "Paket Perawatan Wajah",
-        "price": 290000,
-        "image": "assets/images/products/Paket Oily Acne ABHA/Paket Oily Acne ABHA.jfif",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-radiant-acne",
-        "name": "Paket Radiant Acne",
-        "category": "Paket Perawatan Wajah",
-        "price": 270000,
-        "image": "assets/images/products/Paket Radiant Acne Repair/Paket Basic RAR 2.jpg",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-radiant-brightening",
-        "name": "Paket Radiant Brightening",
-        "category": "Paket Perawatan Wajah",
-        "price": 270000,
-        "image": "assets/images/products/Paket Radiant Brigh Ultimate/Paket Radiant Bright Ultimate Acne Rara Drw Skincare.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    },
-    {
-        "id": "paket-radiant-brightening-flek",
-        "name": "Paket Radiant Brightening Flek",
-        "category": "Paket Perawatan Wajah",
-        "price": 270000,
-        "image": "assets/images/products/placeholder.png",
-        "description": "Produk DRW Skincare untuk melengkapi rutinitas perawatan dan kecantikan sehari-hari."
-    }
-]
-;
-
-</script>
+<script src="assets/js/products-data.js"></script>
 
 <script>
 
@@ -2403,6 +1558,39 @@ document.addEventListener(
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#039;");
+        }
+
+
+        /* =========================================
+           RATING PRODUK DARI DATABASE BERSAMA
+        ========================================== */
+
+        function renderProductRating(product) {
+
+            const rating = Number(product.rating);
+            const reviews = Number(product.reviews);
+
+            if (
+                !Number.isFinite(rating) ||
+                rating <= 0 ||
+                !Number.isFinite(reviews) ||
+                reviews < 0
+            ) {
+                return "";
+            }
+
+            const safeRating = Math.min(5, rating);
+
+            return `
+                <div class="product-rating" aria-label="Rating ${safeRating.toFixed(1)} dari 5, ${reviews} review">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <span>${safeRating.toFixed(1)} (${reviews})</span>
+                </div>
+            `;
         }
 
 
@@ -2554,20 +1742,7 @@ document.addEventListener(
                             </h3>
 
 
-                            <div class="product-rating">
-
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-
-                                <span>
-                                    ${product.rating || 4.9}
-                                    (${product.reviews || 128})
-                                </span>
-
-                            </div>
+                            ${renderProductRating(product)}
 
 
                             <div class="product-price">
@@ -2894,12 +2069,7 @@ document.addEventListener(
 </script>
 
 
-    <!-- =========================================================
-         DRW SKINCARE â€” FINAL SCRIPT ORDER
-    ========================================================== -->
-
-  
-    <!-- =====================================================
+<!-- =====================================================
      FLOATING — LIHAT SEMUA PRODUK
      MUNCUL SETIAP 25 DETIK
 ====================================================== -->
@@ -3105,24 +2275,6 @@ document.addEventListener(
 
 @media (max-width: 600px) {
 
-.breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    font-size: 13px;
-    color: #9d7890;
-    margin-bottom: 28px;
-    margin-left: 100px;}
-
-.products-eyebrow {
-    display:contents;
-    font-size: 14px;    
-    margin-bottom: 10px;
-    line-height: 1.2;
-letter-spacing: normal;
-}
-
     .floating-product-wrapper {
 
         right: 14px;
@@ -3154,10 +2306,55 @@ letter-spacing: normal;
 }
 </style>
 
+
+<script>
+/* =====================================================
+   TULISAN MUNCUL SETIAP 25 DETIK
+====================================================== */
+
+(function () {
+
+    const button =
+        document.querySelector(
+            '.floating-product-wrapper'
+        );
+
+    if (!button) return;
+
+
+    function showProductLabel() {
+
+        /* tampilkan tulisan */
+        button.classList.add('show-label');
+
+
+        /* sembunyikan setelah 5 detik */
+        setTimeout(function () {
+
+            button.classList.remove(
+                'show-label'
+            );
+
+        }, 5000);
+
+    }
+
+
+    /* Muncul pertama kali setelah 25 detik */
+    setTimeout(function () {
+
+        showProductLabel();
+
+        /* kemudian setiap 25 detik */
+        setInterval(
+            showProductLabel,
+            25000
+        );
+
+    }, 25000);
+
+})();
 </script>
-   <script src="assets/js/products-data.js"></script>
-
-
 </body>
 
 </html>
