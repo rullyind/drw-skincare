@@ -259,6 +259,18 @@ const PRODUCTS = [
     },
 
     {
+        id: "silky-soft-face-powder-ivory",
+        name: "Silky Soft Face Powder Ivory",
+        category: "Make up & Riasan",
+        image: IMAGE_FOLDER + "Silky Soft Powder Ivory Rara Drw Skincare 2.jpg",
+        price: 100000,
+        badge: "Bedak Tabur",
+        rating: 4.8,
+        reviews: 1331,
+    },
+
+
+    {
         id: "sunscreen-glowing",
         name: "Sunscreen Glowing",
         category: "Cream Siang",
@@ -395,7 +407,7 @@ const PRODUCTS = [
         id: "daily-ceramoist-hydra-gel",
         name: "Daily Ceramoist Hydra Gel",
         category: "Perawatan Wajah",
-        image: IMAGE_FOLDER + "Daily Ceramoist.webp",
+        image: IMAGE_FOLDER + "Daily Ceramoist Hydra Gel.png",
         price: 120000,
         badge: "Pelembab & Nutrisi",
         rating: 4.8,
@@ -428,8 +440,12 @@ const PRODUCTS = [
         id: "dna-salmon-extra-marine-collagen-and-hyaluronic-acid-30-ml",
         name: "DNA Salmon Extra Marine Collagen and Hyaluronic Acid 30 ml",
         category: "Serum",
-        image: IMAGE_FOLDER + "drwskincare_drwskincare_serum_wajah_dna_salmon_with_extra_marine_collagen_-_hyaluronic_acid_full03_31dcbd7d.webp",
+        image: IMAGE_FOLDER + "Dna Salmon Extra Marine Collagen and Hyaluronic Acid 30ml.png",
         price: 155000,
+        badge: "Serum",
+        rating: 4.9,
+        reviews: 695,
+
     },
 
     {
@@ -438,6 +454,10 @@ const PRODUCTS = [
         category: "Supplement",
         image: IMAGE_FOLDER + "Drw Kapsul Gemuk Badan Rara Drw Skincare.webp",
         price: 225000,
+        badge: "Suplemen",
+        rating: 4.7,
+        reviews: 496,
+
     },
 
     {
@@ -446,6 +466,10 @@ const PRODUCTS = [
         category: "Supplement",
         image: IMAGE_FOLDER + "DRW Slimming Capsule Rara Drw Skincare.webp",
         price: 225000,
+        badge: "Suplemen",
+        rating: 4.8,
+        reviews: 4734,
+
     },
 
     {
@@ -454,238 +478,266 @@ const PRODUCTS = [
         category: "Perawatan Wajah",
         image: IMAGE_FOLDER + "face mist centella asiatica.webp",
         price: 75000,
-        badge: "Spray"
+        badge: "Spray",
+        rating: 4.7,
+        reviews: 892,
+
     },
 
     {
-        id: "firming-body-cream-green",
-        name: "Firming Body Cream Green",
+        id: "body-firming-cream",
+        name: "Body Firming Cream",
         category: "Body Care",
-        image: IMAGE_FOLDER + "Body Firming Green.webp",
+        image: IMAGE_FOLDER + "Body Firming Green.jpg",
         price: 100000,
-        badge: "Program Diet"
+        badge: "Program Diet",
+        rating: 4.7,
+        reviews: 2034,
+
     },
 
     {
         id: "green-tea-face-mask-premium",
         name: "Green Tea Face Mask Premium",
         category: "Masker",
-        image: IMAGE_FOLDER + "Masker Green Tea.webp",
+        image: IMAGE_FOLDER + "Masker Green Tea.jpg",
         price: 75000,
-    },
+        badge: "Masker",
+        rating: 4.7,
+        reviews: 934,
 
-    {
-        id: "hair-serum-premium",
-        name: "Hair Serum Premium",
-        category: "Hair Care",
-        image: IMAGE_FOLDER + "hair serum.webp",
-        price: 120000,
     },
 
     {
         id: "hair-tonic-normal-220-ml",
         name: "Hair Tonic Normal 220 ml",
         category: "Hair Care",
-        image: IMAGE_FOLDER + "Hair Tonic Normal.webp",
+        image: IMAGE_FOLDER + "Hair Tonic Normal.jpeg",
         price: 120000,
+        badge: "Perawatan Rambut",
+        rating: 4.7,
+        reviews: 411,
+
     },
 
     {
         id: "hb-dosting-75-gram",
         name: "HB Dosting 75 Gram",
         category: "Body Care",
-        image: IMAGE_FOLDER + "hb dosting Rara Drw skincare 2.webp",
+        image: IMAGE_FOLDER + "hb dosting Rara Drw skincare 2.png",
         price: 120000,
-        badge: "Handbody"
+        badge: "Handbody",
+        rating: 4.8,
+        reviews: 834,
+
     },
 
     {
         id: "kojic-acid-milk-soap",
         name: "Kojic Acid Milk Soap",
         category: "Body Care",
-        image: IMAGE_FOLDER + "kojic acid milk soap.webp",
+        image: IMAGE_FOLDER + "Kojic Acid Milk.png",
         price: 80000,
+        badge: "Sabun Mandi",
+        rating: 4.8,
+        reviews: 3934,
+
     },
 
     {
-        id: "lipgloss-beauty-gold",
-        name: "Lipgloss Beauty Gold Vit E",
+        id: "lipgloss-beauty-pink",
+        name: "Lipgloss Beauty Pink Vit E",
         category: "Make up & Riasan",
-        image: IMAGE_FOLDER + "Lipgloss Beauty Gold.webp",
+        image: IMAGE_FOLDER + "Lipgloss Beauty Pink.jpg",
         price: 110000,
-        badge: "Tahan Lama"
+        badge: "Lip Tahan Lama",
+        rating: 4.8,
+        reviews: 2534,
+
     },
 
     {
         id: "lipgloss-beauty-gold-vit-e",
         name: "Lipgloss Beauty Gold Vit E",
         category: "Make up & Riasan",
-        image: IMAGE_FOLDER + "Lipgloss Beauty Pink.webp",
+        image: IMAGE_FOLDER + "Lipgloss Beauty Gold.jpg",
         price: 110000,
+        badge: "Lip Tahan Lama",
+        rating: 4.8,
+        reviews: 2334,
+
     },
 
     {
         id: "lipscare",
         name: "Lipscare",
         category: "Make up & Riasan",
-        image: IMAGE_FOLDER + "lipscare new.webp",
+        image: IMAGE_FOLDER + "lipscare.png",
         price: 135000,
+        badge: "Best Seller Lipstik",
+        rating: 4.9,
+        reviews: 5634,
+
     },
 
     {
         id: "luminous-brightening-vitamin-c-plus-collagen-serum",
         name: "Luminous Brightening Vitamin C Plus Collagen Serum",
         category: "Serum",
-        image: IMAGE_FOLDER + "Serum Luminous.webp",
+        image: IMAGE_FOLDER + "Serum Luminous.jpg",
         price: 120000,
-    },
+        badge: "Serum",
+        rating: 4.8,
+        reviews: 434,
 
-    {
-        id: "moisturizer-gel-aloe-vera",
-        name: "Moisturizer Gel Aloe Vera",
-        category: "Perawatan Wajah",
-        image: IMAGE_FOLDER + "Moisture Gel Aloevera.webp",
-        price: 80000,
-    },
-
-    {
-        id: "moisturizer-gel-avocado",
-        name: "Moisturizer Gel Avocado",
-        category: "Perawatan Wajah",
-        image: IMAGE_FOLDER + "Moisture Gel Avocado.webp",
-        price: 80000,
-        badge: "Pelembab"
-    },
-
-    {
-        id: "moisturizer-gel-cucumber-vit-e",
-        name: "Moisturizer Gel Cucumber Vit E",
-        category: "Perawatan Wajah",
-        image: IMAGE_FOLDER + "Moisture Gel Cucumber.webp",
-        price: 80000,
     },
 
     {
         id: "radiant-glow-platinum",
         name: "Radiant Glow Platinum",
         category: "Cream Malam",
-        image: IMAGE_FOLDER + "Radiant Glow Platinum.webp",
+        image: IMAGE_FOLDER + "Radiant Glow Platinum.gif",
         price: 115000,
+        badge: "Cream Malam",
         rating: 4.9,
-        reviews: 51,
+        reviews: 516,
     },
 
     {
         id: "serum-aha-bha",
         name: "Serum AHA BHA",
         category: "Serum",
-        image: IMAGE_FOLDER + "Serum AHA BHA.webp",
+        image: IMAGE_FOLDER + "Serum AHA BHA.png",
         price: 110000,
-        badge: "Best Seller"
-    },
+        badge: "Serum",
+        rating: 4.9,
+        reviews: 5114,
 
-    {
-        id: "serum-brightening-glowing",
-        name: "Serum Brightening Glowing",
-        category: "Serum",
-        image: IMAGE_FOLDER + "Serum Brightening Glow Rara Drw Skincare.webp",
-        price: 100000,
     },
 
     {
         id: "serum-brightening-with-vit-c-e",
         name: "Serum Brightening With Vit C E",
         category: "Serum",
-        image: IMAGE_FOLDER + "Serum Brightening Vit CE.webp",
+        image: IMAGE_FOLDER + "Serum Brightening Vit CE.jpg",
         price: 100000,
+        badge: "Serum",
+        rating: 4.8,
+        reviews: 3334,
+
     },
 
     {
         id: "serum-for-acne-skin",
         name: "Serum For Acne Skin",
         category: "Serum",
-        image: IMAGE_FOLDER + "Serum for Acne Skin.webp",
-        price: 100000,
+        image: IMAGE_FOLDER + "Serum for Acne Skin.jpg",
+        price: 113000,
+        badge: "Serum",
+        rating: 4.8,
+        reviews: 6334,
     },
 
     {
         id: "serum-retinol",
         name: "Serum Retinol",
         category: "Serum",
-        image: IMAGE_FOLDER + "serum retinol 3.webp",
-        price: 120000,
-    },
-
-    {
-        id: "silky-soft-face-powder-ivory",
-        name: "Silky Soft Face Powder Ivory",
-        category: "Make up & Riasan",
-        image: IMAGE_FOLDER + "Silky Soft Powder Ivory Rara Drw Skincare 2.webp",
-        price: 100000,
+        image: IMAGE_FOLDER + "serum retinol 3.jpg",
+        price: 105000,
+        badge: "Serum",
+        rating: 4.8,
+        reviews: 434,
     },
 
     {
         id: "snail-cream-anti-aging",
         name: "Snail Cream Anti Aging",
         category: "Perawatan Wajah",
-        image: IMAGE_FOLDER + "Snail Cream Anti Aging.webp",
+        image: IMAGE_FOLDER + "Snail Cream Anti Aging.jpg",
         price: 120000,
+        badge: "Anti Aging",
+        rating: 4.9,
+        reviews: 6334,
     },
 
     {
-        id: "strawberry-micellar-water-100-ml",
-        name: "Strawberry Micellar Water 100 ml",
+        id: "bloome-micellar-water-100-ml",
+        name: "Bloome Micellar Water 100 ml",
         category: "Perawatan Wajah",
-        image: IMAGE_FOLDER + "Micellar water 100 ml.webp",
-        price: 60000,
+        image: IMAGE_FOLDER + "Bloome Micellar Water.jpg",
+        price: 90000,
+        badge: "Cleansing",
+        rating: 4.8,
+        reviews: 1934,
     },
 
     {
         id: "stretchmark-cream-with-olive-oil",
         name: "Stretchmark Cream With Olive Oil",
         category: "Body Care",
-        image: IMAGE_FOLDER + "streatchmark.webp",
+        image: IMAGE_FOLDER + "streatchmark.jpg",
         price: 130000,
+        badge: "Perawatan Badan",
+        rating: 4.7,
+        reviews: 318,
     },
 
     {
         id: "sulfur-soap-plus-milk",
         name: "Sulfur Soap Plus Milk",
         category: "Body Care",
-        image: IMAGE_FOLDER + "Sulfur Soap Milk.webp",
+        image: IMAGE_FOLDER + "Sulfur Soap Plus Milk.png",
         price: 80000,
+        badge: "Sabun Mandi",
+        rating: 4.8,
+        reviews: 4933,
     },
 
     {
         id: "toner-honey-premium-110-ml-new",
         name: "Toner Honey Premium 110 ml",
         category: "Toner",
-        image: IMAGE_FOLDER + "Toner Honey 110 ml 2.webp",
+        image: IMAGE_FOLDER + "Toner Honey 110 ml 2.jpg",
         price: 90000,
+        badge: "Toner",
+        rating: 4.9,
+        reviews: 5934,
     },
 
     {
         id: "toner-honey-premium-63-ml",
         name: "Toner Honey Premium 63 ml",
         category: "Toner",
-        image: IMAGE_FOLDER + "Toner Honey 63 ml.webp",
+        image: IMAGE_FOLDER + "Toner Honey 63 ml.jpg",
         price: 70000,
+                badge: "Toner",
+        rating: 4.9,
+        reviews: 2137,
+
     },
 
     {
         id: "toner-lime-premium-110-ml",
         name: "Toner Lime Premium 110 ml",
         category: "Toner",
-        image: IMAGE_FOLDER + "Toner Lime 110 ml TO.webp",
-        price: 70000,
+        image: IMAGE_FOLDER + "Toner Lime 110 ml.jpeg",
+        price: 90000,
+                badge: "Toner",
+        rating: 4.9,
+        reviews: 6234,
+
     },
 
     {
         id: "toner-lime-premium-63-ml",
         name: "Toner Lime Premium 63 ml",
         category: "Toner",
-        image: IMAGE_FOLDER + "Toner Lime Premium 63 ml.webp",
-        price: 90000,
+        image: IMAGE_FOLDER + "Toner Lime Premium 63 ml .png",
+        price: 70000,
+                badge: "Toner",
+        rating: 4.9,
+        reviews: 2934,
+
     },
 
 ];
@@ -1308,6 +1360,44 @@ caraPakai: [
     ],
 },
 
+"silky-soft-face-powder-ivory": {
+    description: [
+"Bedak Tabur Halus untuk Hasil Makeup Natural dan Tahan Lama",
+"Silky Soft Face Powder Ivory DRW Skincare adalah bedak tabur premium dengan tekstur sangat lembut (silky) yang memberikan hasil akhir halus, natural, dan ringan di wajah. Shade Beige cocok digunakan untuk kulit kuning langsat cerah, sehingga membuat tampilan wajah terlihat lebih cerah, Glowing Alami dan Halus",
+"Formula bedak ini membantu menyerap minyak berlebih, menyamarkan tampilan pori-pori, serta membuat riasan lebih tahan lama. Nyaman digunakan setiap hari, baik dengan maupun tanpa makeup",
+    ],
+
+    caraPakai: [
+"Pastikan wajah dalam keadaan bersih dan telah menggunakan skincare serta sunscreen.",
+"Gunakan setelah foundation, BB cream, cushion, atau langsung di atas kulit wajah untuk tampilan natural.",
+"Ambil bedak secukupnya menggunakan puff atau kuas.",
+"Tepuk-tepuk secara lembut dan merata ke seluruh wajah, terutama area T-Zone yang mudah berminyak.",
+"Gunakan kembali saat diperlukan untuk menjaga wajah tetap segar dan bebas kilap",
+"Perbedaan Warna Silky Soft Face Powder DRW Skincare",
+"Pilih shade yang paling sesuai dengan warna kulit Anda agar hasil makeup terlihat lebih natural, halus, dan menyatu dengan kulit.",
+ "Natural",
+"Kulit putih hingga putih cerah",
+"Memberikan tampilan wajah yang cerah alami, fresh, dan tidak berlebihan. Cocok untuk kulit terang agar warna tetap menyatu.",
+"Beige",
+"Kulit kuning langsat hingga sawo matang",
+"Memberikan hasil natural, hangat, dan merata. Sangat cocok untuk warna kulit orang Indonesia karena membuat wajah tampak segar tanpa terlihat abu-abu atau terlalu putih.",
+"Ivory",
+"Kulit kuning langsat cerah hingga light medium",
+"Memberikan efek wajah lebih cerah, glowing alami, dan halus. Cocok bagi yang ingin tampilan sedikit lebih bright namun tetap natural",
+    ],
+
+
+    manfaat: [
+"Membantu mengontrol minyak berlebih pada wajah.",
+"Memberikan hasil akhir yang halus dan lembut.",
+"Menyamarkan tampilan pori-pori dan garis halus.",
+"Membantu mengunci makeup agar lebih tahan lama.",
+"Memberikan tampilan wajah yang natural dan tidak cakey.",
+"Tekstur ringan sehingga nyaman digunakan sepanjang hari.",
+"Cocok digunakan untuk aktivitas sehari-hari maupun acara spesial",
+],
+},
+
 "sunscreen-glowing": {
     "caraPakai": [
         "Pastikan wajah dalam keadaan bersih dan telah menggunakan skincare serta sunscreen.",
@@ -1560,11 +1650,767 @@ description:[
     ],
 },
 
+"daily-ceramoist-hydra-gel": {
+    description: [
+"Daily Ceramoist Hydra Gel DRW Skincare siap digunakan sehari-hari untuk mewujudkan kulit yang lembap dan bernutrisi. Simak panduan pemakaian lengkap dalam artikel ini untuk informasi lebih lanjut.",
+"Daily Ceramoist Hydra Gel menjadi produk skincare terbaru yang dikeluarkan oleh DRW Skincare. Produk ini memiliki kandungan 7x Ceramide yang mampu memperbaiki tekstur kulit. Memiliki fungsi yang hampir sama dengan moisturizer, produk yang satu ini mampu menghidrasi kulit secara optimal.",
+    ],
+    manfaat:[
+"Memiliki kandungan 7x Ceramide, Hyaluronic Acid, dan Niacinamide",
+"Memperbaiki dan memperkuat skin barrier",
+"Melembapkan kulit",
+"Mencerahkan kulit",
+"Menghidrasi kulit kering",
+"Melindungi lapisan kulit",
+"Kandungan ceramide bisa membantu kulit menyerap air dari udara",
+    ],
+
+    caraPakai: [
+"Ambil gel secukupnya",
+"Oleskan pada kulit wajah secara merata",
+"Gunakan pada pagi dan malam hari secara rutin",
+"Produk ini digunakan setelah serum",
+"Bisa digunakan untuk semua jenis kulit",
+"Daily Ceramoist Hydra Gel DRW Skincare ini boleh dikombinasikan dengan produk skincare lainnya. Waktu efektif penggunaan Daily Ceramoist Hydra Gel DRW Skincare ini di pagi dan malam hari. Produk ini juga aman digunakan oleh semua jenis kulit, terlebih kulit kering.",
+    ],
+},
+
+"day-body-foundation-premium": {
+    description: [
+"Day Body Foundation Premium DRW Skincare adalah body lotion premium dengan Foundation Technology yang memberikan efek kulit tampak lebih cerah, halus, dan merata seketika setelah pemakaian. Diperkaya dengan Niacinamide, Moisturizing Agent, UV Filter, dan Foundation Pigment, lotion ini membantu melembapkan kulit sekaligus memberikan tampilan kulit yang lebih cerah dan flawless untuk aktivitas sehari-hari.",
+"Teksturnya lembut, mudah diratakan, cepat meresap, dan memberikan hasil akhir yang tampak natural. Produk ini cocok digunakan saat beraktivitas, menghadiri acara, atau ketika menginginkan tampilan kulit yang lebih cerah secara instan.",
+"Disarankan digunakan pada kulit yang minim atau tidak memiliki bulu halus agar hasil aplikasi terlihat lebih merata dan optimal.",
+"Catatan: Karena mengandung pigmen foundation, hasil tampilan dapat berbeda pada setiap warna kulit. Untuk hasil yang lebih merata, disarankan digunakan pada kulit yang minim atau tidak memiliki bulu halus. Hindari kontak dengan pakaian sebelum produk benar-benar kering.",
+    ],
+
+    caraPakai: [
+"Pastikan kulit dalam keadaan bersih dan kering.",
+"Tuangkan Day Body Foundation Premium DRW Skincare secukupnya ke telapak tangan.",
+"Oleskan tipis dan merata pada area tubuh yang diinginkan, seperti tangan, kaki, atau leher.",
+"Tunggu beberapa saat hingga lotion menyerap dan hasil akhir tampak merata.",
+"Untuk hasil terbaik, gunakan secukupnya dan biarkan produk mengering sebelum mengenakan pakaian.",
+"Tips: Hindari penggunaan berlebihan agar hasil tetap terlihat natural.",
+    ],
+
+manfaat:[
+ "Dengan Kandungan Foundationnya memberikan efek kulit tampak lebih cerah secara instan.",
+ "Membantu menyamarkan tampilan warna kulit yang tidak merata.",
+ "Membuat kulit tampak lebih halus dan mulus.",
+ "Menjaga kelembapan kulit sepanjang hari.",
+ "Membantu melindungi kulit dari paparan sinar UV.",
+ "Memberikan hasil akhir yang tampak natural dan tidak mudah kusam.",
+ "Cocok digunakan sebagai body foundation untuk aktivitas harian maupun acara khusus",
+],
+},
+
+"day-body-lotion-premium-110-ml": {
+    description: [
+"Day Body Lotion Premium DRW Skincare adalah lotion tubuh premium yang diformulasikan untuk membantu menjaga kulit tetap cerah, lembap, halus, dan terlindungi sepanjang hari. Diperkaya dengan Niacinamide, Moisturizing Agent, dan UV Filter, lotion ini membantu merawat kulit dari kekeringan sekaligus melindungi dari paparan sinar matahari yang dapat menyebabkan kulit tampak kusam.",
+"Teksturnya ringan, cepat meresap, tidak lengket, dan nyaman digunakan setiap hari. Cocok untuk pria maupun wanita serta dapat digunakan pada semua jenis kulit.",
+    ],
+
+    caraPakai: [
+"Bersihkan kulit terlebih dahulu, lalu keringkan dengan handuk.",
+"Tuangkan Day Body Lotion Premium DRW Skincare secukupnya ke telapak tangan.",
+"Oleskan secara merata ke seluruh tubuh, terutama pada area yang sering terpapar sinar matahari seperti tangan, kaki, dan leher.",
+"Pijat perlahan hingga lotion meresap sempurna.",
+"Gunakan setiap pagi sebelum beraktivitas. Untuk menjaga kelembapan kulit secara optimal, dapat digunakan kembali setelah mandi atau saat kulit terasa kering",
+],
+
+    manfaat : [
+"Membantu mencerahkan tampilan kulit kusam.",
+"Menjaga kelembapan kulit agar tetap lembut dan kenyal.",
+"Membantu melindungi kulit dari paparan sinar UV.",
+"Membantu menghaluskan tekstur kulit sehingga terasa lebih lembut.",
+"Membantu meratakan tampilan warna kulit.",
+"Menutrisi kulit agar tampak lebih sehat dan bercahaya.",
+"Formula ringan, cepat meresap, dan tidak lengket.",
+"Cocok digunakan sebagai body lotion harian untuk semua jenis kulit.",
+    ],
+
+},
+
+"dna-salmon-extra-marine-collagen-and-hyaluronic-acid-30-ml": {
+    description: [
+"Serum Premium untuk Kulit Tampak Lebih Kenyal, Lembap, dan Glowing",
+"Serum DNA Salmon Extra Marine Collagen & Hyaluronic Acid 30 ml DRW Skincare merupakan serum premium yang diformulasikan dengan perpaduan DNA Salmon Extract, Marine Collagen, dan Hyaluronic Acid untuk membantu menjaga kelembapan kulit, meningkatkan elastisitas, serta membuat kulit tampak lebih halus, kenyal, dan bercahaya.",
+"Dengan tekstur ringan, cepat meresap, dan tidak lengket, serum ini nyaman digunakan setiap pagi dan malam sebagai bagian dari rutinitas perawatan kulit. Penggunaan secara rutin membantu kulit terasa lebih lembut, tampak lebih segar, dan terawat.",
+    ],
+
+    caraPakai: [
+"Cara Pakai Serum DNA Salmon Drw Skincare :",
+"Serum ini hanya Boleh di gunakan pada Malam Hari",
+"Setelah cuci Wajah dengan Facial wash lalu keringkan",
+"Semprotkan toner atau oleskan toner (Jika ada), Jika tidak ada toner boleh langsung Oleskan Serum secara merata di wajah dan Diamkan beberapa saat",
+"Kemudian Lanjutkan dengan pemakaian  Cream Malam DRW Skincare, Oleskan Cream Malam secara tipis dan merata di Seluruh wajah",
+    ],
+
+    manfaat: [
+ "Membantu menjaga kelembapan kulit agar tetap terhidrasi sepanjang hari.",
+ "Membantu membuat kulit terasa lebih kenyal dan elastis.",
+ "Membantu menyamarkan tampilan garis halus dan tanda-tanda penuaan dini.",
+ "Membantu memperbaiki tampilan tekstur kulit sehingga terasa lebih halus.",
+ "Membantu membuat kulit tampak lebih cerah, sehat, dan bercahaya.",
+ "Membantu menyamarkan tampilan bekas jerawat sehingga warna kulit terlihat lebih merata.",
+ "Membantu menjaga skin barrier agar kulit terasa lebih sehat dan nyaman.",
+ "Membantu membuat kulit terasa lebih lembut dan tampak glowing alami.",
+ "Tekstur ringan, cepat meresap, dan nyaman digunakan setiap hari.",
+    ],
+
+},
 
 
+"drw-kapsul-gemuk-badan-isi-60": {
+    description: [
+"DRW Kapsul Gemuk Badan adalah suplemen herbal yang diformulasikan untuk membantu mendukung program peningkatan berat badan bagi Anda yang memiliki tubuh kurus atau sulit menambah berat badan. Dengan kombinasi bahan-bahan herbal pilihan, produk ini membantu meningkatkan nafsu makan, mendukung kesehatan sistem pencernaan, serta membantu penyerapan nutrisi agar kebutuhan gizi tubuh terpenuhi dengan lebih baik. Untuk hasil terbaik, penggunaan suplemen ini sebaiknya disertai pola makan bergizi seimbang dan gaya hidup sehat.",
+"Cocok Untuk :",
+"Pria dan wanita yang memiliki berat badan di bawah ideal.",
+"Orang yang memiliki nafsu makan rendah.",
+"Orang yang mengalami kesulitan menaikkan berat badan meskipun sudah makan cukup.",
+"Program peningkatan berat badan yang dipadukan dengan pola hidup sehat.",
+    ],
+
+    caraPakai: [
+"Minum 2 kapsul, 1 kali sehari, Minum Sebelum Tidur Malam.",
+"Untuk hasil yang optimal, imbangi dengan:",
+"Konsumsi makanan tinggi protein dan bergizi seimbang.",
+"Minum air putih yang cukup.",
+"Istirahat yang cukup.",
+"Berolahraga secara teratur",
+    ],
+
+    manfaat: [
+ "Membantu meningkatkan nafsu makan.",
+ "Membantu mendukung kesehatan saluran pencernaan.",
+ "Membantu mengoptimalkan penyerapan nutrisi dari makanan.",
+ "Membantu program peningkatan berat badan bila disertai pola makan bergizi dan istirahat yang cukup.",
+ "Membantu menjaga stamina dan kebugaran tubuh.",
+ "Terbuat dari kombinasi bahan herbal pilihan",
+    ],
+},
+
+"drw-slimming-capsule-isi-60": {
+    description: [
+"DRW Slimming Capsule adalah suplemen herbal yang dirancang untuk mendukung program pengelolaan berat badan bila digunakan bersama pola makan bergizi seimbang dan aktivitas fisik yang teratur. Produk ini mengandung kombinasi bahan herbal seperti Green Tea, Ginger (Jahe), Chitosan, dan Ekstrak Mulberry, yang umum digunakan untuk membantu metabolisme tubuh dan mendukung program penurunan berat badan",
+"Cocok Untuk :",
+"Pria dan wanita yang ingin menurunkan berat badan.",
+"Membantu mendukung program diet sehat.",
+"Padukan dengan pola hidup aktif, seperti Berolahraga dan pola makan seimbang.",
+"Penggunaan Perlu Diimbangi dengan Diet Lemak dan rendah kalori, olahraga Teratur  serta istirahat yang cukup",
+    ],
+
+    caraPakai: [
+"Cara Minum Kapsul Diet Drw Skincare : ",
+"Minum 2 kapsul, 3 kali sehari  untuk Orang Dewasa atau sesuai petunjuk pada kemasan Drw Skincare",
+"Sebaiknya diminum 30 menit sebelum makan dengan air putih yang cukup.",
+"Selama program diet, perbanyak konsumsi air putih (±2 liter per hari), konsumsi makanan bergizi seimbang, dan lakukan aktivitas fisik secara rutin untuk hasil yang lebih optimal",
+    ],
+
+manfaat: [
+"Membantu mendukung program penurunan berat badan.",
+"Membantu meningkatkan metabolisme tubuh.",
+"Membantu mengontrol nafsu makan sebagai bagian dari program diet.",
+"Membantu proses pembakaran lemak bila disertai olahraga dan pola makan sehat.",
+"Membantu menjaga energi selama menjalani program diet.",
+"Membantu mendukung proses pencernaan yang sehat.",
+"Terbuat dari kombinasi bahan herbal pilihan",
+],
+},
+
+"face-mist-centella-asiatica": {
+    description: [
+"Ingin kulit wajah terasa lebih segar dan riasan wajah terlihat tahan lama? Gunakan Face Mist Centella Asiatica DRW Skincare dong! Penggunaan Face Mist DRW Skincare ini akan membuat riasan wajah tampil lebih maksimal. Untuk informasi selengkapnya, bisa diulas dalam pemaparan berikut.",
+"Face mist DRW Skincare adalah produk setting spray yang praktis. Diperkaya dengan kandungan bahan-bahan yang tidak berbahaya, produk ini aman digunakan semua jenis kulit. Terdapat kandungan oil control, anti penuaan, dan pelembab yang sangat dibutuhkan oleh kulit.",
+    ],
+
+    caraPakai: [
+"Cara penggunaan Face Mist Centella Asiatica DRW Skincare cukup mudah. Semprotkan face mist ini dari jarak kurang dari 15 cm, tunggu hingga mengering, lalu tepuk-tepuk wajah dengan lembut agar cairannya meresap.",
+    ],
+
+    manfaat:[
+"Membantu mengencangkan kulit",
+"Membantu menjadikan kulit lembap",
+"Membuat make up menempel lebih lama",
+"Membantu mengontrol minyak wajah",
+"Memberikan nutrisi ke dalam kulit wajah",
+"Memberikan efek menyegarkan",
+"Menenangkan kulit wajah",
+"Berfungsi sebagai anti penuaan",
+"Berfungsi sebagai antioksidan",
+    ],
+},
+
+"body-firming-cream": {
+    description: [
+"Body Firming Cream DRW Skincare adalah produk skincare yang berguna untuk menghambat penumpukan lemak pada kulit. Produk ini diracik untuk mengatasi kulit kendur di beberapa bagian tubuh. Untuk mengetahui manfaat Body Firming Cream DRW Skincare selengkapnya, simak informasi di bawah ini.",
+"Produk yang satu ini memiliki variasi green atau hijau yang beredar di pasaran. Sudah terdaftar di BPOM dan teruji secara klinis, Body Firming Cream DRW Skincare ampuh mengatasi segala keluhan yang terlibat dengan kulit kendur atau lemak berlebih.",
+    ],
+    caraPakai: [
+"Oleskan Body Firming Cream DRW Skincare secukupnya ke area yang diinginkan",
+"Pijat lembut area yang dioleskan Body Firming Cream DRW Skincare",
+"Bisa digunakan di area lengan atas, perut, paha, pantat, dan di bawah dagu",
+"Ada sensasi hangat ketika digunakan. Fungsinya, untuk mengeluarkan keringat saat beraktivitas",
+    ],
+    manfaat: [
+"Mengencangkan kulit kendur",
+"Menghambat penumpukan lemak",
+"Mengurangi, melenturkan, hingga menghancurkan lemak berlebih",
+"Mencegah selulit",
+"Jika digunakan sebelum olahraga dapat membantu untuk pembentukan otot",
+"Mengecilkan pinggul yang lebar",
+"Mengecilkan perut buncit",
+"Mengecilkan paha yang besar",
+"Mengecilkan double chin",
+"Meredakan nyeri otot",
+"Menghangatkan tubuh",
+"Meningkatkan pembentukan kolagen pada kulit",
+    ],
+},
+
+"green-tea-face-mask-premium": {
+    description:[
+"Jadi salah satu produk favorit, Green Tea Mask DRW Skincare memberikan manfaat dan khasiat yang luar biasa. Manfaat serta kandungan produknya bisa diulas dalam artikel berikut ini. Melalui informasi yang dipaparkan, kamu jadi tahu keunggulan produk Green Tea Mask DRW Skincare.",
+"Ada beberapa langkah dalam merawat kulit, salah satunya adalah dengan menggunakan masker wajah. DRW Skincare menciptakan masker wajah yang tidak hanya mencerahkan saja, namun juga bisa mengatasi keluhan pada kulit.",
+"Masker tersebut bernama Green Tea Mask DRW Skincare. Produk masker yang satu ini banyak diminati oleh pelanggan DRW Skincare. Bahkan untuk perawatan wajah di klinik maupun rumah cantik DRW Skincare, masker ini juga digunakan untuk perawatan .",
+"Green Tea Mask DRW Skincare diracik dengan formula khusus dari dauh teh hijau. Bahan alami ini digunakan untuk menghindari banyaknya kandungan bahan kimia pada masker. Sekaligus untuk memberikan hasil yang lebih optimal pada kulit.",
+    ],
+
+    caraPakai: [
+"Ambil masker sebanyak satu sendok teh",
+"Lalu campurkan dengan air matang secukupnya",
+"Oleskan pada wajah hingga merata",
+"Diamkan selama 30 menit sampai mengering",
+"Bilas masker menggunakan air hingga bersih",
+"Lakukan perawatan ini satu minggu sekali",
+    ],
+
+    manfaat: [
+"Membantu mengatasi kulit berminyak dan berjerawat",
+"Mengurangi minyak berlebih",
+"Melembapkan kulit",
+"Mengencangkan kulit",
+"Mengatasi usia dini",
+"Mengatasi kerutan dan garis halus pada kulit",
+"Mengatasi kemerahan pada kulit wajah",
+"Membantu meremajakan kulit",
+"Vitamin E dan C-nya memiliki kemampuan untuk antioksidan",
+    ],
+},
+
+"hair-tonic-normal-220-ml": {
+    description: [
+"Rambutmu gatal karena banyak ketombe? Jangan khawatir, ada Hair Tonic DRW Skincare yang ampuh atasi rambut berketombe",
+"Hair Tonic DRW Skincare merupakan salah satu produk perawatan rambut yang hanya diformulasikan khusus untuk mengatasi permasalahan pada rambut",
+    ],
+    manfaat: [
+"Memperkuat akar rambut",
+"Merangsang pertumbuhan rambut",
+"Menghilangkan kotoran pada kulit kepala dan rambut",
+"Memperlancar peredaran darah",
+"Melembutkan dan menghaluskan rambut",
+"Membantu mengatasi ketombe berlebihan pada rambut",
+"Membantu merawat kulit kepala yang berketombe",
+    ],
+
+    caraPakai: [
+"Gunakan produk ini di malam hari sebelum tidur. Oleskan pada kulit kepala sambil dipijat dengan ujung jari secara lembut",
+"Untuk hasil yang terbaik, Hair Tonic DRW Skincare baik digunakan dua kali sehari, di pagi dan malam hari",
+"Hair Tonic DRW Skincare juga bisa digunakan saat rambut lembap usai keramas. Semprotkan Hair Tonic DRW Skincare pada rambut kemudian pijat lembut selama 5 menit",
+    ],
+
+},
+
+"hb-dosting-75-gram": {
+    description: [
+"Punya kulit kusam? Atau noda gelap yang ganggu penampilan? Nah, pas banget nih! HB Dosting DRW Skincare hadir sebagai solusi yang efektif",
+"HB Dosting DRW Skincare merupakan salah satu produk keluaran terbaru yang berbentuk body lotion yang berkhasiat untuk mencerahkan kulit kusam dan noda gelap.",
+    ],
+    caraPakai: [
+"Bersihkan dan keringkan kulit sebelum pemakaian.",
+"Tuangkan HB Dosting DRW Skincare secukupnya ke telapak tangan.",
+"Oleskan secara merata ke seluruh tubuh atau area yang ingin dirawat.",
+"Pijat lembut hingga produk meresap sempurna.",
+"Gunakan secara rutin pagi dan malam hari untuk hasil yang lebih optimal. Pada pagi hari, gunakan juga tabir surya untuk membantu melindungi kulit dari paparan sinar matahari.",
+    ],
+
+    manfaat: [
+ "Membantu mencerahkan tampilan kulit kusam.",
+ "Membantu meratakan warna kulit.",
+ "Membantu memudarkan tampilan noda hitam dan bekas pada kulit.",
+ "Menjaga kelembapan kulit agar tetap lembut dan kenyal.",
+ "Membantu melindungi kulit dari paparan radikal bebas dan sinar UV.",
+ "Membantu menjaga elastisitas kulit sehingga tampak lebih sehat.",
+ "Membantu mengurangi tampilan garis-garis halus sebagai bagian dari perawatan kulit.",
+ "Membuat kulit tampak lebih glowing dengan penggunaan rutin",
+
+    ],
+},
+
+"kojic-acid-milk-soap": {
+    caraPakai: [
+"Gunakan 2 kali sehari (pagi & malam) untuk hasil maksimal.",
+"Basahi kulit, lalu usapkan sabun hingga berbusa dan pijat lembut.",
+"Diamkan 1-2 menit agar kandungan meresap, lalu bilas dengan air bersih.",
+"Gunakan pelembap setelahnya agar kulit tetap terhidrasi",
+    ],
+
+    manfaat:[
+"Mencerahkan Kulit Secara Alami ",
+"Kojic Acid membantu menghambat produksi melanin, sehingga kulit tampak lebih cerah dan merata.",
+"Efektif untuk mengurangi hiperpigmentasi, seperti noda hitam, bekas jerawat, dan warna kulit tidak merata.",
+"Melembabkan Kulit ",
+"Kandungan Milk Extract berfungsi sebagai pelembap alami yang menjaga kulit tetap lembut dan kenyal.",
+"Membantu Eksfoliasi Kulit ",
+"Mengangkat sel kulit mati secara lembut, sehingga kulit terlihat lebih segar dan glowing.",
+"Mengatasi Kulit Kusam & Kasar ",
+"Membantu menghaluskan tekstur kulit dan membuatnya lebih sehat bercahaya.",
+"Cocok untuk Kulit Sensitif ",
+"Kandungan susu membantu menenangkan kulit, cocok untuk kulit kering atau sensitif",
+    ],
+},
+
+"sulfur-soap-plus-milk":{
+    description: [
+"Sabun Kojic Sulfur dari DRW Skincare ",
+"memiliki berbagai manfaat untuk kulit",
+"terutama bagi yang memiliki masalah jerawat, minyak berlebih, dan kulit kusam",
+    ],
+caraPakai: [
+"Basahi wajah atau tubuh, lalu usapkan sabun secara merata.",
+"Diamkan selama 1-2 menit agar kandungannya meresap.",
+"Bilas hingga bersih dan keringkan dengan lembut.",
+"Gunakan 2 kali sehari untuk hasil maksimal.",
+"Sabun ini cocok untuk kulit berminyak dan berjerawat",
+],
+    manfaat: [
+"Mengatasi Jerawat & Bruntusan",
+"Kandungan Sulfur bersifat antibakteri dan anti-inflamasi, efektif untuk meredakan jerawat dan mencegah munculnya jerawat baru.",
+"Mencerahkan Kulit ",
+"Kojic Acid dapat membantu memudarkan noda hitam dan bekas jerawat secara bertahap.",
+"Mengatasi Gatal & Infeksi Kulit ",
+"Kojic Acid membantu mengurangi produksi melanin, sehingga kulit tampak lebih cerah dan warna kulit lebih merata.",
+"Mengontrol Minyak Berlebih ",
+"Mengurangi produksi sebum berlebih yang dapat menyumbat pori-pori dan menyebabkan jerawat.",
+"Mengangkat Sel Kulit Mati ",
+"Membantu proses eksfoliasi alami kulit sehingga kulit tampak lebih segar dan halus",
+    ],
+
+},
+
+"lipgloss-beauty-gold": {
+    description:[
+"Bibir Glowing, Lembap, dan Tampak Lebih Fresh",
+"Lip Gloss DRW Skincare hadir untuk memberikan sentuhan akhir yang membuat bibir tampak lebih berkilau, sehat, dan menawan. Dengan tekstur ringan dan nyaman digunakan, lip gloss ini membantu memberikan efek bibir yang lebih lembap, halus, dan tampak penuh secara visual berkat hasil akhir glossy. Banyak lip gloss modern juga diformulasikan agar terasa nyaman dipakai sehari-hari serta membantu menjaga kelembapan bibir",
+"Cocok digunakan untuk aktivitas sehari-hari maupun acara spesial, baik dipakai sendiri untuk tampilan natural maupun di atas lipstik untuk memberikan efek glossy yang elegan",
+    ],
+    caraPakai: [
+"Pastikan bibir dalam keadaan bersih dan kering.",
+"Oleskan Lip Gloss DRW Skincare secara merata pada seluruh permukaan bibir.",
+"Gunakan satu lapisan untuk tampilan natural atau tambahkan sesuai kebutuhan untuk kilau yang lebih intens.",
+"Dapat diaplikasikan di atas lipstik untuk memberikan efek glossy yang lebih mewah",
+    ],
+    manfaat: [
+"Membantu memberikan kilau alami pada bibir.",
+"Membantu menjaga bibir tetap terasa lembap dan nyaman.",
+"Membantu membuat bibir tampak lebih halus dan sehat.",
+"Memberikan efek bibir yang terlihat lebih penuh dan segar secara visual berkat hasil akhir glossy.",
+"Membantu menyamarkan tampilan garis-garis halus pada bibir.",
+"Tekstur ringan, nyaman digunakan, dan tidak terasa berat.",
+"Cocok digunakan sebagai sentuhan akhir makeup agar tampilan lebih fresh dan elegan",
+    ],
+},
+
+"lipgloss-beauty-pink": {
+    description:[
+"Bibir Glowing, Lembap, dan Tampak Lebih Fresh",
+"Lip Gloss DRW Skincare hadir untuk memberikan sentuhan akhir yang membuat bibir tampak lebih berkilau, sehat, dan menawan. Dengan tekstur ringan dan nyaman digunakan, lip gloss ini membantu memberikan efek bibir yang lebih lembap, halus, dan tampak penuh secara visual berkat hasil akhir glossy. Banyak lip gloss modern juga diformulasikan agar terasa nyaman dipakai sehari-hari serta membantu menjaga kelembapan bibir",
+"Cocok digunakan untuk aktivitas sehari-hari maupun acara spesial, baik dipakai sendiri untuk tampilan natural maupun di atas lipstik untuk memberikan efek glossy yang elegan",
+    ],
+    caraPakai: [
+"Pastikan bibir dalam keadaan bersih dan kering.",
+"Oleskan Lip Gloss DRW Skincare secara merata pada seluruh permukaan bibir.",
+"Gunakan satu lapisan untuk tampilan natural atau tambahkan sesuai kebutuhan untuk kilau yang lebih intens.",
+"Dapat diaplikasikan di atas lipstik untuk memberikan efek glossy yang lebih mewah",
+    ],
+    manfaat: [
+"Membantu memberikan kilau alami pada bibir.",
+"Membantu menjaga bibir tetap terasa lembap dan nyaman.",
+"Membantu membuat bibir tampak lebih halus dan sehat.",
+"Memberikan efek bibir yang terlihat lebih penuh dan segar secara visual berkat hasil akhir glossy.",
+"Membantu menyamarkan tampilan garis-garis halus pada bibir.",
+"Tekstur ringan, nyaman digunakan, dan tidak terasa berat.",
+"Cocok digunakan sebagai sentuhan akhir makeup agar tampilan lebih fresh dan elegan",
+    ],
+},
+
+"lipscare": {
+    description: [
+"Perawatan Bibir untuk Bibir Lembut, Lembap, dan Sehat",
+"Lip Care DRW Skincare adalah pelembap bibir yang diformulasikan untuk membantu menjaga kelembapan alami bibir agar tetap lembut, halus, dan terasa nyaman sepanjang hari. Dengan tekstur yang ringan dan mudah meresap, Lip Care DRW Skincare membantu merawat bibir yang kering, pecah-pecah, maupun kusam akibat paparan sinar matahari, udara dingin, atau penggunaan lipstik dalam waktu lama",
+    ],
+
+caraPakai: [
+"Pagi Hari ☀️",
+"Pastikan bibir dalam keadaan bersih.",
+"Oleskan Lip Care DRW Skincare secara merata pada seluruh permukaan bibir.",
+"Tunggu beberapa saat hingga meresap.",
+"Dapat langsung digunakan atau dilanjutkan dengan lipstik maupun lip gloss.",
+"Malam Hari 🌙",
+"Bersihkan bibir dari sisa lipstik atau makeup.",
+"Oleskan Lip Care DRW Skincare lebih tebal sebagai lip sleeping care.",
+"Diamkan semalaman agar bibir tetap lembap dan terasa lebih lembut saat bangun tidur",
+],
+
+manfaat:[
+"Membantu menjaga kelembapan bibir agar tidak mudah kering.",
+"Membantu merawat bibir yang pecah-pecah dan kasar.",
+"Membantu membuat bibir terasa lebih halus dan lembut.",
+"Membantu menjaga bibir tetap sehat dan ternutrisi.",
+"Membantu membuat bibir tampak lebih cerah dan segar.",
+"Membantu melindungi bibir dari kekeringan akibat cuaca dan aktivitas sehari-hari.",
+"Dapat digunakan sebagai dasar (base) sebelum memakai lipstik agar hasil makeup lebih halus.",
+"Keunggulan Lip Care DRW Skincare",
+"Tekstur lembut, ringan, dan tidak lengket.",
+"Memberikan kelembapan yang tahan lama.",
+"Nyaman digunakan setiap hari.",
+"Membantu menjaga bibir tetap lembut dan sehat.",
+"Cocok digunakan oleh pria maupun wanita.",
+"Dapat digunakan siang maupun malam hari",
+],
+},
+
+"luminous-brightening-vitamin-c-plus-collagen-serum": {
+    description: [
+"Serum ini menggunakan kandungan dari vitamin C dan serum kolagen. Keduanya bekerja secara efektif untuk meningkatkan performa kulit agar terlihat lebih terawat dan sehat",
+    ],
+    manfaat: [
+"Mencerahkan kulit kusam",
+"Melembapkan kulit kering",
+"Meningkatkan elastisitas kulit",
+"Meningkatkan produksi kolagen pada kulit",
+"Menutrisi kulit secara merata",
+"Memperkuat dan memperbaiki skin barrier",
+    ],
+
+    caraPakai: [
+"Serum ini hanya Boleh di gunakan pada Malam Hari",
+"Setelah cuci Wajah dengan Facial wash lalu keringkan",
+"Semprotkan toner atau oleskan toner (Jika ada), Jika tidak ada toner boleh langsung Oleskan Serum secara merata di wajah",
+"Diamkan beberapa saat, Kemudian",
+"Lanjutkan dengan pemakaian  Cream Malam DRW Skincare, Oleskan Cream Malam secara tipis dan merata di Seluruh wajah",
+],    
+
+},
+
+"radiant-glow-platinum":{
+description: [
+"Cream Malam Radiant Glow Platinum ini diformulasikan untuk membantu merawat kulit kusam, menyamarkan flek dan menjaga kelembapan, serta membantu membuat kulit tampak lebih cerah dan bercahaya saat digunakan secara rutin pada malam hari. Selama Anda beristirahat, kulit mendapatkan perawatan untuk membantu mempertahankan tampilan yang sehat, halus, dan glowing alami",
+],
+
+    caraPakai:[
+"Bersihkan wajah terlebih dahulu menggunakan Facial Wash DRW Skincare",
+"Jika Menggunakan Toner Semprotkan atau Oleskan dulu ",
+"Jika Menggunakan Serum, aplikasikan terlebih dahulu Serum Setelah Pakai Toner dan tunggu hingga meresap.",
+"Jika tidak Pakai Toner dan Serum, Setelah Cuci Wajah dengan Facial Wash Langsung saja Oleskan Cream Malam Radiant Glow Booster DRW Skincare secara tipis dan merata pada wajah, hindari area mata dan bibir.",
+"Gunakan setiap malam secara rutin di malam hari untuk hasil yang optimal",
+    ],
+
+    manfaat: [
+"Membantu mencerahkan tampilan kulit kusam.",
+"Menyemarkan Flek dan Noda Hitam di Wajah",
+"Membantu menjaga kelembapan kulit sepanjang malam.",
+"Membantu membuat kulit terasa lebih halus dan lembut.",
+"Membantu meratakan tampilan warna kulit agar terlihat lebih cerah.",
+"Membantu membuat wajah tampak glowing dan bercahaya alami.",
+"Membantu menyamarkan tampilan noda bekas jerawat sehingga kulit terlihat lebih merata.",
+"Membantu menjaga kulit tetap terasa kenyal dan lembap.",
+"Mendukung proses regenerasi alami kulit pada malam hari",
+    ],
+
+},
+
+"serum-aha-bha": {
+    description: [
+    "Eksfoliasi Lembut untuk Kulit Lebih Halus, Cerah, dan Terawat",
+"Serum AHA BHA DRW Skincare merupakan serum eksfoliasi yang diformulasikan untuk membantu mengangkat sel-sel kulit mati secara lembut, sehingga kulit terasa lebih halus, tampak lebih cerah, dan siap menerima rangkaian skincare berikutnya. Dengan tekstur ringan dan cepat meresap, serum ini nyaman digunakan sebagai bagian dari perawatan malam",
+"Kombinasi AHA (Alpha Hydroxy Acid) dan BHA (Beta Hydroxy Acid) membantu merawat permukaan kulit dan membersihkan pori-pori, sehingga kulit tampak lebih bersih, halus, dan segar",
+],
+
+    manfaat: [
+"Membantu mengangkat sel-sel kulit mati secara lembut",
+"Membantu membuat kulit terasa lebih halus dan lembut",
+"Membantu membuat kulit tampak lebih cerah dan segar.",
+"Membantu membersihkan pori-pori dari penumpukan kotoran dan minyak.",
+"Mengecilkan Pori Pori Wajah dan Membersihkan Komedo",
+"Memhilangkan Jerawat Besar dan Jerawat Beruntusan",
+"Membantu menyamarkan tampilan noda bekas jerawat sehingga warna kulit tampak lebih merata.",
+"Membantu mengurangi tampilan kulit kusam.",
+"Membantu mempersiapkan kulit agar penyerapan skincare berikutnya lebih optimal.",
+"Tekstur ringan, cepat meresap, dan nyaman digunakan sebagai perawatan malam",
+    ],
+
+    caraPakai: [
+"Serum ini hanya Boleh di gunakan pada Malam Hari",
+"Setelah cuci Wajah dengan Facial wash lalu keringkan",
+"Semprotkan toner atau oleskan toner (Jika ada), Jika tidak ada toner boleh langsung Oleskan Serum secara merata di wajah",
+"Diamkan beberapa saat, Kemudian",
+"Lanjutkan dengan pemakaian  Cream Malam DRW Skincare, Oleskan Cream Malam secara tipis dan merata di Seluruh wajah",
+    ],
+},
+
+"serum-brightening-with-vit-c-e":{
+    description:[
+"Serum Pencerah untuk Kulit Tampak Lebih Cerah dan Glowing",
+"Serum Brightening Vit C & E DRW Skincare merupakan serum yang diformulasikan dengan Vitamin C dan Vitamin E untuk membantu menjaga kesehatan kulit, memberikan kelembapan, serta membuat kulit tampak lebih cerah dan bercahaya. Memiliki tekstur ringan, cepat meresap, dan nyaman digunakan setiap hari sebagai bagian dari rutinitas skincare pagi maupun malam",
+"Dengan penggunaan secara rutin, serum ini membantu membuat kulit terasa lebih halus, lembut, dan tampak lebih segar",
+    ],
+
+    caraPakai: [
+"Serum Brightening Vit CE Boleh di gunakan pada Pagi/siang dan Malam Hari",
+"Saat digunakan pada Pagi hari, Oleskan sebelum Pakai Cream siang, setelah di oles merata, diamkan beberapa saat, kemudian oleskan Cream siang",
+"Saat digunakan pada Malam Hari, Setelah cuci Wajah dengan Facial wash dan keringkan",
+"Semprotkan toner atau oleskan toner (Jika ada), Jika tidak ada toner boleh langsung Oleskan Serum secara merata di wajah",
+"Diamkan beberapa saat, Kemudian",
+"Lanjutkan dengan pemakaian  Cream Malam DRW Skincare, Oleskan Cream Malam secara tipis dan merata di Seluruh wajah",
+    ],
+
+    manfaat: [
+"Membantu membuat kulit tampak lebih cerah dan bercahaya.",
+"Membantu menyamarkan tampilan noda bekas jerawat sehingga warna kulit tampak lebih merata.",
+"Membantu menjaga kelembapan kulit agar tetap lembut dan kenyal.",
+"Membantu membuat kulit terasa lebih halus dan lembut.",
+"Membantu menjaga kulit tetap tampak segar dan sehat.",
+"Membantu melindungi kulit dari pengaruh radikal bebas berkat kandungan antioksidan Vitamin C   dan Vitamin E.",
+"Tekstur ringan, cepat meresap, dan nyaman digunakan setiap hari",
+    ],
+},
+
+"serum-for-acne-skin": {
+    description: [
+"Serum Perawatan untuk Kulit Berjerawat dan Berminyak",
+"Serum for Acne Skin DRW Skincare merupakan serum yang diformulasikan khusus untuk membantu merawat kulit yang cenderung berjerawat, berminyak, dan beruntusan. Dengan tekstur ringan dan cepat meresap, serum ini nyaman digunakan sebagai bagian dari rutinitas skincare pagi maupun malam.",
+"Penggunaan secara rutin membantu menjaga kondisi kulit agar tetap terasa bersih, lembap, dan tampak lebih sehat. Serum ini juga membantu mempersiapkan kulit sebelum penggunaan day cream atau cream malam sehingga rangkaian perawatan menjadi lebih optimal",
+    ],
+
+    manfaat: [
+"Membantu Mengurangi Jerawat pada kulit Wajah.",
+"Membantu Menghilangkan Jerawat Batu.Besar dan Jerawat Beruntusan",
+"Membantu Mengurangi Tumbuh nya Jerawat Baru",
+"Membantu Mengurangi Komedo Pada Wajah",
+"Membantu menjaga keseimbangan minyak pada kulit.",
+"Membantu menjaga kelembapan kulit tanpa terasa lengket.",
+"Membantu membuat kulit terasa lebih halus dan lembut.",
+"Membantu menyamarkan tampilan bekas jerawat sehingga kulit tampak lebih merata.",
+"Membantu membuat kulit tampak lebih segar dan sehat.",
+"Tekstur ringan, cepat meresap, dan nyaman digunakan setiap hari",
+    ],
+
+    caraPakai: [
+"Serum For Acne Skin hanya boleh digunakan pada Malam hari",
+"Bersihkan wajah menggunakan Facial Wash DRW Skincare.setelah wajah di Lap Keringm lalu Oleskan Toner (Jika ada)",
+"Setelah Gunakan Toner, kemudian",
+"Aplikasikan 2–3 tetes Serum for Acne Skin DRW Skincare secara merata pada wajah.",
+"Tunggu hingga serum meresap sempurna, diamkan beberapa saat, kemudian",
+"Lanjutkan dengan pemakaian  Cream Malam DRW Skincare, Oleskan Cream Malam secara tipis dan merata di Seluruh wajah",
+    ],
+},
+
+"snail-cream-anti-aging": {
+    description: [
+"Perawatan kulit menggunakan ekstrak buah-buahan maupun bahan alami lainnya mungkin sudah sering terdengar. Namun, apakah kamu pernah mencoba krim yang menggunakan lendir hewani sebagai bahan campurannya? Nah, pembahasan kali ini cukup unik karena produk skincare yang diproduksi menggunakan ekstrak hewani",
+    ],
+    manfaat: [
+"Melembabkan dan mengenyalkan kulit",
+"Perawatan yang cocok untuk kulit kering",
+"Baik untuk menyembuhkan luka",
+"Mengecilkan pori-pori wajah",
+"Baik untuk meredakan kulit yang meradang atau iritasi",
+"Ampuh mengatasi stretchmarks dan mencegah timbulnya stretchmarks",
+"Mampu mengangkat komedo di kulit wajah",
+"Mampu mengatasi peradangan akibat jerawat dan mencegah jerawat muncul kembali",
+"Dapat mengurangi bekas jerawat",
+"Menyamarkan tanda-tanda penuaan dini",
+    ],
+    caraPakai: [
+"Bersihkan wajah terlebih dahulu menggunakan facial wash.",
+"Keringkan wajah dengan handuk bersih secara lembut.",
+"Ambil Snail Cream secukupnya.",
+"Oleskan secara merata pada wajah dan leher.",
+"Pijat atau ratakan perlahan hingga cream menyerap.",
+"Gunakan sesuai petunjuk pada kemasan produk",
+    ],
+},
+
+"bloome-micellar-water-100-ml": {
+    description: [
+    "Bloome Micellar Water adalah pembersih wajah lembut yang membantu mengangkat kotoran, debu, serta sisa makeup tanpa membuat kulit terasa kering atau tertarik. Diformulasikan untuk membantu menjaga kelembapan kulit sekaligus memberikan sensasi segar setelah pembersihan. Cocok digunakan untuk semua jenis kulit sebagai pembersih harian sensasi bersih dan lembab langsung terasa 3-5 menit, peningkatan hidrasi kulit 1-2 minggu setelah penggunaan produk",
+    ],
+
+    manfaat: [
+    "untuk membersihkan kulit wajah dari sisa makeup dan kotoran, juga mengangkat minyak berlebih pada kulit wajah, kandungan ekstrak aktif membantu merawat kelembapan, memenangkan serta menutrisi kulit.",
+"Merawat kelembapan dan menenangkan kulit",
+"Membantu menjaga kelembapan kulit",
+"Membantu menenangkan dan menyegarkan kulit",
+"Membantu menenangkan kulit",
+"Sebagai antioksidan",
+    ],
+    caraPakai:[
+"Tuangkan sedikit micellar water pada kapas",
+"Usapkan lembut kapas yang sudah dibasahi pada seluruh wajah dan leher untuk membersihkan kulit dari kotoran, minyak, dan makeup.",
+"Ulangi langkah ini sampai kapas bersih dari kotoran.",
+"Tidak perlu dibilas.",
+"Gunakan pagi dan malam hari sebelum menggunakan produk perawatan kulit lainnya.",
+"Dengan menggunakan Bloome Micellar Water, Anda dapat menjaga kulit tetap bersih, segar, dan terhidrasi tanpa perlu repot dengan langkah-langkah yang rumit",
+    ],
+},
+
+"stretchmark-cream-with-olive-oil":{
+    description: [
+"Stretch Mark atau munculnya Gurat- gurat putih pada kulit yang sering terjadi pada orang bertubuh gemuk atau wanita yang sedang hamil akibat adanya peregangan pada kulit yang melebihi batas elastisitasnya. sedangkan selulit adalah penumpukan lemak yang membuat kulit terlihat seperti kulit jeruk.",
+"Untuk itu meskipun stretchmark dan selulit tidaklah berbahaya dan dapat hilang seiring waktu.banyak orang yang merasa kurang nyaman dan tidak mersa percaya diri dan berusaha untuk menyamarakannya. memang tidak mudah untuk menghilangkan stretch mark dan selulit,karna selain harus telaten kita juga harus bersabar, oleh karena itu #DRWSKINCARE memberikan solusi bagi anda yang mempunyai masalah dengan stretch mark dan selulit dengan #CreamStretchMarkDRWSKINCARE yang ampuh memudarkan stretch mark dan selulit, sehingga kulit ada terlihat mulus dan bersih.",
+"Biasanya keluhan ini dialami oleh seorang ibu yang telah melahirkan dan juga bagi yang kelebihan berat badan akan muncul garis-garis di paha, perut, lengan dan bagian payudara juga ada. Tetapi tidak jarang wanita ynag tidak melahirkan pun memiliki permasalahan kulit Stretchmar",
+    ],
+
+        manfaat:[
+"Mencegah dan mengatasi stretchmark yang muncul akibat kehamilan dan pasca melahirkan",
+"Meningkatkan elastisitas kulit dan memberikan hidrasi yang mendalam untuk memperkuat tekstur kulit.",
+"Menutrisi dan memberikan kelembapan, serta mengencangkan kulit. ",
+"Meningkatkan sirkulasi darah pada kulit, menghasilkan kulit yang lebih halus, lembut, dan kenyal", 
+        ],
+        caraPakai:[
+"Bersihkan area yang terkena stretch mark",
+"Oleskan cream pada area yang bersih",
+"Pijat dengan lembut selama 10 menit",
+"Gunakan pagi dan sore hari setelah mandi untuk hasil yang optimal",
+"Dengan mengikuti langkah-langkah ini, Anda dapat membantu mengatasi stretch mark dengan produk yang telah diformulasikan khusus untuk menjaga kesehatan kulit Anda. Pastikan untuk konsultasi dengan Beauty Consultant resmi untuk mendapatkan perawatan yang tepat sesuai dengan kebutuhan dan permasalahan kulit Anda",
+        ],
+    },
+
+"toner-honey-premium-110-ml-new": {
+    description: [
+"Toner Melembapkan untuk Kulit Lembut, Sehat, dan Bercahaya",
+"Toner Honey 110 ml DRW Skincare merupakan toner yang diformuasikan untuk membantu menyegarkan, melembapkan, dan menjaga kelembapan alami kulit setelah mencuci wajah. Dengan tekstur ringan dan cepat meresap, toner ini membantu mempersiapkan kulit agar lebih siap menerima serum, day cream, maupun cream malam",
+"Diperkaya dengan Honey Extract, Toner Honey memberikan sensasi kulit yang lebih lembut, segar, dan terhidrasi, sehingga cocok digunakan setiap hari untuk menjaga kesehatan kulit",
+    ],
+    manfaat: [
+"Membantu menyegarkan kulit setelah mencuci wajah",
+"Membantu menjaga kelembapan alami kulit agar tidak terasa kering.",
+"Membantu mengangkat sisa debu, kotoran, dan residu makeup yang masih menempel pada kulit.",
+"Membantu membuat kulit terasa lebih halus, lembut, dan kenyal.",
+"Membantu mempersiapkan kulit agar penyerapan serum dan skincare berikutnya lebih optimal.",
+"Membantu membuat kulit tampak lebih segar dan bercahaya.",
+"Membantu menjaga skin barrier agar kulit terasa nyaman sepanjang hari.",
+"Cocok digunakan sebagai toner harian untuk membantu menjaga kulit tetap sehat dan terawat",
+    ],
+
+    caraPakai: [
+"Pagi Hari ☀️",
+"Bersihkan wajah menggunakan Facial Wash DRW Skincare.",
+"Semprotkan atau aplikasikan Toner Premium pada wajah menggunakan kapas atau telapak tangan.",
+"Tepuk perlahan hingga toner meresap.",
+"Lanjutkan dengan Serum (Jika Ada), Day Cream atau Sunscreen DRW Skincare.",
+"Malam Hari 🌙",
+"Bersihkan wajah menggunakan facial wash.",
+"Gunakan Toner Premium secara merata pada wajah.",
+"Tunggu hingga meresap.",
+"Lanjutkan dengan Serum (Jika ada) dan Cream Malam DRW Skincare",
+    ],
+},
+
+"toner-honey-premium-63-ml": {
+    description: [
+"Toner Melembapkan untuk Kulit Lembut, Sehat, dan Bercahaya",
+"Toner Honey 63 ml DRW Skincare merupakan toner yang diformuasikan untuk membantu menyegarkan, melembapkan, dan menjaga kelembapan alami kulit setelah mencuci wajah. Dengan tekstur ringan dan cepat meresap, toner ini membantu mempersiapkan kulit agar lebih siap menerima serum, day cream, maupun cream malam",
+"Diperkaya dengan Honey Extract, Toner Honey memberikan sensasi kulit yang lebih lembut, segar, dan terhidrasi, sehingga cocok digunakan setiap hari untuk menjaga kesehatan kulit",
+    ],
+    manfaat: [
+"Membantu menyegarkan kulit setelah mencuci wajah",
+"Membantu menjaga kelembapan alami kulit agar tidak terasa kering.",
+"Membantu mengangkat sisa debu, kotoran, dan residu makeup yang masih menempel pada kulit.",
+"Membantu membuat kulit terasa lebih halus, lembut, dan kenyal.",
+"Membantu mempersiapkan kulit agar penyerapan serum dan skincare berikutnya lebih optimal.",
+"Membantu membuat kulit tampak lebih segar dan bercahaya.",
+"Membantu menjaga skin barrier agar kulit terasa nyaman sepanjang hari.",
+"Cocok digunakan sebagai toner harian untuk membantu menjaga kulit tetap sehat dan terawat",
+    ],
+
+    caraPakai: [
+"Pagi Hari ☀️",
+"Bersihkan wajah menggunakan Facial Wash DRW Skincare.",
+"Semprotkan atau aplikasikan Toner Premium pada wajah menggunakan kapas atau telapak tangan.",
+"Tepuk perlahan hingga toner meresap.",
+"Lanjutkan dengan Serum (Jika Ada), Day Cream atau Sunscreen DRW Skincare.",
+"Malam Hari 🌙",
+"Bersihkan wajah menggunakan facial wash.",
+"Gunakan Toner Premium secara merata pada wajah.",
+"Tunggu hingga meresap.",
+"Lanjutkan dengan Serum (Jika ada) dan Cream Malam DRW Skincare",
+    ],  
+
+},
+
+"toner-lime-premium-110-ml":{
+    description: [
+"Toner Lime Premium 110 ml DRW Skincare merupakan toner yang diformulasikan untuk membantu menyegarkan kulit, membersihkan sisa kotoran dan minyak setelah mencuci wajah, serta mempersiapkan kulit agar lebih siap menerima serum dan rangkaian skincare berikutnya",
+"Dengan tekstur ringan dan cepat meresap, toner ini memberikan sensasi segar tanpa terasa lengket. Cocok digunakan setiap pagi dan malam sebagai langkah kedua dalam rutinitas skincare, terutama untuk kulit berminyak, berjerawat, dan mudah beruntusan. Toner pada umumnya membantu mengangkat sisa kotoran, memberikan hidrasi ringan, serta meningkatkan penyerapan produk skincare yang digunakan setelahnya",
+    ],
+    manfaat: [
+"Membantu mengangkat sisa kotoran, debu, dan minyak yang masih tertinggal setelah mencuci wajah.",
+"Membantu menyegarkan kulit sehingga wajah terasa lebih bersih dan nyaman.",
+"Membantu menjaga kebersihan pori-pori sebagai bagian dari perawatan kulit berminyak.",
+"Membantu mengurangi tampilan minyak berlebih pada wajah.",
+"Membantu mempersiapkan kulit agar penyerapan serum dan skincare berikutnya lebih optimal.",
+"Membantu menjaga kelembapan kulit sehingga tetap terasa segar.",
+"Membantu membuat kulit terasa lebih halus dan lembut.",
+ "Cocok digunakan sebagai toner harian untuk kulit berminyak dan berjerawat",
+    ],
+
+    caraPakai: [
+"Pagi Hari ☀️",
+"Bersihkan wajah menggunakan Facial Wash DRW Skincare.",
+"Semprotkan atau aplikasikan Toner Premium pada wajah menggunakan kapas atau telapak tangan.",
+"Tepuk perlahan hingga toner meresap.",
+"Lanjutkan dengan Serum (Jika Ada), Day Cream atau Sunscreen DRW Skincare.",
+"Malam Hari 🌙",
+"Bersihkan wajah menggunakan facial wash.",
+"Gunakan Toner Premium secara merata pada wajah.",
+"Tunggu hingga meresap.",
+"Lanjutkan dengan Serum (Jika ada) dan Cream Malam DRW Skincare",
+    ],
+
+},
+
+"toner-lime-premium-63-ml":{
+    description: [
+"Toner Lime Premium 63 ml DRW Skincare merupakan toner yang diformulasikan untuk membantu menyegarkan kulit, membersihkan sisa kotoran dan minyak setelah mencuci wajah, serta mempersiapkan kulit agar lebih siap menerima serum dan rangkaian skincare berikutnya",
+"Dengan tekstur ringan dan cepat meresap, toner ini memberikan sensasi segar tanpa terasa lengket. Cocok digunakan setiap pagi dan malam sebagai langkah kedua dalam rutinitas skincare, terutama untuk kulit berminyak, berjerawat, dan mudah beruntusan. Toner pada umumnya membantu mengangkat sisa kotoran, memberikan hidrasi ringan, serta meningkatkan penyerapan produk skincare yang digunakan setelahnya",
+    ],
+    manfaat: [
+"Membantu mengangkat sisa kotoran, debu, dan minyak yang masih tertinggal setelah mencuci wajah.",
+"Membantu menyegarkan kulit sehingga wajah terasa lebih bersih dan nyaman.",
+"Membantu menjaga kebersihan pori-pori sebagai bagian dari perawatan kulit berminyak.",
+"Membantu mengurangi tampilan minyak berlebih pada wajah.",
+"Membantu mempersiapkan kulit agar penyerapan serum dan skincare berikutnya lebih optimal.",
+"Membantu menjaga kelembapan kulit sehingga tetap terasa segar.",
+"Membantu membuat kulit terasa lebih halus dan lembut.",
+ "Cocok digunakan sebagai toner harian untuk kulit berminyak dan berjerawat",
+    ],
+
+    caraPakai: [
+"Pagi Hari ☀️",
+"Bersihkan wajah menggunakan Facial Wash DRW Skincare.",
+"Semprotkan atau aplikasikan Toner Premium pada wajah menggunakan kapas atau telapak tangan.",
+"Tepuk perlahan hingga toner meresap.",
+"Lanjutkan dengan Serum (Jika Ada), Day Cream atau Sunscreen DRW Skincare.",
+"Malam Hari 🌙",
+"Bersihkan wajah menggunakan facial wash.",
+"Gunakan Toner Premium secara merata pada wajah.",
+"Tunggu hingga meresap.",
+"Lanjutkan dengan Serum (Jika ada) dan Cream Malam DRW Skincare",
+    ],
+
+},
 }
-
-
 /* =====================================================
    GABUNGKAN DETAIL KE MASING-MASING PRODUK
 ===================================================== */
