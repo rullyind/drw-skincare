@@ -229,11 +229,11 @@ const PRODUCTS = [
     },
 
     {
-        id: "paket-radiant-glow-booster",
-        name: "Paket Radiant Glow Booster",
+        id: "paket-radiant-glow-platinum",
+        name: "Paket Radiant Glow Platinum",
         category: "Paket Perawatan",
-        image: IMAGE_FOLDER + "Paket Radiant Glow Booster Kulit Normal.webp",
-        price: 280000,
+        image: IMAGE_FOLDER + "Paket Radiant Glow Platinum.jpg",
+        price: 275000,
         rating: 4.9,
         reviews: 2957,
     },
@@ -244,6 +244,8 @@ const PRODUCTS = [
         category: "Make up & Riasan",
         image: IMAGE_FOLDER + "Silky Soft Powder Beige.webp",
         price: 100000,
+        rating: 4.7,
+        reviews: 715,
     },
 
     {
@@ -252,15 +254,19 @@ const PRODUCTS = [
         category: "Make up & Riasan",
         image: IMAGE_FOLDER + "Silky Soft Powder Natural.webp",
         price: 100000,
+        rating: 4.8,
+        reviews: 914,
     },
 
     {
         id: "sunscreen-glowing",
         name: "Sunscreen Glowing",
         category: "Cream Siang",
-        image: IMAGE_FOLDER + "Sunscreen Glowing.webp",
+        image: IMAGE_FOLDER + "Sunscreen Glowing 2026.jpg",
         price: 100000,
-        badge: "Best Seller"
+        badge: "Best Seller",
+        rating: 4.9,
+        reviews: 4519,
     },
 
     {
@@ -269,7 +275,9 @@ const PRODUCTS = [
         category: "Cream Siang",
         image: IMAGE_FOLDER + "Sunscreen Oily & Acne.webp",
         price: 105000,
-        badge: "Best Seller"
+        badge: "Best Seller",
+        rating: 4.9,
+        reviews: 7141,
     },
 
     /* =================================================
@@ -282,7 +290,9 @@ const PRODUCTS = [
         category: "Facial Wash",
         image: IMAGE_FOLDER + "Facial Wash for Normal Skin Rara Drw Skincare.webp",
         price: 100000,
-        badge: "Best Seller"
+        badge: "Best Seller",
+        rating: 4.9,
+        reviews: 7141,
     },
 
     {
@@ -291,6 +301,9 @@ const PRODUCTS = [
         category: "Facial Wash",
         image: IMAGE_FOLDER + "Facial Wash Normal Skin 60 ml.webp",
         price: 80000,
+        badge: "Drw Skincare",
+        rating: 4.9,
+        reviews: 5147,
     },
 
     {
@@ -299,6 +312,9 @@ const PRODUCTS = [
         category: "Facial Wash",
         image: IMAGE_FOLDER + "Facial Wash Oily & Acne 110 ml TO.webp",
         price: 105000,
+        badge: "Best Seller",
+        rating: 4.9,
+        reviews: 9146,
     },
 
     {
@@ -307,6 +323,10 @@ const PRODUCTS = [
         category: "Facial Wash",
         image: IMAGE_FOLDER + "Facial Wash Oily & Acne 63 ml.webp",
         price: 85000,
+        badge: "Drw Skincare",
+        rating: 4.9,
+        reviews: 5540,
+
     },
 
     {
@@ -315,7 +335,10 @@ const PRODUCTS = [
         category: "Facial Wash",
         image: IMAGE_FOLDER + "Facial Wash Brightening Pink 110 ml.webp",
         price: 100000,
-        badge: "Kulit Sensitif"
+        badge: "Kulit Sensitif",
+        rating: 4.8,
+        reviews: 3589,
+
     },
 
     {
@@ -324,6 +347,10 @@ const PRODUCTS = [
         category: "Facial Wash",
         image: IMAGE_FOLDER + "Facial Wash Brightening Pink 63 ml.webp",
         price: 80000,
+        badge: "Kulit Sensitif",
+        rating: 4.8,
+        reviews: 1491,
+
     },
 
     {
@@ -332,15 +359,10 @@ const PRODUCTS = [
         category: "Facial Wash",
         image: IMAGE_FOLDER + "facial wash tea tree oil 100 ml new.webp",
         price: 100000,
-    },
+        badge: "Kulit Kombinasi",
+        rating: 4.9,
+        reviews: 6952,
 
-    {
-        id: "facial-wash-tea-tree-oil-63-ml",
-        name: "Facial Wash Tea Tree Oil 63 ml",
-        category: "Facial Wash",
-        image: IMAGE_FOLDER + "Facial Wash Tea Tree Oil 60 ml.webp",
-        price: 80000,
-        badge: "Kulit Kombinasi"
     },
 
     /* =================================================
@@ -353,6 +375,9 @@ const PRODUCTS = [
         category: "Spray",
         image: IMAGE_FOLDER + "Beauty DNA Salmond.webp",
         price: 90000,
+        badge: "Spray Wajah",
+        rating: 4.8,
+        reviews: 814,
     },
 
     {
@@ -361,6 +386,9 @@ const PRODUCTS = [
         category: "Body Care",
         image: IMAGE_FOLDER + "Breast Cream.webp",
         price: 100000,
+        badge: "Payudara",
+        rating: 4.7,
+        reviews: 510,
     },
 
     {
@@ -369,6 +397,9 @@ const PRODUCTS = [
         category: "Perawatan Wajah",
         image: IMAGE_FOLDER + "Daily Ceramoist.webp",
         price: 120000,
+        badge: "Pelembab & Nutrisi",
+        rating: 4.8,
+        reviews: 1922,
     },
 
     {
@@ -377,6 +408,9 @@ const PRODUCTS = [
         category: "Body Care",
         image: IMAGE_FOLDER + "Day Body Foundation Premium Rara Drw Skincare.webp",
         price: 80000,
+        badge: "Hand Body",
+        rating: 4.7,
+        reviews: 2163,
     },
 
     {
@@ -385,6 +419,9 @@ const PRODUCTS = [
         category: "Body Care",
         image: IMAGE_FOLDER + "day body lotion Premium Rara Drw Skincare.webp",
         price: 80000,
+        badge: "Hand Body",
+        rating: 4.7,
+        reviews: 4134,
     },
 
     {
@@ -1146,10 +1183,387 @@ caraPakai: [
     "Melindungi Kulit dari Sinar UV .",
     "Melembutkan dan Menjaga Kulit wajah tidak kusam lagi",
 ],
+},
 
+
+"cleansing-milk-with-green-tea-110-ml": {
+    "caraPakai": [
+        "Tuangkan secukupnya ke kapas",
+        "Oles secara merata pada wajah dan Usapkan ke seluruh wajah dan leher dengan gerakan memutar",
+"usap dan pijat halus wajah menggunakan jari tangan (bisa dengan gerakan seperti massage wajah).",
+"bersihkan dengan kapas, usap dengan lembut (tidak boleh digosok terlalu keras).",
+"Gunakan secara rutin untuk hasil yang optimal"
+    ],
+
+    "manfaat": [
+        "Mengangkat kotoran dan sisa make-up.",
+        "Melembapkan dan menghidrasi kulit.",
+        "Membantu menenangkan kulit yang iritasi.",
+        "Membersihkan pori-pori wajah.",
+        "Membantu mengatasi kulit yang kering sehingga mutlak digunakan pada kulit kering dan pada usia tua.",
+    ],
+
+    "description": [
+        "Cleansing Milk with Green Tea 110 ml",
+        "Diperkaya dengan Green Tea Extract, mask ini bekerja secara lembut untuk membersihkan kulit tanpa mengganggu barier alami.",
+    ],
+},
+
+"cleansing-milk-with-green-tea-63-ml": {
+    "caraPakai": [
+        "Tuangkan secukupnya ke kapas",
+        "Oles secara merata pada wajah dan Usapkan ke seluruh wajah dan leher dengan gerakan memutar",
+"usap dan pijat halus wajah menggunakan jari tangan (bisa dengan gerakan seperti massage wajah).",
+"bersihkan dengan kapas, usap dengan lembut (tidak boleh digosok terlalu keras).",
+"Gunakan secara rutin untuk hasil yang optimal"
+    ],
+    
+"manfaat": [
+        "Mengangkat kotoran dan sisa make-up.",
+        "Melembapkan dan menghidrasi kulit.",
+        "Membantu menenangkan kulit yang iritasi.",
+        "Membersihkan pori-pori wajah.",
+        "Membantu mengatasi kulit yang kering sehingga mutlak digunakan pada kulit kering dan pada usia tua.",
+],    
+},
+
+"paket-radiant-glow-platinum": {
+        "caraPakai": [
+    "Pada Pagi Hari",
+"Cuci wajah menggunakan Facial Wash Oily & Acne 110 ml.",
+"Keringkan wajah dengan handuk bersih.",
+"Aplikasikan Sunscreen Oily & Acne secara merata pada wajah dan leher sekitar 15–20 menit sebelum beraktivitas di luar ruangan.",
+"Gunakan kembali sunscreen setiap 2–3 jam bila banyak berkeringat atau beraktivitas di bawah sinar matahari.",
+
+"Pada Malam Hari",
+"Bersihkan wajah menggunakan Facial Wash Oily & Acne 110 ml.",
+"Keringkan wajah.",
+"Oleskan Cream Malam Radiant Glow Booster secara tipis dan merata pada wajah, terutama pada area flek hitam.",
+"Gunakan secara rutin setiap malam untuk hasil yang optimal.",
+    ],
+"manfaat": [
+    "Membantu menyamarkan flek hitam membandel secara bertahap.",
+    "Membantu mencerahkan dan meratakan warna kulit.",
+    "Membantu menjaga kelembapan kulit tanpa terasa berminyak.",
+    "Membantu mengurangi minyak berlebih pada wajah.",
+    "Membantu menjaga kulit tetap bersih dari kotoran dan sisa makeup.",
+    "Membantu melindungi kulit dari paparan sinar UV yang dapat memperparah flek.",
+    "Membantu menjaga kulit tetap sehat, halus, dan tampak lebih bercahaya.",
+],
+
+"description": [
+    "Paket Radiant Glow Booster merupakan rangkaian perawatan wajah yang diformulasikan khusus untuk membantu merawat kulit berminyak yang mengalami flek hitam membandel, bekas jerawat, serta warna kulit yang tidak merata",
+    "Dengan pemakaian rutin, paket ini membantu menjaga kulit tetap bersih, terlindungi dari sinar UV, serta tampak lebih cerah dan sehat.",
+],
+},
+
+"silky-soft-face-powder-beige": {
+    "caraPakai": [
+        "Pastikan wajah dalam keadaan bersih dan telah menggunakan skincare serta sunscreen.",
+        "Gunakan setelah foundation, BB cream, cushion, atau langsung di atas kulit wajah untuk tampilan natural.",
+        "Ambil bedak secukupnya menggunakan puff atau kuas.",
+        "Tepuk-tepuk secara lembut dan merata ke seluruh wajah, terutama area T-Zone yang mudah berminyak.",
+        "Gunakan kembali saat diperlukan untuk menjaga wajah tetap segar dan bebas kilap.",
+    ],
+
+    "manfaat": [
+        "Membantu mengontrol minyak berlebih pada wajah.",
+        "Memberikan hasil akhir yang halus dan lembut.",
+        "Menyamarkan tampilan pori-pori dan garis halus.",
+        "Membantu mengunci makeup agar lebih tahan lama.",
+        "Memberikan tampilan wajah yang natural dan tidak cakey.",
+        "Tekstur ringan sehingga nyaman digunakan sepanjang hari.",
+        "Cocok digunakan untuk aktivitas sehari-hari maupun acara spesial"
+    ],
+
+"description": [
+    "Bedak Tabur Halus untuk Hasil Makeup Natural dan Tahan Lama",
+    "Silky Soft Face Powder Beige DRW Skincare adalah bedak tabur premium dengan tekstur sangat lembut (silky) yang memberikan hasil akhir halus, natural, dan ringan di wajah. Shade Beige cocok digunakan untuk kulit sawo matang hingga kuning langsat, sehingga membuat tampilan wajah terlihat lebih cerah tanpa memberikan efek putih berlebihan.",
+    "Formula bedak ini membantu menyerap minyak berlebih, menyamarkan tampilan pori-pori, serta membuat riasan lebih tahan lama. Nyaman digunakan setiap hari, baik dengan maupun tanpa makeup.",
+    ],
+},
+
+"silky-soft-face-powder-natural": {
+    "caraPakai": [
+        "Pastikan wajah dalam keadaan bersih dan telah menggunakan skincare serta sunscreen.",
+        "Gunakan setelah foundation, BB cream, cushion, atau langsung di atas kulit wajah untuk tampilan natural.",
+        "Ambil bedak secukupnya menggunakan puff atau kuas.",
+        "Tepuk-tepuk secara lembut dan merata ke seluruh wajah, terutama area T-Zone yang mudah berminyak.",
+        "Gunakan kembali saat diperlukan untuk menjaga wajah tetap segar dan bebas kilap.",
+    ],
+    "manfaat": [
+        "Membantu mengontrol minyak berlebih pada wajah.",
+        "Memberikan hasil akhir yang halus dan lembut.",
+        "Menyamarkan tampilan pori-pori dan garis halus.",
+        "Membantu mengunci makeup agar lebih tahan lama.",
+        "Memberikan tampilan wajah yang natural dan tidak cakey.",
+        "Tekstur ringan sehingga nyaman digunakan sepanjang hari.",
+        "Cocok digunakan untuk aktivitas sehari-hari maupun acara spesial",
+    ],
+
+"description": [
+    "Bedak Tabur Halus untuk Hasil Makeup Natural dan Tahan Lama",
+    "Silky Soft Face Powder Natural DRW Skincare adalah bedak tabur premium dengan tekstur sangat lembut (silky) yang memberikan hasil akhir halus, natural, dan ringan di wajah. Shade Natural cocok digunakan untuk kulit sawo matang hingga kuning langsat, sehingga membuat tampilan wajah terlihat lebih cerah tanpa memberikan efek putih berlebihan.",
+    "Formula bedak ini membantu menyerap minyak berlebih, menyamarkan tampilan pori-pori, serta membuat riasan lebih tahan lama. Nyaman digunakan setiap hari, baik dengan maupun tanpa makeup.",
+    ],
+},
+
+"sunscreen-glowing": {
+    "caraPakai": [
+        "Pastikan wajah dalam keadaan bersih dan telah menggunakan skincare serta sunscreen.",
+        "Aplikasikan sunscreen secara merata ke seluruh wajah dan leher.",
+        "Gunakan kembali saat diperlukan untuk menjaga kulit tetap terlindung dari sinar UV.",
+    ],
+    "manfaat": [
+        "Melindungi kulit dari dampak negatif sinar UV.",
+        "Memberikan efek glowing, putih alami pada wajah.",
+        "Mencegah penuaan dini dan munculnya tanda-tanda penuaan.",
+        "Mengurangi risiko kanker kulit.",
+        "Membantu menjaga kelembapan kulit.",
+        "Memberikan hasil akhir yang halus dan lembut.",
+    ],
+    "description": [
+        "Sunscreen Glowing DRW Skincare adalah sunscreen premium yang memberikan perlindungan maksimal terhadap sinar UV sambil memberikan hasil akhir yang halus dan lembut di wajah.",
+        "Formula sunscreen ini mengandung bahan-bahan berkualitas tinggi yang membantu melindungi kulit dari radiasi UV, serta memberikan efek glow yang alami.",
+        "Nyaman digunakan setiap hari, baik sebagai bagian dari rutinitas perawatan kecantikan maupun sebagai perlindungan tambahan saat beraktivitas di luar ruangan."
+    ],
+},
+
+"sunscreen-for-oily-and-acne-new": {
+    caraPakai: [
+        "Oleskan Sunscreen secara merata pada wajah dan leher sekitar 15–20 menit sebelum beraktivitas.",
+"Ratakan hingga menyatu dengan warna kulit.",
+"Gunakan kembali setiap 2–3 jam, terutama jika banyak beraktivitas di luar ruangan, berkeringat, atau setelah mencuci wajah.",
+],
+
+manfaat: [
+    "Membantu melindungi kulit dari paparan sinar UVA dan UVB",
+    "Cocok digunakan untuk kulit berminyak dan berjerawat.",
+    "Tekstur ringan dan mudah menyerap sehingga nyaman digunakan setiap hari.",
+    "Membantu menjaga kulit tetap terasa segar saat beraktivitas.",
+    "Tidak membuat wajah terasa lengket atau berat.",
+    "Membantu menjaga tampilan kulit tetap halus dan terawat",
+    "Dapat digunakan sebagai dasar sebelum menggunakan makeup.",
+    "Cocok digunakan untuk aktivitas di dalam maupun di luar ruangan.",
+],
+
+description: [
+ "Perlindungan Harian untuk Kulit Berminyak dan Berjerawat",
+"Sunscreen Oily Acne DRW Skincare diformulasikan khusus untuk membantu melindungi kulit berminyak dan berjerawat dari paparan sinar UVA dan UVB. Memiliki tekstur ringan, nyaman digunakan, tidak terasa lengket, serta mudah meresap sehingga cocok digunakan setiap hari",
+"Sunscreen ini membantu menjaga kenyamanan kulit saat beraktivitas di luar ruangan sekaligus memberikan hasil akhir yang lebih halus dan segar tanpa membuat wajah terasa berat",
+],
+},
+
+"facial-wash-for-normal-skin-110-ml": {
+    caraPakai:[
+        "Basahi wajah dengan air bersih.",
+        "Tuangkan Facial Wash DRW Skincare secukupnya ke telapak tangan.",
+        "Busakan dengan sedikit air.",
+        "Pijat lembut ke seluruh wajah dengan gerakan memutar selama 30–60 detik.",
+        "Bilas hingga bersih menggunakan air.",
+        "Keringkan wajah dengan handuk bersih secara perlahan.",
+        "Lanjutkan dengan Toner Premium, Serum DRW Skincare, dan rangkaian Produk Drw Skincare lainnya sesuai kebutuhan anda",
+],
+
+    manfaat: [
+"Membantu membersihkan debu, kotoran, dan sisa makeup dari permukaan kulit.",
+"Membantu mengangkat minyak berlebih tanpa membuat kulit terasa kering.",
+"Membantu menjaga kebersihan kulit sehingga wajah terasa lebih segar.",
+"Membantu mempertahankan kelembapan alami kulit.",
+"Membantu membuat kulit terasa lebih halus dan lembut setelah mencuci wajah.",
+"Membantu mempersiapkan kulit sebelum penggunaan toner, serum, dan krim wajah.",
+"Cocok digunakan",
+"✔ Sebagai pembersih wajah harian untuk kulit normal",
+"✔ Kulit normal cenderung kering.",
+"✔ Kulit yang membutuhkan pembersih wajah dengan tekstur lembut.",
+"✔ Penggunaan sehari-hari, pagi dan malam.",
+],
+
+    description: [
+"Pembersih Wajah Lembut untuk Kulit Normal",
+"Facial Wash Normal Skin 110 ml DRW Skincare adalah pembersih wajah yang diformulasikan untuk membantu membersihkan debu, kotoran, minyak, dan sisa makeup yang menempel pada kulit tanpa membuat wajah terasa kering. Dengan tekstur lembut dan nyaman digunakan setiap hari, facial wash ini membantu menjaga kulit tetap bersih, segar, dan terasa lembut.",
+"Pembersih wajah yang lembut umumnya menjadi pilihan yang sesuai untuk kulit normal agar keseimbangan kelembapan alami kulit tetap terjaga.",
+],
 
 },
+ 
+
+"facial-wash-for-normal-skin-63-ml": {
+        caraPakai:[
+        "Basahi wajah dengan air bersih.",
+        "Tuangkan Facial Wash DRW Skincare secukupnya ke telapak tangan.",
+        "Busakan dengan sedikit air.",
+        "Pijat lembut ke seluruh wajah dengan gerakan memutar selama 30–60 detik.",
+        "Bilas hingga bersih menggunakan air.",
+        "Keringkan wajah dengan handuk bersih secara perlahan.",
+        "Lanjutkan dengan Toner Premium, Serum DRW Skincare, dan rangkaian Produk Drw Skincare lainnya sesuai kebutuhan anda",
+],
+
+    manfaat: [
+"Membantu membersihkan debu, kotoran, dan sisa makeup dari permukaan kulit.",
+"Membantu mengangkat minyak berlebih tanpa membuat kulit terasa kering.",
+"Membantu menjaga kebersihan kulit sehingga wajah terasa lebih segar.",
+"Membantu mempertahankan kelembapan alami kulit.",
+"Membantu membuat kulit terasa lebih halus dan lembut setelah mencuci wajah.",
+"Membantu mempersiapkan kulit sebelum penggunaan toner, serum, dan krim wajah.",
+"Cocok digunakan",
+"✔ Sebagai pembersih wajah harian untuk kulit normal",
+"✔ Kulit normal cenderung kering.",
+"✔ Kulit yang membutuhkan pembersih wajah dengan tekstur lembut.",
+"✔ Penggunaan sehari-hari, pagi dan malam.",
+],
+
+    description: [
+"Pembersih Wajah Lembut untuk Kulit Normal",
+"Facial Wash Normal Skin 63 ml DRW Skincare adalah pembersih wajah yang diformulasikan untuk membantu membersihkan debu, kotoran, minyak, dan sisa makeup yang menempel pada kulit tanpa membuat wajah terasa kering. Dengan tekstur lembut dan nyaman digunakan setiap hari, facial wash ini membantu menjaga kulit tetap bersih, segar, dan terasa lembut.",
+"Pembersih wajah yang lembut umumnya menjadi pilihan yang sesuai untuk kulit normal agar keseimbangan kelembapan alami kulit tetap terjaga.",
+],
+
+},
+
+"facial-wash-oily-acne-110-ml": {
+    caraPakai: [
+"Basahi wajah dengan air bersih.",
+"Tuangkan Facial Wash DRW Skincare secukupnya ke telapak tangan.",
+"Busakan dengan sedikit air.",
+"Pijat lembut ke seluruh wajah dengan gerakan memutar selama 30–60 detik.",
+"Bilas hingga bersih menggunakan air.",
+"Keringkan wajah dengan handuk bersih secara perlahan.",
+"Lanjutkan dengan Toner Premium, Serum DRW Skincare, dan rangkaian Produk Drw Skincare lainnya sesuai kebutuhan anda",
+ ],
+
+manfaat: [
+"Membantu membersihkan minyak, debu, dan kotoran yang menempel pada wajah.",
+"Membantu mengangkat sisa makeup dan kotoran dari permukaan kulit.",
+"Membantu menjaga kebersihan pori-pori sebagai bagian dari perawatan kulit berminyak.",
+"Membantu membuat wajah terasa lebih bersih, segar, dan nyaman setelah mencuci muka.",
+"Membantu mengurangi tampilan minyak berlebih pada wajah.",
+"Membantu mempersiapkan kulit sebelum penggunaan toner, serum, dan krim wajah.",
+"Cocok digunakan sebagai pembersih wajah untuk kulit berminyak dan berjerawat",
+],
+
+description:[
+"Bersihkan Wajah, Jaga Kulit Tetap Segar Setiap Hari",
+"Kulit berminyak dan berjerawat memerlukan pembersih wajah yang sesuai dengan kebutuhannya. Facial Wash Oily & Acne DRW Skincare diformulasikan untuk membantu membersihkan wajah dari minyak berlebih, debu, kotoran, dan sisa makeup yang dapat menyumbat pori-pori. Membersihkan wajah secara teratur merupakan langkah penting dalam rutinitas perawatan kulit berminyak dan berjerawat.",
+"Dengan tekstur lembut dan nyaman digunakan setiap hari, Facial Wash Oily & Acne DRW Skincare membantu membuat kulit terasa bersih, segar, dan siap menerima rangkaian skincare berikutnya.",
+"Cocok Digunakan Untuk",
+"✔ Kulit berminyak.",
+"✔ Kulit berjerawat.",
+"✔ Kulit beruntusan.",
+"✔ Kulit kombinasi yang cenderung berminyak.",
+],
+
+},
+
+"facial-wash-oily-acne-63-ml": {
+    caraPakai: [
+"Basahi wajah dengan air bersih.",
+"Tuangkan Facial Wash DRW Skincare secukupnya ke telapak tangan.",
+"Busakan dengan sedikit air.",
+"Pijat lembut ke seluruh wajah dengan gerakan memutar selama 30–60 detik.",
+"Bilas hingga bersih menggunakan air.",
+"Keringkan wajah dengan handuk bersih secara perlahan.",
+"Lanjutkan dengan Toner Premium, Serum DRW Skincare, dan rangkaian Produk Drw Skincare lainnya sesuai kebutuhan anda",
+ ],
+
+manfaat: [
+"Membantu membersihkan minyak, debu, dan kotoran yang menempel pada wajah.",
+"Membantu mengangkat sisa makeup dan kotoran dari permukaan kulit.",
+"Membantu menjaga kebersihan pori-pori sebagai bagian dari perawatan kulit berminyak.",
+"Membantu membuat wajah terasa lebih bersih, segar, dan nyaman setelah mencuci muka.",
+"Membantu mengurangi tampilan minyak berlebih pada wajah.",
+"Membantu mempersiapkan kulit sebelum penggunaan toner, serum, dan krim wajah.",
+"Cocok digunakan sebagai pembersih wajah untuk kulit berminyak dan berjerawat",
+],
+
+description:[
+"Bersihkan Wajah, Jaga Kulit Tetap Segar Setiap Hari",
+"Kulit berminyak dan berjerawat memerlukan pembersih wajah yang sesuai dengan kebutuhannya. Facial Wash Oily & Acne DRW Skincare diformulasikan untuk membantu membersihkan wajah dari minyak berlebih, debu, kotoran, dan sisa makeup yang dapat menyumbat pori-pori. Membersihkan wajah secara teratur merupakan langkah penting dalam rutinitas perawatan kulit berminyak dan berjerawat.",
+"Dengan tekstur lembut dan nyaman digunakan setiap hari, Facial Wash Oily & Acne DRW Skincare membantu membuat kulit terasa bersih, segar, dan siap menerima rangkaian skincare berikutnya.",
+"Cocok Digunakan Untuk",
+"✔ Kulit berminyak.",
+"✔ Kulit berjerawat.",
+"✔ Kulit beruntusan.",
+"✔ Kulit kombinasi yang cenderung berminyak.",
+],
+},
+
+"facial-wash-pink-brightening-110-ml": {
+    caraPakai: [
+"Basahi wajah dengan air bersih.",
+"Tuangkan Facial Wash DRW Skincare secukupnya ke telapak tangan.",
+"Busakan dengan sedikit air.",
+"Pijat lembut ke seluruh wajah dengan gerakan memutar selama 30–60 detik.",
+"Bilas hingga bersih menggunakan air.",
+"Keringkan wajah dengan handuk bersih secara perlahan.",
+"Lanjutkan dengan Toner Premium, Serum DRW Skincare, dan rangkaian Produk Drw Skincare lainnya sesuai kebutuhan anda",
+],
+
+    manfaat: [
+"Membantu membersihkan debu, kotoran, minyak, dan sisa makeup dari permukaan kulit.",
+"Membantu membuat kulit tampak lebih cerah dan segar.",
+"Membantu menjaga kelembapan alami kulit setelah mencuci wajah.",
+"Membantu membuat kulit terasa lebih halus dan lembut.",
+"Membantu membersihkan pori-pori dari kotoran yang menempel.",
+"Membantu mempersiapkan kulit sebelum penggunaan toner, serum, dan krim wajah.",
+"Memberikan sensasi wajah bersih, nyaman, dan segar setelah digunakan.",
+"Cocok digunakan sebagai pembersih wajah harian untuk semua jenis kulit, terutama kulit normal hingga kusam",
+    ],
+
+    description: [
+"Wajah untuk Kulit Tampak Bersih, Cerah, dan Bercahaya",
+"Facial Wash Pink Brightening 110 ml DRW Skincare merupakan pembersih wajah yang diformulasikan untuk membantu membersihkan debu, minyak, kotoran, dan sisa makeup yang menempel pada kulit. Dengan busa lembut dan tekstur yang nyaman digunakan setiap hari, facial wash ini membantu membuat kulit terasa lebih bersih, segar, dan tampak lebih cerah.",
+"Diformulasikan untuk digunakan sebagai langkah awal dalam rutinitas skincare, Facial Wash Pink Brightening membantu mempersiapkan kulit agar lebih siap menerima toner, serum, dan krim wajah sehingga rangkaian perawatan dapat bekerja secara optimal.",
+    ],
+
+},
+
+"beauty-dna-salmon-spray": {
+    caraPakai:[
+        "Semprotkan Beauty DNA Salmon Spray ke kulit wajah dari jarak kurang lebih 15 cm dalam kondisi mata terpejam. ",
+        "Tunggu buliran spray hingga mengering",
+        "lalu tepuk-tepuk dengan lembut menggunakan tangan",
+        "Beauty DNA Salmon Spray DRW Skincare ini dapat digunakan sebelum atau saat akan memoles ulang makeup agar lebih tahan lama.",
+    ],
+
+    manfaat: [
+"Kandungan yang terdapat dalam produk Beauty DNA Salmon Spray terdiri dari Aqua, Glycryrhiza Glabra Root Extract, Aloe Barbandensis Leaf Extract, Niacinamide, PEG-400, Glycerin, Allantoin, Methylparaben , Carbomer, , Fragrance, Castor Oil, DNA, Penhoxyethanol, Potassium Sorbate, Sodium Matabisulfate, dan Boitin.",
+"Kandungan-kandungan tersebut efektif untuk mencegah paparan sinar matahari, mengontrol minyak wajah, melembapkan kulit, meregenerasi sel, mengatasi peradangan, membantu melembapkan, menyegarkan, dan mencerahkan kulit wajah. Dengan menggunakan Beauty DNA Salmon Spray secara rutin, efek yang diberikan cukup memuaskan.",
+    ],
+
+    description: [
+"Bagi para pelanggan DRW Skincare, pasti sudah tidak asing lagi dengan produk kecantikan Beauty DNA Salmon Spray. Produk Beauty DNA Salmon Spray ini jadi satu-satunya produk andalan DRW Skincare karena tidak ada brand yang memproduksi barang yang sama. Keunikan inilah yang banyak menarik pelanggan untuk menggunakan produk yang satu ini. Dipercaya dapat membantu mencerahkan dan melembapkan kulit, kamu harus tahu cara pakai Beauty DNA Salmon Spray DRW Skincare yang tepat untuk dapatkan hasil yang maksimal.",
+"Merawat kulit bukan hanya dari dalam saja, namun juga dari luar. Perawatan kulit dari luar bisa melalui penggunaan produk-produk skincare hingga makeup yang dapat mempercantik wajah. Salah satu produk yang efektif membantu untuk merawat kulit adalah Beauty DNA Salmon Spray. Tak hanya serum, moisturizer, maupun sunscreen, Beauty DNA Salmon Spray juga berfungsi merawat kulit dari luar yang cara pakainya lebih mudah.",
+    ],
+},
+
+"breast-cream": {
+    manfaat: [
+"Mengencangkan payudara: Cream ini membantu mengencangkan payudara yang mengendur.",
+"Membesarkan payudara: Dapat digunakan untuk memperbesar ukuran payudara yang kecil.", 
+"Mencerahkan kulit sekitar payudara: Cream ini membantu mencerahkan kulit di sekitar payudara.",
+"Mengangkat payudara yang kendur: Cream ini dapat membantu mengangkat payudara yang terlalu rendah.", 
+"Membantu menjaga elastisitas kulit: Cream ini berfungsi untuk menjaga elastisitas kulit di sekitar payudara.",
+    ],
+
+    caraPakai: [
+"Penggunaan Breast Cream DRW Skincare sangatlah sederhana.",
+"Cukup ambil krim secukupnya, kemudian oleskan secara merata di sekitar payudara.",
+"Pijat payudara dengan Breast Cream DRW Skincare dari arah luar ke dalam.",
+"Produk ini baik digunakan pada pagi dan sore hari setelah mandi.",
+    ],
+
+    description: [
+"Ingin punya payudara sehat dan kencang? Pakai Breast Cream DRW Skincare untuk atasi masalah payudaramu! Ketahui apa saja manfaat, kandungan, dan cara pakai Breast Cream DRW Skincare dalam artikel berikut.",
+"Breast Cream DRW Skincare merupakan produk skincare yang diformulasikan khusus untuk mengatasi masalah payudara. Seorang wanita tentunya diciptakan dengan bentuk dan keadaan payudara yang berbeda.",
+"Agar payudara lebih sehat dan bernutrisi, DRW Skincare menciptakan Breast Cream DRW Skincare sebagai produk alternatif. Mengandung collagen bovine dan multivitamin, Breast Cream DRW Skincare ini memiliki banyak manfaat untuk menjaga kesehatan payudara.",
+    ],
+},
+
+
+
 }
+
 
 /* =====================================================
    GABUNGKAN DETAIL KE MASING-MASING PRODUK
