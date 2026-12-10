@@ -755,21 +755,6 @@ const PRODUCTS = [
 
 const PRODUCT_DETAILS = {
 
-"facial-wash-oily-acne-110-ml": {
-    caraPakai: [
-        "Langkah penggunaan pertama.",
-        "Langkah penggunaan kedua.",
-        "Langkah penggunaan ketiga.",
-        "Bilas wajah hingga bersih."
-    ],
-
-    manfaat: [
-        "Manfaat pertama sesuai informasi resmi produk.",
-        "Manfaat kedua sesuai informasi resmi produk.",
-        "Manfaat ketiga sesuai informasi resmi produk."
-    ]
-},
-
     "3-in-1-exfoliating-gel-100-ml": {
         caraPakai: [
             "Ambil secukupnya exfoliating gel",
