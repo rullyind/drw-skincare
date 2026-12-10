@@ -170,9 +170,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="detail-badge" id="detailBadge">DRW SKINCARE</div>
 <div class="detail-category" id="detailCategory">Perawatan Wajah</div>
 <h1 class="detail-title" id="detailProductName">Memuat produk...</h1>
-<div class="rating">
+<div class="rating" id="detailRating">
 <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-<span>4.9 Â· 128 Reviews</span>
+<span id="detailRatingText">Memuat review...</span>
 </div>
 <div class="detail-price" id="detailPrice">Memuat harga...</div>
 <div class="detail-price-level" id="detailPriceLevel">Harga Umum</div>
@@ -252,6 +252,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="toast"></div>
 
+<!-- Database produk memuat Cara Pakai dan Manfaat berdasarkan ID masing-masing produk. -->
 <script src="assets/js/products-data.js"></script>
 
 <script>
@@ -303,7 +304,7 @@ if(lines.length>1){
 const list=document.createElement(type==="cara"?"ol":"ul");
 lines.forEach(line=>{
 const li=document.createElement("li");
-li.textContent=line.replace(/^[\d.)-]+\s*/,"").replace(/^[-â€¢]\s*/,"");
+li.textContent=line.replace(/^[\d.)-]+\s*/,"").replace(/^[-ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢]\s*/,"");
 list.appendChild(li);
 });
 el.appendChild(list);
@@ -351,6 +352,25 @@ document.title=(product.name||"Detail Produk")+" |DRW SKINCARE";
 $("detailProductName").textContent=product.name||"Produk DRW SKINCARE";
 $("breadcrumbProduct").textContent=product.name||"Detail Produk";
 $("infoProductName").textContent=product.name||"-";
+
+/* Rating dan jumlah review memakai data produk yang sama
+   dengan halaman product.html (products-data.js). */
+const ratingValue = Number(product.rating);
+const reviewCount = Number(product.reviews);
+const ratingElement = $("detailRating");
+const ratingText = $("detailRatingText");
+
+if (
+    Number.isFinite(ratingValue) &&
+    ratingValue > 0 &&
+    Number.isFinite(reviewCount) &&
+    reviewCount >= 0
+) {
+    ratingElement.style.display = "flex";
+    ratingText.textContent = `${Math.min(5, ratingValue).toFixed(1)} (${reviewCount})`;
+} else {
+    ratingElement.style.display = "none";
+}
 
 $("detailCategory").textContent=product.category||"Perawatan Wajah";
 $("infoCategory").textContent=product.category||"Perawatan Wajah";
@@ -427,7 +447,7 @@ setTimeout(()=>el.classList.remove("show"),1800);
 
 $("addToCart").onclick=()=>{
 addProductToCart();
-toast("âœ“ Produk berhasil masuk keranjang");
+toast("ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Produk berhasil masuk keranjang");
 };
 
 $("buyNow").onclick=()=>{
@@ -441,7 +461,7 @@ window.location.href="cart.html";
 
 updateCartCount();
 
-console.log("âœ… PRODUCT DETAIL AKTIF:",product);
+console.log("ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ PRODUCT DETAIL AKTIF:",product);
 })();
 </script>
 </body>
