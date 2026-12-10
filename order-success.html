@@ -2,159 +2,182 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff7fa">
-<title>Pesanan Berhasil | DRW Skincare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d83f83">
+<title>Nota Pesanan | Rara DRW Skincare</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/order-success-fix.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#d83f83;--pink2:#f07caf;--pale:#fff3f8;--gold:#c49a55;--ink:#302638;--muted:#817582;--line:#f0dce6;--white:#fff}
+*{box-sizing:border-box}
+html{min-height:100%;background:#fff8fb}
+body{margin:0;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(circle at 8% 5%,#ffe5f0 0,transparent 28%),radial-gradient(circle at 94% 80%,#fff0d9 0,transparent 25%),#fff8fb;}
+.page{width:min(1040px,100%);margin:0 auto;padding:34px 22px 56px}
+.success{text-align:center;margin:0 auto 24px;max-width:680px}
+.success-mark{width:54px;height:54px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:linear-gradient(135deg,#e95d9d,#c83278);color:#fff;font-size:25px;box-shadow:0 8px 22px #d83f8330}
+.eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:800;color:var(--pink);text-transform:uppercase}
+.success h1{font:600 clamp(28px,4vw,39px)/1.15 'Playfair Display',serif;margin:8px 0;color:#392b38}
+.success p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+.receipt{position:relative;isolation:isolate;overflow:hidden;background:#fff;border:1px solid #efdce5;border-radius:22px;padding:clamp(22px,4vw,42px);box-shadow:0 18px 55px #75445b12}
+.receipt:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:7px;background:linear-gradient(90deg,var(--pink),#f6b3ce,var(--gold))}
+.receipt:after{content:"RARA DRW SKINCARE  â€¢  DIREKTUR";position:absolute;z-index:-1;top:48%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);white-space:nowrap;font:700 clamp(15px,2.3vw,25px) 'Playfair Display',serif;letter-spacing:3px;color:#c77a970d;pointer-events:none}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;padding-bottom:25px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:15px;min-width:0}
+.brand img{width:118px;max-height:82px;object-fit:contain;object-position:left center}
+.brand-copy strong{display:block;font-size:16px;letter-spacing:.2px;color:#b82f70}
+.brand-copy span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.doc{text-align:right;flex:0 0 auto}
+.doc h2{font:600 29px 'Playfair Display',serif;margin:0 0 9px}
+.doc small{display:block;font-size:9px;letter-spacing:1.4px;color:var(--muted);font-weight:800}
+.doc strong{display:block;color:var(--pink);font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.section-title{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:#a14b75;font-weight:800;margin:0 0 13px}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.info{min-width:0;background:#fff9fc;border:1px solid #f5e8ee;border-radius:13px;padding:13px 14px}
+.info span{display:block;font-size:10px;color:var(--muted);margin-bottom:6px}
+.info strong{display:block;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.customer{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.customer .info{background:#fff}
+.products{padding:23px 0 20px;border-bottom:1px solid var(--line)}
+.product-head{display:grid;grid-template-columns:minmax(0,1fr) 90px 120px;gap:12px;padding:0 12px 10px;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.product-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 120px;gap:12px;align-items:center;padding:14px 12px;border-top:1px solid #f5edf1}
+.product-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.product-detail{display:block;margin-top:4px;font-size:10px;color:var(--muted);font-weight:400}
+.qty{text-align:center;font-size:12px;color:#5c4d59}
+.price{text-align:right;font-size:12px;font-weight:700;white-space:nowrap}
+.empty{padding:18px 12px;color:var(--muted);font-size:12px}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,350px);gap:28px;padding-top:22px}
+.note{font-size:11px;color:var(--muted);line-height:1.8}
+.note strong{color:#594553}
+.summary{border:1px solid var(--line);border-radius:15px;padding:16px 18px;background:#fffafd}
+.sumline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:12px;color:#766976}
+.sumline strong{color:#403342;white-space:nowrap}
+.grand{border-top:1px dashed #dfb6c8;margin-top:8px;padding-top:14px;color:#4b3042;font-weight:800;font-size:13px}
+.grand strong{font-size:20px;color:var(--pink)}
+.signature{display:flex;justify-content:flex-end;padding-top:28px}
+.signbox{width:220px;text-align:center}
+.signbox .place{font-size:11px;color:var(--muted)}
+.signbox img{display:block;width:170px;height:95px;object-fit:contain;margin:2px auto 0}
+.signbox strong{display:block;font-size:13px;color:#a82f69}
+.signbox span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.footer{margin-top:22px;padding-top:15px;border-top:1px solid var(--line);text-align:center;color:#9b8b96;font-size:10px;line-height:1.7}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px auto 0}
+.btn{appearance:none;border:0;border-radius:999px;padding:13px 22px;min-height:46px;font:700 12px 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
+.btn-primary{color:#fff;background:linear-gradient(100deg,var(--pink),#bd2d72);box-shadow:0 8px 18px #d83f8328}
+.btn-secondary{color:#b83272;background:#fff;border:1px solid #e8b4ca}
+.btn:hover{transform:translateY(-2px)}
+@media(max-width:680px){.page{padding:20px 12px 36px}.success{margin-bottom:17px}.success p{font-size:12px}.receipt{padding:22px 16px;border-radius:17px}.head{flex-direction:column;gap:16px;padding-bottom:18px}.brand{gap:10px}.brand img{width:86px;max-height:65px}.brand-copy strong{font-size:14px}.doc{text-align:left;width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;gap:5px 10px}.doc h2{font-size:25px;grid-column:1/-1}.doc small{align-self:center}.doc strong{margin:0;text-align:right}.info-grid{grid-template-columns:1fr 1fr;gap:8px;padding:17px 0}.info{padding:11px}.customer{grid-template-columns:1fr;gap:8px;padding:17px 0}.product-head{grid-template-columns:minmax(0,1fr) 42px 88px;padding:0 5px 9px;font-size:9px}.product-row{grid-template-columns:minmax(0,1fr) 42px 88px;gap:7px;padding:12px 5px}.product-name{font-size:11px}.product-detail{font-size:9px}.qty,.price{font-size:10px}.bottom{grid-template-columns:1fr;gap:14px;padding-top:17px}.summary{padding:14px}.grand strong{font-size:18px}.signature{padding-top:20px}.signbox{width:190px}.signbox img{width:145px;height:82px}.actions{gap:8px;margin-top:16px}.btn{flex:1 1 145px;padding:12px 10px;font-size:11px}}
+@media(max-width:360px){.page{padding-left:8px;padding-right:8px}.receipt{padding:18px 12px}.brand img{width:72px}.brand-copy strong{font-size:12px}.product-head{grid-template-columns:minmax(0,1fr) 34px 76px}.product-row{grid-template-columns:minmax(0,1fr) 34px 76px}.product-name{font-size:10px}.price{font-size:9px}.doc h2{font-size:22px}}
+@media print{@page{size:A4;margin:12mm}html,body{background:#fff!important}.page{width:100%;max-width:none;padding:0}.success,.actions{display:none!important}.receipt{border:1px solid #e6d7df;box-shadow:none;border-radius:0;padding:22px}.receipt:before{height:5px}.receipt:after{color:#c77a970d;print-color-adjust:exact;-webkit-print-color-adjust:exact}.info,.summary{print-color-adjust:exact;-webkit-print-color-adjust:exact}.product-row,.info,.summary{break-inside:avoid}.footer{margin-top:14px}}
+</style>
 </head>
-<body class="order-success-body">
-<main class="order-success-page">
-<section class="order-success-card">
-  <div class="success-icon">Drw</div>
-  <span class="success-label">ORDER CONFIRMED</span>
-  <h1>Pesanan <em>Berhasil!</em></h1>
-  <p class="success-message">Terima kasih telah berbelanja di <strong>DRW Skincare</strong>. Pesanan kamu sudah berhasil dibuat dan akan segera kami proses.</p>
-  <div class="order-number-box"><span>NOMOR PESANAN</span><strong id="orderNumber">DRW-000000</strong></div>
-
-  <div class="success-info">
-    <div><span>Status Pesanan</span><strong class="status-success">Pesanan Berhasil</strong></div>
-    <div><span>Nama Pemesan</span><strong id="customerName">-</strong></div>
-    <div><span>Metode Pembayaran</span><strong id="paymentMethod">-</strong></div>
-    <div><span>Tanggal Pesanan</span><strong id="orderDate">-</strong></div>
-  </div>
-
-  <section class="order-receipt" id="orderReceipt">
-    <header class="receipt-header">
-      <div class="receipt-brand">
-        <img src="assets/images/logo/logo.png" alt="DRW Skincare" class="note-logo-image" onerror="this.style.display='none'">
-        <span>PREMIUM SKINCARE</span><h2>Nota Pesanan</h2>
-      </div>
-      <div class="receipt-order-number"><span>NOMOR PESANAN</span><strong id="receiptOrderNumber">DRW-000000</strong></div>
-    </header>
-    <div class="receipt-divider"></div>
-    <div class="receipt-customer-grid">
-      <div><span>Nama Pemesan</span><strong id="receiptCustomerName">-</strong></div>
-      <div><span>Email</span><strong id="receiptEmail">-</strong></div>
-      <div><span>No. Telepon</span><strong id="receiptPhone">-</strong></div>
-      <div><span>Alamat Pengiriman</span><strong id="receiptAddress">-</strong></div>
-    </div>
-    <div class="receipt-divider"></div>
-    <div class="receipt-products">
-      <div class="receipt-products-title"><strong>Rincian Produk</strong><strong>Total</strong></div>
-      <div id="receiptProductsList"><p class="receipt-empty">Memuat rincian produk...</p></div>
-    </div>
-    <div class="receipt-divider"></div>
-    <div class="receipt-summary">
-      <div><span>Total Jumlah Produk</span><strong id="receiptQuantity">0 item</strong></div>
-      <div><span>Subtotal Produk</span><strong id="receiptSubtotal">Rp0</strong></div>
-      <div><span>Pengiriman</span><strong id="receiptShipping">Rp0</strong></div>
-      <div class="receipt-grand-total"><span>Total Pembayaran</span><strong id="receiptTotal">Rp0</strong></div>
-    </div>
-    <button type="button" class="receipt-print-btn" onclick="window.print()">Cetak / Simpan Nota <span>>></span></button>
-    <p class="receipt-thanks">Terima kasih telah mempercayakan perawatan kulitmu kepada DRW Skincare.</p>
-  </section>
-
-  <h3 class="next-title">Selanjutnya</h3>
-
-<div class="next-steps">
-
-  <div class="order-step">
-    <img
-      src="assets/images/products/pesanan-di-proses.png"
-      alt="Pesanan Di Proses"
-    >
-    <strong>Pesanan Di Proses</strong>
-    <small>Kami akan memproses pesanan kamu.</small>
-  </div>
-
-  <div class="order-step">
-    <img
-      src="assets/images/products/pesanan-disiapkan.png"
-      alt="Pesanan Disiapkan"
-    >
-    <strong>Pesanan Disiapkan</strong>
-    <small>Produk sedang dipersiapkan untuk dikirim.</small>
-  </div>
-
-  <div class="order-step">
-    <img
-      src="assets/images/products/pesanan-dikirim.png"
-      alt="Pesanan Dikirim"
-    >
-    <strong>Pesanan Dikirim</strong>
-    <small>Pesanan akan dikirim ke alamat kamu.</small>
-  </div>
-
-</div>
-  <div class="success-actions">
-    <a href="products.html" class="success-shop-link">BELANJA LAGI</a>
-    <a href="index.html" class="success-home-btn">KEMBALI KE HOME</a>
-  </div>
-  <p class="success-secure">Secure &amp; Protected order</p>
+<body>
+<main class="page">
+  <section class="success" aria-label="Status pesanan">
+    <div class="success-mark">Drw</div>
+    <div class="eyebrow">Pesanan Berhasil</div>
+    <h1>Nota Pesanan</h1>
 </section>
+
+  <article class="receipt" id="orderReceipt">
+    <header class="head">
+      <div class="brand">
+        <div class="brand-copy">
+            <strong>RARA DRW SKINCARE</strong>
+            <span>Distributor Produk Drw Skincare</span>
+            <span>+62823-8143-2222-Indonesia</span>
+        </div>
+      </div>
+      <div class="doc">
+        <small>NOMOR PESANAN</small><strong id="receiptOrderNumber"><DRW-000000></DRW-000000></strong></div>
+    </header>
+
+    <section class="info-grid" aria-label="Informasi pesanan">
+      <div class="info"><span>Tanggal pesanan</span><strong id="receiptDate">-</strong></div>
+      <div class="info"><span>Status pesanan</span><strong id="receiptStatus">Pesanan diterima</strong></div>
+      <div class="info"><span>Metode pembayaran</span><strong id="receiptPaymentMethod">-</strong></div>
+    </section>
+
+    <section class="customer" aria-label="Informasi pelanggan">
+      <div><h3 class="section-title">Informasi pelanggan</h3>
+        <div class="info"><span>Nama pelanggan</span><strong id="customerName">Tidak tersedia</strong></div>
+      </div>
+      <div><h3 class="section-title">Pengiriman</h3>
+        <div class="info"><span>Alamat pengiriman</span><strong id="customerAddress">Tidak tersedia</strong></div>
+      </div>
+    </section>
+
+    <section class="products">
+      <h3 class="section-title">Rincian produk</h3>
+      <div class="product-head"><span>Produk</span><span style="text-align:center">Qty</span><span style="text-align:right">Jumlah</span></div>
+      <div id="receiptProductsList"><div class="empty">Memuat rincian produk...</div></div>
+    </section>
+
+    <section class="bottom">
+      <div class="summary" aria-label="Ringkasan pembayaran">
+        <div class="sumline"><span>Subtotal produk</span><strong id="receiptSubtotal">Rp0</strong></div>
+        <div class="sumline"><span>Ongkos kirim</span><strong id="receiptShipping">Rp0</strong></div>
+        <div class="sumline"><span>Diskon</span><strong id="receiptDiscount">Rp0</strong></div>
+        <div class="sumline grand"><span>Total pembayaran</span><strong id="receiptTotal">Rp0</strong></div>
+      </div>
+
+<div class="note"><strong>Catatan:</strong><br><span id="orderNote"></div>
+
+    </section>
+
+    <section class="signature">
+      <div class="signbox"><div class="place">Hormat kami,</div><img src="assets/images/products/TTD RARA.png" alt="Tanda tangan Rara DRW Skincare" onerror="this.style.display='none'"><strong>Rara DRW Skincare</strong><span>Direktur</span></div>
+    </section>
+    <footer class="footer">Terima kasih telah berbelanja bersama kami.<br>Nota ini dibuat secara elektronik.</footer>
+  </article>
+
+  <div class="actions">
+    <button class="btn btn-primary" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+    <button class="btn btn-secondary" type="button" onclick="window.location.href='index.html'">Kembali ke Beranda</button>
+    <button class="btn btn-secondary" type="button" onclick="window.location.href='products.html'">Lanjut Belanja</button>
+  </div>
 </main>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const $ = id => document.getElementById(id);
-  const rupiah = value => "Rp" + Math.max(0, Number(value) || 0).toLocaleString("id-ID");
-  const val = (value, fallback = "-") => value === undefined || value === null || value === "" ? fallback : String(value);
-  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-  let order = null;
-  try { order = JSON.parse(localStorage.getItem("drwOrder") || "null"); }
-  catch (e) { console.error("Data pesanan tidak dapat dibaca:", e); }
-
-  const savedNumber = localStorage.getItem("drwOrderNumber");
-  const number = val(order && order.orderNumber, savedNumber || "DRW-000000");
-  $("orderNumber").textContent = number;
-  $("receiptOrderNumber").textContent = number;
-
-  if (!order) {
-    $("receiptProductsList").innerHTML = '<p class="receipt-empty">Data rincian pesanan tidak ditemukan pada perangkat ini. Silakan hubungi admin dengan nomor pesanan di atas.</p>';
-    return;
-  }
-
-  const customer = order.customer || {};
-  const products = Array.isArray(order.products) ? order.products : [];
-  $("customerName").textContent = val(customer.name);
-  $("paymentMethod").textContent = val(order.paymentMethod || order.payment || order.payment_method, "Belum ditentukan");
-  $("orderDate").textContent = order.createdAt ? new Date(order.createdAt).toLocaleString("id-ID", {dateStyle:"medium",timeStyle:"short"}) : new Date().toLocaleDateString("id-ID");
-  $("receiptCustomerName").textContent = val(customer.name);
-  $("receiptEmail").textContent = val(customer.email);
-  $("receiptPhone").textContent = val(customer.phone);
-  $("receiptAddress").textContent = val([customer.address, customer.city, customer.postal].filter(Boolean).join(", "));
-
-  const list = $("receiptProductsList");
-  list.innerHTML = "";
-  let calculatedSubtotal = 0, quantityTotal = 0;
-  products.forEach(product => {
-    const name = val(product.name || product.title || product.productName || product.nama, "Produk DRW Skincare");
-    const price = Number(String(product.price ?? product.harga ?? 0).replace(/[^\d.-]/g, "")) || 0;
-    const quantity = Math.max(1, parseInt(product.quantity ?? product.qty, 10) || 1);
-    const lineTotal = price * quantity;
-    calculatedSubtotal += lineTotal;
-    quantityTotal += quantity;
-    const row = document.createElement("article");
-    row.className = "receipt-product";
-    row.innerHTML = `<div class="receipt-product-info"><strong>${safe(name)}</strong><span>${quantity} @— ${rupiah(price)}</span></div><strong class="receipt-product-price">${rupiah(lineTotal)}</strong>`;
-    list.appendChild(row);
+(function(){
+  const read=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}};
+  const order=read('drwOrder')||{};
+  const $=(id)=>document.getElementById(id);
+  const set=(id,value)=>{const el=$(id);if(el)el.textContent=value??'-'};
+  const money=(v)=>'Rp'+(Number(String(v??0).replace(/[^0-9.-]/g,''))||0).toLocaleString('id-ID');
+  const first=(obj,keys,fallback='')=>{for(const k of keys){if(obj&&obj[k]!==undefined&&obj[k]!==null&&obj[k]!=='')return obj[k]}return fallback};
+  const orderNo=first(order,['orderNumber','invoiceNumber','orderId'],localStorage.getItem('drwOrderNumber')||'DRW-000000');
+  set('receiptOrderNumber',orderNo);
+  const paymentLabels={bank:'Transfer Bank',cod:'Bayar di Tempat (COD)',ewallet:'E-Wallet'};
+  set('receiptPaymentMethod',first(order,['paymentMethodLabel'],paymentLabels[order.paymentMethod]||'Belum ditentukan'));
+  set('receiptStatus',first(order,['status','statusLabel'],'Pesanan diterima'));
+  const dateValue=order.createdAt?new Date(order.createdAt):new Date();
+  set('receiptDate',isNaN(dateValue)?'-':dateValue.toLocaleString('id-ID',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}));
+  const customer=order.customer||order.shippingAddress||order.address||{};
+  set('customerName',first(order,['customerName','name','nama'],first(customer,['name','nama','fullName'],'Tidak tersedia')));
+  const addressParts=[first(customer,['address','alamat'],first(order,['addressText','alamat'],'') ),first(customer,['city','kota'],order.city||''),first(customer,['province','provinsi'],order.province||''),first(customer,['postalCode','kodePos'],order.postalCode||'')].filter(Boolean);
+  set('customerAddress',addressParts.length?addressParts.join(', '):'Tidak tersedia pada data pesanan');
+  set('orderNote',first(order,['note','notes','catatan'],'Jika ada pertanyaan mengenai pesanan, silakan hubungi 082381432222.'));
+  const list=$('receiptProductsList');
+  const products=Array.isArray(order.products)?order.products:[];
+  list.replaceChildren();
+  if(!products.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Rincian produk tidak tersedia pada data pesanan.';list.appendChild(empty)}
+  products.forEach(p=>{
+    const name=first(p,['name','title','productName','nama'],'Produk DRW Skincare');
+    const price=Number(String(first(p,['price','harga'],0)).replace(/[^0-9.-]/g,''))||0;
+    const qty=Math.max(1,Number(first(p,['quantity','qty','jumlah'],1))||1);
+    const row=document.createElement('div');row.className='product-row';
+    const info=document.createElement('div');const title=document.createElement('div');title.className='product-name';title.textContent=name;
+    const detail=document.createElement('span');detail.className='product-detail';detail.textContent='Harga satuan: '+money(price);info.append(title,detail);
+    const q=document.createElement('div');q.className='qty';q.textContent=qty;
+    const total=document.createElement('div');total.className='price';total.textContent=money(price*qty);
+    row.append(info,q,total);list.appendChild(row);
   });
-  if (!products.length) list.innerHTML = '<p class="receipt-empty">Tidak ada rincian produk yang tersimpan.</p>';
-
-  const storedSubtotal = Number(order.subtotal);
-  const shipping = Number(order.shipping ?? order.shippingCost ?? 0) || 0;
-  const subtotal = Number.isFinite(storedSubtotal) && storedSubtotal >= 0 ? storedSubtotal : calculatedSubtotal;
-  const storedTotal = Number(order.total);
-  const total = Number.isFinite(storedTotal) && storedTotal >= 0 ? storedTotal : subtotal + shipping;
-  $("receiptQuantity").textContent = quantityTotal + " item";
-  $("receiptSubtotal").textContent = rupiah(subtotal);
-  $("receiptShipping").textContent = rupiah(shipping);
-  $("receiptTotal").textContent = rupiah(total);
-});
+  const subtotal=Number(order.subtotal)||products.reduce((s,p)=>s+(Number(String(first(p,['price','harga'],0)).replace(/[^0-9.-]/g,''))||0)*(Math.max(1,Number(first(p,['quantity','qty','Jumlah'],1))||1)),0);
+  const shipping=Number(first(order,['shipping','shippingCost','ongkir'],0))||0;
+  const discount=Number(first(order,['discount','diskon'],0))||0;
+  const total=Number(order.total)||Math.max(0,subtotal+shipping-discount);
+  set('receiptSubtotal',money(subtotal));set('receiptShipping',money(shipping));set('receiptDiscount',money(discount));set('receiptTotal',money(total));
+})();
 </script>
 </body>
 </html>
