@@ -5,8 +5,6 @@
    assets/css/style.css
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
 :root {
     --pink-soft: #e778a1;
     --pink-blush: #e484a9;
@@ -29,48 +27,10 @@
     --transition: .35s cubic-bezier(.2,.7,.2,1);
 }
 
-* {
-    box-sizing: border-box;
-    margin: 10  ;
-    padding: 0;
-    text-align: center;
-}
 
 html {
     scroll-behavior: smooth;
 }
-
-body {
-    font-family: 'DM Sans', sans-serif;
-    color: var(--text);
-    line-height: 1.25;
-    overflow-x: hidden;
-    font-size: small;
-}
-/* =========================================================
-   CATEGORY CARD — PINK FANTA TOUCH EFFECT
-========================================================= */
-
-.category-card {
-    position: relative;
-    overflow: hidden;
-
-    background: #ffffff;
-    color: #542b3f;
-
-    border: 1px solid #f1dce7;
-    border-radius: 22px;
-
-    transition:
-        background .35s ease,
-        color .35s ease,
-        border-color .35s ease,
-        box-shadow .35s ease,
-        transform .35s ease;
-
-    cursor: pointer;
-}
-
 
 /* =========================================================
    SAAT DISENTUH / HOVER
@@ -193,32 +153,6 @@ body {
 
 }   
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: .25;
-    background-image: 
-        radial-gradient(circle, rgba(238, 151, 85, 0.9) 0 1px, transparent 1.5px);
-    background-size: 75px 75px;
-    mask-image: linear-gradient(to bottom, rgb(147, 8, 138), transparent 75%);
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-button {
-    font: inherit;
-}
-
-img {
-    max-width: 100%;
-    display: auto;
-}
 
 /* =========================================================
    TOP BAR
@@ -500,18 +434,6 @@ img {
    HERO
    ========================================================= */
 
-.hero {
-    min-height: 650px;
-    padding: 1px 6%;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 75% 35%, rgba(255, 63, 134, .17), transparent 24%),
-        radial-gradient(circle at 90% 75%, rgba(255, 185, 209, .45), transparent 27%),
-      
-}
 
 .hero::before,
 .hero::after {
@@ -544,10 +466,12 @@ img {
     animation: twinkle 3.5s ease-in-out infinite;
 }
 
+
 .hero-content {
     width: min(650px, 90%);
     position: relative;
     z-index: 2;
+    transform: translateX(-300px);
 }
 
 .hero-eyebrow,
@@ -656,20 +580,6 @@ img {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 18px;
-}
-
-.category-card {
-    min-height: 25px;
-    display:grid;
-    flex-direction:var(--shadow-heavy) ;
-    justify-content:var(--fanta-dark);
-    position-area: var(--pink-strong);
-    overflow:hidden;
-    border-radius: 25px;
-    border: 1px solid rgba(239,95,145,.12);
-    background: #ec049f9d;
-    box-shadow: 0 32px 35px rgba(188,72,115,.08);
-    transition: var(--transition);
 }
 
 .category-card:hover {
@@ -2020,205 +1930,15 @@ footer > p {
    Pink Fanta + White Glow + Soft Gold
    ===================================================== */
 
-body {
-    position: relative;
-    background:
-        radial-gradient(
-            circle at 15% 20%,
-            rgba(255, 105, 180, 0.25) 0%,
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 85% 15%,
-            rgba(255, 215, 150, 0.20) 0%,
-            transparent 30%
-        ),
-        radial-gradient(
-            circle at 50% 80%,
-            rgba(255, 20, 147, 0.16) 0%,
-            transparent 40%
-        ),
-        linear-gradient(
-            135deg,
-            #fff7fb 0%,
-            #ffe8f4 35%,
-            #fff 65%,
-            #fff0f8 100%
-        );
-
-    background-attachment: fixed;
-    overflow-x: hidden;
-}
 
 
-/* Lapisan cahaya bergerak */
-body::before {
-    content: "";
-    position: fixed;
-    inset: -50%;
-    pointer-events: none;
-    z-index: -1;
 
-    background:
-        radial-gradient(
-            circle,
-            rgba(255,255,255,0.85) 0%,
-            rgba(255,182,220,0.20) 18%,
-            transparent 45%
-        );
-
-    animation: premiumGlow 12s ease-in-out infinite alternate;
-}
-
-
-/* Kilauan kedua */
-body::after {
-    content: "";
-    position: fixed;
-    width: 500px;
-    height: 500px;
-    top: 5%;
-    right: -180px;
-
-    pointer-events: none;
-    z-index: -1;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(255,20,147,0.18) 0%,
-            rgba(255,105,180,0.10) 35%,
-            transparent 70%
-        );
-
-    filter: blur(20px);
-
-    animation: floatingGlow 9s ease-in-out infinite;
-}
-
-
-/* Animasi cahaya utama */
-@keyframes premiumGlow {
-
-    0% {
-        transform: translate(-8%, -5%) scale(0.95);
-        opacity: 0.65;
-    }
-
-    50% {
-        transform: translate(5%, 5%) scale(1.05);
-        opacity: 0.90;
-    }
-
-    100% {
-        transform: translate(-3%, 10%) scale(1.10);
-        opacity: 0.70;
-    }
-}
-
-
-/* Animasi glow melayang */
-@keyframes floatingGlow {
-
-    0% {
-        transform: translate(0, 0) scale(1);
-        opacity: 0.55;
-    }
-
-    50% {
-        transform: translate(-100px, 80px) scale(1.2);
-        opacity: 0.85;
-    }
-
-    100% {
-        transform: translate(30px, 140px) scale(0.95);
-        opacity: 0.55;
-    }
-}
 /* =====================================================
    RARA DRW SKINCARE — PREMIUM GLOW BACKGROUND
    Pink Fanta + White Glow + Soft Gold
    ===================================================== */
 
-body {
-    position: relative;
-    background:
-        radial-gradient(
-            circle at 15% 20%,
-            rgba(255, 105, 180, 0.25) 0%,
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 85% 15%,
-            rgba(255, 215, 150, 0.20) 0%,
-            transparent 30%
-        ),
-        radial-gradient(
-            circle at 50% 80%,
-            rgba(255, 20, 147, 0.16) 0%,
-            transparent 40%
-        ),
-        linear-gradient(
-            135deg,
-            #fff7fb 0%,
-            #ffe8f4 35%,
-            #fff 65%,
-            #fff0f8 100%
-        );
 
-    background-attachment: fixed;
-    overflow-x: hidden;
-}
-
-
-/* Lapisan cahaya bergerak */
-body::before {
-    content: "";
-    position: fixed;
-    inset: -50%;
-    pointer-events: none;
-    z-index: -1;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(255,255,255,0.85) 0%,
-            rgba(255,182,220,0.20) 18%,
-            transparent 45%
-        );
-
-    animation: premiumGlow 12s ease-in-out infinite alternate;
-}
-
-
-/* Kilauan kedua */
-body::after {
-    content: "";
-    position: fixed;
-    width: 500px;
-    height: 500px;
-    top: 5%;
-    right: -180px;
-
-    pointer-events: none;
-    z-index: -1;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(255,20,147,0.18) 0%,
-            rgba(255,105,180,0.10) 35%,
-            transparent 70%
-        );
-
-    filter: blur(20px);
-
-    animation: floatingGlow 9s ease-in-out infinite;
-}
 
 
 /* Animasi cahaya utama */
@@ -2269,10 +1989,6 @@ body::after {
 /* =========================
    BODY BACKGROUND
    ========================= */
-
-html {
-    scroll-behavior: smooth;
-}
 
 body {
     position: relative;
@@ -3507,4 +3223,613 @@ body::after {
 
 .category-item {
     animation: categoryGlow 4s ease-in-out infinite;
+}
+
+/* =========================================================
+   DRW SKINCARE
+   SEARCH SYSTEM — FINAL
+========================================================= */
+
+.search-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: none;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    padding: 90px 20px 30px;
+
+    background: rgba(35, 18, 28, .65);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    opacity: 0;
+
+    transition:
+        opacity .25s ease;
+}
+
+
+.search-overlay.active {
+    display: flex;
+
+    opacity: 1;
+}
+
+
+/* =========================================================
+   SEARCH BOX
+========================================================= */
+
+.search-box {
+    position: relative;
+
+    width: min(760px, 100%);
+
+    max-height: calc(100vh - 120px);
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #fff8fc
+        );
+
+    border: 1px solid rgba(232, 61, 155, .20);
+
+    border-radius: 28px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 30px 90px rgba(70, 20, 45, .30),
+        0 0 50px rgba(232, 61, 155, .12);
+
+    transform: translateY(-15px) scale(.98);
+
+    transition:
+        transform .3s ease;
+}
+
+
+.search-overlay.active .search-box {
+    transform: translateY(0) scale(1);
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.search-close {
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #f0d7e4;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    color: #8b496b;
+
+    cursor: pointer;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 16px;
+
+    transition:
+        all .25s ease;
+}
+
+
+.search-close:hover {
+    background: #e83d9b;
+
+    color: #fff;
+
+    border-color: #e83d9b;
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.search-heading {
+    padding-right: 50px;
+
+    margin-bottom: 22px;
+}
+
+
+.search-heading span {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #d93491;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.search-heading h2 {
+    margin: 0;
+
+    color: #4f3040;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 30px;
+
+    line-height: 1.2;
+}
+
+
+.search-heading p {
+    margin: 8px 0 0;
+
+    color: #8a6b79;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   SEARCH INPUT
+========================================================= */
+
+.search-input-wrap {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    height: 58px;
+
+    border: 1px solid #edcddd;
+
+    border-radius: 18px;
+
+    background: #fff;
+
+    overflow: hidden;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+
+.search-input-wrap:focus-within {
+    border-color: #e83d9b;
+
+    box-shadow:
+        0 0 0 4px rgba(232, 61, 155, .10);
+}
+
+
+.search-input-wrap > i {
+    margin-left: 18px;
+
+    color: #e83d9b;
+
+    font-size: 18px;
+}
+
+
+#globalProductSearch {
+    flex: 1;
+
+    width: 100%;
+
+    height: 100%;
+
+    border: 0;
+
+    outline: 0;
+
+    padding:
+        0 12px;
+
+    background: transparent;
+
+    color: #49313e;
+
+    font-family: inherit;
+
+    font-size: 15px;
+}
+
+
+#globalProductSearch::placeholder {
+    color: #b99aa9;
+}
+
+
+#clearProductSearch {
+    width: 42px;
+    height: 42px;
+
+    margin-right: 8px;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #a98595;
+
+    cursor: pointer;
+
+    display: grid;
+    place-items: center;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        all .2s ease;
+}
+
+
+#clearProductSearch.visible {
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+#clearProductSearch:hover {
+    background: #fff0f8;
+
+    color: #e83d9b;
+}
+
+
+/* =========================================================
+   SEARCH RESULTS
+========================================================= */
+
+.search-results {
+    margin-top: 18px;
+
+    max-height:
+        calc(100vh - 300px);
+
+    overflow-y: auto;
+
+    padding-right: 4px;
+}
+
+
+.search-results::-webkit-scrollbar {
+    width: 6px;
+}
+
+
+.search-results::-webkit-scrollbar-thumb {
+    background: #e9b8d0;
+
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   PRODUCT RESULT
+========================================================= */
+
+.search-product-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    width: 100%;
+
+    margin-bottom: 10px;
+
+    padding: 11px;
+
+    border:
+        1px solid #f2dce7;
+
+    border-radius: 18px;
+
+    background: #fff;
+
+    text-decoration: none;
+
+    color: inherit;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+.search-product-item:hover {
+    transform: translateY(-2px);
+
+    border-color: #e83d9b;
+
+    box-shadow:
+        0 10px 28px rgba(232, 61, 155, .12);
+}
+
+
+/* =========================================================
+   PRODUCT IMAGE
+========================================================= */
+
+.search-product-image {
+    flex: 0 0 72px;
+
+    width: 72px;
+    height: 72px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff5fa,
+            #ffffff
+        );
+
+    border: 1px solid #f2dce7;
+
+    overflow: hidden;
+
+    display: grid;
+    place-items: center;
+}
+
+
+.search-product-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    padding: 5px;
+}
+
+
+/* =========================================================
+   PRODUCT INFORMATION
+========================================================= */
+
+.search-product-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.search-product-name {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #4e3040;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    line-height: 1.35;
+}
+
+
+.search-product-category {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #a27b8d;
+
+    font-size: 11px;
+}
+
+
+.search-product-price {
+    display: block;
+
+    color: #e83d9b;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.search-product-arrow {
+    width: 36px;
+    height: 36px;
+
+    flex: 0 0 36px;
+
+    border-radius: 50%;
+
+    background: #fff0f8;
+
+    color: #e83d9b;
+
+    display: grid;
+    place-items: center;
+
+    transition:
+        all .2s ease;
+}
+
+
+.search-product-item:hover
+.search-product-arrow {
+    background: #e83d9b;
+
+    color: #fff;
+
+    transform: translateX(3px);
+}
+
+
+/* =========================================================
+   EMPTY / LOADING
+========================================================= */
+
+.search-empty {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 180px;
+
+    text-align: center;
+
+    gap: 7px;
+
+    color: #9b7889;
+}
+
+
+.search-empty i {
+    margin-bottom: 5px;
+
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #fff0f8;
+
+    color: #e83d9b;
+
+    font-size: 20px;
+}
+
+
+.search-empty strong {
+    color: #634353;
+
+    font-size: 14px;
+}
+
+
+.search-empty span {
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .search-overlay {
+        padding:
+            20px 12px;
+        align-items: flex-start;
+    }
+
+    .search-box {
+        width: 100%;
+
+        margin-top: 30px;
+
+        padding: 22px 15px;
+
+        border-radius: 22px;
+
+        max-height:
+            calc(100vh - 50px);
+    }
+
+    .search-heading h2 {
+        font-size: 24px;
+    }
+
+    .search-heading p {
+        font-size: 12px;
+    }
+
+    .search-input-wrap {
+        height: 54px;
+
+        border-radius: 15px;
+    }
+
+    .search-product-item {
+        gap: 10px;
+
+        padding: 9px;
+
+        border-radius: 15px;
+    }
+
+    .search-product-image {
+        width: 60px;
+        height: 60px;
+
+        flex-basis: 60px;
+    }
+
+    .search-product-name {
+        font-size: 13px;
+    }
+
+    .search-product-price {
+        font-size: 13px;
+    }
+
+    .search-product-arrow {
+        width: 32px;
+        height: 32px;
+
+        flex-basis: 32px;
+    }
+
 }
