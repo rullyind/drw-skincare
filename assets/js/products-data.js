@@ -476,7 +476,7 @@ const PRODUCTS = [
         id: "face-mist-centella-asiatica",
         name: "Face Mist Centella Asiatica",
         category: "Perawatan Wajah",
-        image: IMAGE_FOLDER + "face mist centella asiatica.webp",
+        image: IMAGE_FOLDER + "face mist centella asiatica.jpg",
         price: 75000,
         badge: "Spray",
         rating: 4.7,
