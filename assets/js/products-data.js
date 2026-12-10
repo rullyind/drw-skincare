@@ -274,7 +274,7 @@ const PRODUCTS = [
         id: "sunscreen-glowing",
         name: "Sunscreen Glowing",
         category: "Cream Siang",
-        image: IMAGE_FOLDER + "Sunscreen Glowing 2026.jpg",
+        image: IMAGE_FOLDER + "Sunscreen Glowing 2026.gif",
         price: 100000,
         badge: "Best Seller",
         rating: 4.9,
