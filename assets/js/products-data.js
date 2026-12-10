@@ -172,7 +172,7 @@ const PRODUCTS = [
         id: "day-white-cream",
         name: "Day White Cream",
         category: "Cream Siang",
-        image: IMAGE_FOLDER + "Day Cream White 2.2.png",
+        image: IMAGE_FOLDER + "Day White Cream.webp",
         price: 100000,
         rating: 4.8,
         reviews: 1247,
@@ -476,7 +476,7 @@ const PRODUCTS = [
         id: "face-mist-centella-asiatica",
         name: "Face Mist Centella Asiatica",
         category: "Perawatan Wajah",
-        image: IMAGE_FOLDER + "face mist centella asiatica.jpg",
+        image: IMAGE_FOLDER + "face mist centella asiatica.webp",
         price: 75000,
         badge: "Spray",
         rating: 4.7,
@@ -754,6 +754,21 @@ const PRODUCTS = [
 ===================================================== */
 
 const PRODUCT_DETAILS = {
+
+"facial-wash-oily-acne-110-ml": {
+    caraPakai: [
+        "Langkah penggunaan pertama.",
+        "Langkah penggunaan kedua.",
+        "Langkah penggunaan ketiga.",
+        "Bilas wajah hingga bersih."
+    ],
+
+    manfaat: [
+        "Manfaat pertama sesuai informasi resmi produk.",
+        "Manfaat kedua sesuai informasi resmi produk.",
+        "Manfaat ketiga sesuai informasi resmi produk."
+    ]
+},
 
     "3-in-1-exfoliating-gel-100-ml": {
         caraPakai: [
