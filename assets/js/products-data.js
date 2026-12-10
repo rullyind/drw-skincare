@@ -232,7 +232,7 @@ const PRODUCTS = [
         id: "paket-radiant-glow-platinum",
         name: "Paket Radiant Glow Platinum",
         category: "Paket Perawatan",
-        image: IMAGE_FOLDER + "Paket Radiant Glow Platinum.jpg",
+        image: IMAGE_FOLDER + "Paket Radiant Glow Platinum.gif",
         price: 275000,
         rating: 4.9,
         reviews: 2957,
