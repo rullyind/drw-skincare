@@ -60,7 +60,32 @@ body.order-success-body{color:var(--ink);background:radial-gradient(circle at 10
 .success-shop-link{border-color:var(--pink);color:#fff;background:var(--pink)}
 .success-shop-link:hover,.success-home-btn:hover{transform:translateY(-1px)}
 .success-secure{margin:16px 0 0;color:#a18f98;text-align:center;font-size:9px}
-@media(max-width:600px){.order-success-page{padding:16px 10px 30px}.order-success-card{padding:28px 16px 24px;border-radius:17px}.success-info{grid-template-columns:1fr}.success-info>div{border-right:0!important;border-bottom:1px solid var(--line)!important}.success-info>div:last-child{border-bottom:0!important}.receipt-header{flex-direction:column;gap:14px}.receipt-order-number{text-align:left}.order-receipt{padding:20px 15px}.receipt-customer-grid{grid-template-columns:1fr;gap:13px}.next-steps{grid-template-columns:1fr}.next-steps>div{padding:12px}.next-steps small{font-size:9px}}
+
+@media(max-width:600px){
+    .note-logo-image {
+        display: block;
+        width: 100px;
+        max-height: 50px;
+        margin: 15px 100px 15px;
+        object-position: center;
+        .receipt-header-right-h2{object-position:center;}}
+
+
+        
+    .order-success-page{padding:16px 10px 30px}
+    .order-success-card{padding:28px 16px 24px;border-radius:17px}
+    .success-info{grid-template-columns:1fr}
+    .success-info>div{border-right:0!important;border-bottom:1px solid var(--line)!important}
+    .success-info>div:last-child{border-bottom:0!important}
+    .receipt-header{flex-direction:column;gap:14px}
+   
+    .receipt-order-number{text-align:left}
+    .order-receipt{padding:20px 15px}
+    .receipt-customer-grid{grid-template-columns:1fr;gap:13px}
+    .next-steps{grid-template-columns:1fr}
+    .next-steps>div{padding:12px}
+    .next-steps small{font-size:9px}}
+
 @media print{@page{size:A4;margin:13mm}body.order-success-body{background:#fff!important}.order-success-page{min-height:0;padding:0}.order-success-card{width:100%;max-width:none;padding:0;border:0;border-radius:0;box-shadow:none}.success-icon,.success-label,.order-success-card>h1,.success-message,.order-number-box,.success-info,.next-title,.next-steps,.success-actions,.success-secure,.receipt-print-btn{display:none!important}.order-receipt{margin:0;padding:18px;border:1px solid #ddd;border-radius:0;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}.receipt-product,.receipt-summary,.receipt-customer-grid{break-inside:avoid}}
 
 /* STATUS PESANAN DRW SKINCARE */
@@ -118,4 +143,294 @@ body.order-success-body{color:var(--ink);background:radial-gradient(circle at 10
     width: 105px;
     height: 105px;
   }
+}
+
+.order-success-actions button {
+    cursor: pointer !important;
+    font-family: inherit;
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 10;
+}
+
+.order-success-actions {
+    position: relative;
+    z-index: 10;
+}
+
+/* =========================================
+   DRW SKINCARE - PREMIUM ORDER SUCCESS
+========================================= */
+
+/* KOTAK NOTA */
+.order-receipt {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 28px auto !important;
+    padding: 30px !important;
+    background: #ffffff !important;
+    border: 1px solid #f3d5e2 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 35px rgba(190, 85, 130, .07) !important;
+    box-sizing: border-box !important;
+}
+
+/* HEADER NOTA */
+.receipt-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 20px !important;
+    padding-bottom: 20px !important;
+}
+
+.receipt-header-right h2 {
+    color: #39263b !important;
+    font-size: 27px !important;
+    font-weight: 600 !important;
+    margin: 0 0 8px !important;
+}
+
+.receipt-order-number strong {
+    color: #df3986 !important;
+}
+
+/* GARIS PEMISAH */
+.receipt-divider {
+    height: 1px !important;
+    background: #f1dce5 !important;
+    margin: 18px 0 !important;
+}
+
+/* INFORMASI PESANAN */
+.receipt-meta {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px 25px !important;
+}
+
+.receipt-meta > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+.receipt-meta span {
+    color: #9b8290 !important;
+    font-size: 12px !important;
+}
+
+.receipt-meta strong {
+    color: #403044 !important;
+    font-size: 13px !important;
+}
+
+/* RINCIAN PRODUK */
+.receipt-products {
+    width: 100% !important;
+}
+
+.receipt-products-title {
+    display: flex !important;
+    justify-content: space-between !important;
+    padding: 10px 0 14px !important;
+    color: #493346 !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+}
+
+.receipt-product {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 15px !important;
+    padding: 15px 0 !important;
+    border-bottom: 1px solid #f5e7ed !important;
+}
+
+.receipt-product-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+.receipt-product-info strong {
+    color: #3d2b3c !important;
+    font-size: 13px !important;
+}
+
+.receipt-product-info span {
+    color: #9a8791 !important;
+    font-size: 11px !important;
+}
+
+.receipt-product-price {
+    color: #dc3782 !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+}
+
+/* RINGKASAN */
+.receipt-summary {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 13px !important;
+    width: 100% !important;
+}
+
+.receipt-summary > div {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 15px !important;
+}
+
+.receipt-summary span {
+    color: #927e8a !important;
+    font-size: 12px !important;
+}
+
+.receipt-summary strong {
+    color: #423044 !important;
+    font-size: 13px !important;
+}
+
+.receipt-summary .receipt-grand-total {
+    margin-top: 8px !important;
+    padding: 17px !important;
+    background: linear-gradient(
+        100deg,
+        #fff0f6,
+        #fff7fa
+    ) !important;
+    border: 1px solid #f7dce8 !important;
+    border-radius: 12px !important;
+}
+
+.receipt-grand-total span {
+    color: #573a4e !important;
+    font-weight: 700 !important;
+}
+
+.receipt-grand-total strong {
+    color: #df3986 !important;
+    font-size: 21px !important;
+}
+
+/* TOMBOL CETAK */
+.receipt-print-btn {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 22px !important;
+    border: none !important;
+    border-radius: 30px !important;
+    padding: 14px !important;
+    background: linear-gradient(
+        100deg,
+        #df83a0,
+        #e9ad52
+    ) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+}
+
+/* =========================================
+   TOMBOL BAWAH - POSISI TENGAH
+========================================= */
+
+.order-success-actions {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 25px auto 18px !important;
+    padding: 0 !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+}
+
+.order-success-actions button {
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: 175px !important;
+    min-width: 0 !important;
+    height: 43px !important;
+    padding: 10px 14px !important;
+    margin: 0 !important;
+    border-radius: 30px !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    transition: .25s ease !important;
+}
+
+/* KEMBALI */
+.order-success-actions .btn-home {
+    background: #ffffff !important;
+    color: #d93483 !important;
+    border: 1px solid #e6a2c1 !important;
+}
+
+/* LANJUT BELANJA */
+.order-success-actions .btn-shopping {
+    background: linear-gradient(
+        100deg,
+        #ec4d98,
+        #d93483
+    ) !important;
+    color: #ffffff !important;
+    border: 1px solid #d93483 !important;
+}
+
+.order-success-actions button:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 7px 17px rgba(217, 52, 131, .18) !important;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .order-receipt {
+        padding: 18px !important;
+    }
+
+    .receipt-header-right h2 {
+        font-size: 20px !important;
+    }
+
+    .receipt-meta {
+        grid-template-columns: 1fr !important;
+    }
+
+    .order-success-actions {
+        gap: 9px !important;
+    }
+
+    .order-success-actions button {
+        width: 145px !important;
+        height: 41px !important;
+        font-size: 11px !important;
+    }
+}
+
+/* CETAK NOTA */
+@media print {
+
+    .order-success-actions,
+    .receipt-print-btn {
+        display: none !important;
+    }
+
+    .order-receipt {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
 }
