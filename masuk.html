@@ -28,6 +28,10 @@
         <button class="btn-secondary" type="button" id="resetButton" style="margin-top:12px">Kirim tautan reset kata sandi</button>
         <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
       </form>
+      <form id="recoveryForm" class="hidden" style="margin-top:22px">
+        <div class="field"><label for="newPassword">Kata sandi baru (minimal 8 karakter)</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+        <button class="btn-primary" type="submit">Simpan kata sandi baru</button>
+      </form>
     </section>
   </main>
 </div>
@@ -35,13 +39,22 @@
 <script>
 (function () {
   const form = document.getElementById("loginForm");
+  const recoveryForm = document.getElementById("recoveryForm");
   const message = document.getElementById("loginMessage");
   const login = document.getElementById("loginButton");
   const reset = document.getElementById("resetButton");
   function show(text, ok) { message.textContent = text; message.classList.toggle("success", !!ok); }
   window.addEventListener("drwSupabaseReady", async function () {
-    const { data } = await window.DRW_SUPABASE.auth.getSession();
-    if (data.session) window.location.replace("portal.html");
+    const supabase = window.DRW_SUPABASE;
+    supabase.auth.onAuthStateChange(function (event) {
+      if (event === "PASSWORD_RECOVERY") {
+        form.classList.add("hidden");
+        recoveryForm.classList.remove("hidden");
+        show("Buat kata sandi baru untuk akun Anda.", true);
+      }
+    });
+    const { data } = await supabase.auth.getSession();
+    if (data.session && !window.location.hash.includes("type=recovery")) window.location.replace("portal.html");
   });
   form.addEventListener("submit", async function (event) {
     event.preventDefault(); login.disabled = true; show("Memeriksa akun…");
@@ -62,6 +75,16 @@
       if (result.error) throw result.error;
       show("Jika email terdaftar, tautan reset kata sandi akan dikirim.", true);
     } catch (error) { show(error.message || "Tidak dapat mengirim tautan reset."); }
+  });
+  recoveryForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    try {
+      const result = await window.DRW_SUPABASE.auth.updateUser({ password: document.getElementById("newPassword").value });
+      if (result.error) throw result.error;
+      show("Kata sandi berhasil diperbarui. Silakan masuk kembali.", true);
+      recoveryForm.classList.add("hidden"); form.classList.remove("hidden");
+      await window.DRW_SUPABASE.auth.signOut();
+    } catch (error) { show(error.message || "Tidak dapat memperbarui kata sandi."); }
   });
 })();
 </script>
