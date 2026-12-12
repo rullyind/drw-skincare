@@ -31,12 +31,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const subtotalRowElement =
         document.querySelector(
-            ".cart-page .cart-summary-row strong"
+            ".cart-page .summary-row strong, .cart-page .cart-summary-row strong"
         );
 
     const itemsCountElement =
         document.querySelector(
-            ".cart-page .cart-items-header > span"
+            ".cart-page .cart-items-header span"
         );
 
     const checkoutButton =
@@ -189,9 +189,18 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
 
-            return parsed
+            const normalizedCart = parsed
                 .map(normalizeProduct)
                 .filter(Boolean);
+
+            if (window.DRW_PRICE && typeof window.DRW_PRICE.getProductPrice === "function") {
+                normalizedCart.forEach(function (item) {
+                    const product = window.DRW_PRICE.getProduct(item.id);
+                    if (product) item.price = window.DRW_PRICE.getProductPrice(product);
+                });
+            }
+
+            return normalizedCart;
 
         } catch (error) {
 
@@ -1042,6 +1051,11 @@ document.addEventListener("DOMContentLoaded", function () {
     updateCartBadge();
 
     renderCart();
+
+    window.addEventListener("drwPriceChanged", function () {
+        renderCart();
+        updateCartBadge();
+    });
 
 
     console.log(
