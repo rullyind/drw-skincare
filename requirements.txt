@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+motor==3.7.1
+requests
+pyjwt==2.15.1
+python-dotenv
