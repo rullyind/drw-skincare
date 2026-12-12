@@ -1457,6 +1457,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </div>
 <script src="assets/js/products-data.js"></script>
+<script src="assets/js/clerk-client.js"></script>
+<script src="assets/js/auth-member.js"></script>
+<script src="assets/js/price-umum-data.js"></script>
+<script src="assets/js/price-level.js"></script>
 
 <script>
 
@@ -1693,10 +1697,12 @@ document.addEventListener(
                         "";
 
 
-                    const price =
-                        rupiah(
-                            product.price
-                        );
+                    const tierPrice =
+                        window.DRW_PRICE && typeof window.DRW_PRICE.getProductPrice === "function"
+                            ? window.DRW_PRICE.getProductPrice(product)
+                            : product.price;
+
+                    const price = rupiah(tierPrice);
 
 
                     card.innerHTML = `
@@ -1736,7 +1742,7 @@ document.addEventListener(
                             ${renderProductRating(product)}
 
 
-                            <div class="product-price">
+                            <div class="product-price" data-product-id="${escapeHTML(productId)}">
                                 ${price}
                             </div>
 
@@ -1939,13 +1945,19 @@ document.addEventListener(
                    agar kompatibel dengan CART V7.
                 */
 
+                const pricedProduct = Object.assign({}, product, {
+                    price: window.DRW_PRICE && typeof window.DRW_PRICE.getProductPrice === "function"
+                        ? window.DRW_PRICE.getProductPrice(product)
+                        : product.price
+                });
+
                 if (
                     typeof window.addToCart ===
                     "function"
                 ) {
 
                     window.addToCart(
-                        product,
+                        pricedProduct,
                         1
                     );
 
@@ -1999,7 +2011,7 @@ document.addEventListener(
 
                         cart.push({
 
-                            ...product,
+                            ...pricedProduct,
 
                             qty: 1,
 
