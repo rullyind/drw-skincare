@@ -53,6 +53,12 @@
         show("Buat kata sandi baru untuk akun Anda.", true);
       }
     });
+    // Also handle recovery links when the URL hash was processed before the listener attached.
+    if (window.location.hash.includes("type=recovery")) {
+      form.classList.add("hidden");
+      recoveryForm.classList.remove("hidden");
+      show("Buat kata sandi baru untuk akun Anda.", true);
+    }
     const { data } = await supabase.auth.getSession();
     if (data.session && !window.location.hash.includes("type=recovery")) window.location.replace("portal.html");
   });
