@@ -1,23 +1,3 @@
-/* =========================================================
-   RARA DRW SKINCARE
-   PRODUCTS-PAGE.JS — FINAL V3
-
-   ✓ 98 PRODUCTS
-   ✓ Director
-   ✓ Manager
-   ✓ Supervisor
-   ✓ Reseller
-   ✓ Umum
-   ✓ Dynamic Price
-   ✓ price-level.js
-   ✓ DRW_PRODUCTS
-   ✓ Search
-   ✓ Category Filter
-   ✓ Pagination
-   ✓ Product Detail
-   ✓ Shopping Cart
-========================================================= */
-
 (function () {
 
     "use strict";
