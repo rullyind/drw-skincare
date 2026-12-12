@@ -46,6 +46,7 @@ declare
   v_order public.orders%rowtype;
   v_old_status text;
   v_old_payment text;
+  v_old_tracking text;
   v_tracking text;
 begin
   if auth.uid() is null or public.drw_current_role() <> 'admin' then
@@ -63,6 +64,7 @@ begin
 
   v_old_status := v_order.status;
   v_old_payment := v_order.payment_status;
+  v_old_tracking := v_order.tracking_number;
   v_tracking := coalesce(nullif(btrim(p_tracking_number),''), v_order.tracking_number);
 
   update public.orders
@@ -76,7 +78,7 @@ begin
 
   if v_old_status is distinct from p_status
      or v_old_payment is distinct from p_payment_status
-     or v_order.tracking_number is distinct from v_tracking then
+     or v_old_tracking is distinct from v_tracking then
     insert into public.order_status_history(
       order_id, changed_by, old_status, new_status,
       old_payment_status, new_payment_status, tracking_number, note
