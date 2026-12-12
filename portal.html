@@ -123,6 +123,14 @@
                 <div id="adminMembers" class="admin-queue" data-testid="admin-members-list"></div>
                 <div id="adminMessage" class="message" role="status" data-testid="admin-message"></div>
             </article>
+            <article class="portal-card" style="margin-top:20px">
+                <div class="section-row" style="margin-top:0">
+                    <div><h2>Pesanan masuk</h2><p>100 pesanan terbaru dari checkout website.</p></div>
+                    <button class="btn-secondary" id="refreshOrders" style="width:auto;padding:12px 18px" type="button">Refresh pesanan</button>
+                </div>
+                <div id="adminOrders" class="admin-queue" aria-live="polite">Memuat pesanan…</div>
+                <div id="ordersMessage" class="message" role="status"></div>
+            </article>
         </section>
 
         <footer class="portal-footer" data-testid="portal-footer">© 2026 DRW Skincare · Portal harga anggota</footer>
