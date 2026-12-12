@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal anggota DRW Skincare: harga sesuai posisi Manager, Supervisor, Consultant, dan Umum.">
+    <title>Portal Anggota | DRW Skincare</title>
+    <link rel="icon" href="assets/images/logo/favicondrw.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body>
+<div class="portal-shell">
+    <header class="portal-header">
+        <a class="portal-brand" href="index.html" data-testid="portal-brand-link">
+            <img src="assets/images/logo/favicondrw.png" alt="Logo DRW Skincare" data-testid="portal-brand-logo">
+            <span><strong>DRW SKINCARE</strong><small>MEMBER PORTAL</small></span>
+        </a>
+        <nav class="portal-nav" aria-label="Navigasi portal">
+            <a href="index.html" data-testid="portal-catalog-link">Katalog</a>
+            <a href="products.html" data-testid="portal-products-link">Produk</a>
+            <a href="portal.html#admin" id="adminNavLink" class="hidden" data-testid="portal-admin-link">Admin</a>
+            <a href="portal.html" id="dashboardNavLink" class="hidden" data-testid="portal-dashboard-link">Dashboard</a>
+            <button type="button" id="portalLogout" class="hidden" data-testid="logout-btn">Keluar</button>
+        </nav>
+    </header>
+
+    <main class="portal-main">
+        <section id="loadingView" class="portal-card" data-testid="portal-loading">Memuat portal anggota…</section>
+
+        <section id="authView" class="hidden" data-testid="auth-view">
+            <div class="auth-layout">
+                <div class="auth-story">
+                    <span class="portal-kicker" style="color:#f5d87a" data-testid="auth-story-kicker">MEMBER PRIVILEGE</span>
+                    <h2 data-testid="auth-story-heading">Harga sesuai posisi Anda.</h2>
+                    <p data-testid="auth-story-copy">Pengunjung melihat harga Umum. Anggota yang posisinya sudah disetujui admin melihat harga posisinya dan posisi di bawahnya.</p>
+                    <div class="story-points" aria-label="Hak akses harga">
+                        <span data-testid="auth-rule-manager">Manager: 4 harga</span>
+                        <span data-testid="auth-rule-supervisor">Supervisor: 3 harga</span>
+                        <span data-testid="auth-rule-consultant">Consultant: 2 harga</span>
+                        <span data-testid="auth-rule-umum">Umum: harga Umum</span>
+                    </div>
+                </div>
+                <div class="auth-card">
+                    <span class="portal-kicker" data-testid="auth-kicker">DRW PARTNER EXPERIENCE</span>
+                    <h1 class="form-title" style="margin-top:12px" data-testid="auth-heading">Masuk ke portal anggota</h1>
+                    <p class="form-subtitle" data-testid="auth-description">Masuk atau daftar dengan Google atau email. Setelah itu, ajukan posisi Anda untuk disetujui admin.</p>
+                    <a class="btn-primary" href="masuk.html" style="display:grid;place-items:center" data-testid="go-sign-in-btn">Masuk</a>
+                    <a class="btn-secondary" href="daftar.html" style="display:grid;place-items:center;margin-top:12px" data-testid="go-sign-up-btn">Daftar Anggota Baru</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboardView" class="hidden" data-testid="dashboard-view">
+            <div class="dashboard-hero">
+                <article class="portal-card member-hero">
+                    <span class="eyebrow-light" data-testid="dashboard-eyebrow">DRW MEMBER PORTAL</span>
+                    <h1 id="dashboardWelcome" data-testid="dashboard-welcome">Halo, anggota DRW</h1>
+                    <p id="dashboardEmail" data-testid="dashboard-member-email"></p>
+                    <div class="member-meta">
+                        <span id="dashboardTier" class="tier-badge tier-umum" data-testid="member-tier-badge">Umum</span>
+                        <span id="dashboardStatus" class="status-badge status-approved hidden" data-testid="member-status-indicator"></span>
+                    </div>
+                </article>
+                <article class="portal-card metric-card">
+                    <span class="portal-kicker" data-testid="visible-prices-kicker">HARGA YANG BISA ANDA LIHAT</span>
+                    <div id="dashboardVisible" class="metric-value" style="font-size:22px" data-testid="dashboard-visible-prices">Umum</div>
+                    <div id="dashboardVisibleText" class="metric-label" data-testid="dashboard-visible-text">Harga konsumen normal</div>
+                </article>
+            </div>
+
+            <article id="requestCard" class="portal-card hidden" style="margin-bottom:20px" data-testid="position-request-card">
+                <div class="section-row" style="margin:0 0 14px">
+                    <div>
+                        <h2 data-testid="position-request-heading">Ajukan posisi</h2>
+                        <p id="requestHint" data-testid="position-request-hint">Pilih posisi Anda. Admin akan memeriksa dan menyetujuinya.</p>
+                    </div>
+                </div>
+                <form id="requestForm" class="approval-actions" data-testid="position-request-form">
+                    <select id="requestPosition" data-testid="position-request-select">
+                        <option value="Consultant">Consultant</option>
+                        <option value="Supervisor">Supervisor</option>
+                        <option value="Manager">Manager</option>
+                    </select>
+                    <button type="submit" data-testid="position-request-submit-btn">Kirim pengajuan</button>
+                </form>
+                <div id="requestMessage" class="message" role="status" data-testid="position-request-message"></div>
+            </article>
+
+            <div class="section-row">
+                <div>
+                    <span class="portal-kicker" data-testid="price-list-kicker">TIER PRICING</span>
+                    <h2 data-testid="price-list-heading">Katalog harga posisi</h2>
+                    <p data-testid="price-list-description">Kolom yang tampil sesuai hak akses posisi Anda.</p>
+                </div>
+                <a class="btn-secondary" href="products.html" style="width:auto;padding:14px 18px" data-testid="catalog-action-link">Buka katalog lengkap</a>
+            </div>
+            <div class="table-wrap">
+                <table class="price-table" data-testid="price-table">
+                    <thead><tr id="priceTableHead"></tr></thead>
+                    <tbody id="priceTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="adminView" class="hidden" data-testid="admin-view">
+            <div class="portal-heading">
+                <span class="portal-kicker" data-testid="admin-kicker">ADMIN CONSOLE</span>
+                <h1 data-testid="admin-heading">Kelola <em>posisi anggota.</em></h1>
+                <p data-testid="admin-description">Setujui pengajuan posisi atau ubah posisi anggota. Posisi menentukan harga yang bisa mereka lihat.</p>
+            </div>
+            <article class="portal-card" style="margin-bottom:20px">
+                <div class="section-row" style="margin-top:0">
+                    <div><h2 data-testid="approval-heading">Menunggu persetujuan</h2></div>
+                    <button class="btn-secondary" id="refreshAdmin" style="width:auto;padding:12px 18px" type="button" data-testid="admin-refresh-btn">Refresh</button>
+                </div>
+                <div id="adminQueue" class="admin-queue" data-testid="admin-approval-queue"></div>
+            </article>
+            <article class="portal-card">
+                <div class="section-row" style="margin-top:0"><div><h2 data-testid="members-heading">Semua anggota</h2></div></div>
+                <div id="adminMembers" class="admin-queue" data-testid="admin-members-list"></div>
+                <div id="adminMessage" class="message" role="status" data-testid="admin-message"></div>
+            </article>
+        </section>
+
+        <footer class="portal-footer" data-testid="portal-footer">© 2026 DRW Skincare · Portal harga anggota</footer>
+    </main>
+</div>
+<script src="assets/js/products-data.js"></script>
+<script src="assets/js/price-umum-data.js"></script>
+<script src="assets/js/clerk-client.js"></script>
+<script src="assets/js/auth-member.js"></script>
+<script src="assets/js/price-level.js"></script>
+<script src="assets/js/portal.js"></script>
+</body>
+</html>
