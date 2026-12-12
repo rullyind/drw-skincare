@@ -56,6 +56,58 @@
         renderPriceTable(visible);
     }
 
+
+    /* ---------------- Member order history ---------------- */
+    async function renderMemberOrders() {
+        const container = $("memberOrders");
+        if (!container) return;
+        container.textContent = "Memuat riwayat pesanan…";
+        setMessage("memberOrdersMessage", "");
+        try {
+            const client = window.DRW_SUPABASE;
+            if (!client) throw new Error("Koneksi Supabase belum siap.");
+            const { data, error } = await client.rpc("drw_member_list_orders");
+            if (error) throw error;
+            const orders = Array.isArray(data) ? data : [];
+            if (!orders.length) {
+                container.innerHTML = "<p class=\"form-subtitle\">Belum ada pesanan dari akun ini.</p>";
+                return;
+            }
+            const statusLabels = {
+                pending: "Menunggu konfirmasi", confirmed: "Dikonfirmasi",
+                processing: "Diproses", shipped: "Dikirim",
+                completed: "Selesai", cancelled: "Dibatalkan"
+            };
+            const paymentLabels = {
+                unpaid: "Belum dibayar", paid: "Sudah dibayar",
+                failed: "Pembayaran gagal", refunded: "Dana dikembalikan"
+            };
+            container.innerHTML = orders.map((order) => {
+                const items = (Array.isArray(order.items) ? order.items : []).map((item) =>
+                    "<li>" + escapeHtml(item.product_name) + " × " + Number(item.quantity || 0) +
+                    " <span>" + window.DRW_PRICE.formatRupiah(item.line_total) + "</span></li>"
+                ).join("");
+                const status = statusLabels[order.status] || order.status;
+                const payment = paymentLabels[order.payment_status] || order.payment_status || "Belum diketahui";
+                const tracking = order.tracking_number
+                    ? "<div class=\"member-order-tracking\"><strong>Nomor resi:</strong> " + escapeHtml(order.tracking_number) + "</div>"
+                    : "";
+                return "<article class=\"member-order-row\">" +
+                    "<div class=\"member-order-top\"><div><strong>" + escapeHtml(order.order_number) + "</strong>" +
+                    "<small>" + new Date(order.created_at).toLocaleString("id-ID") + "</small></div>" +
+                    "<strong class=\"member-order-total\">" + window.DRW_PRICE.formatRupiah(order.total) + "</strong></div>" +
+                    "<div class=\"member-order-statuses\"><span>Status pesanan: <b>" + escapeHtml(status) + "</b></span>" +
+                    "<span>Pembayaran: <b>" + escapeHtml(payment) + "</b></span></div>" +
+                    "<ul class=\"member-order-items\">" + items + "</ul>" + tracking +
+                    (order.shipped_at ? "<small class=\"member-order-shipped\">Dikirim pada " + new Date(order.shipped_at).toLocaleString("id-ID") + "</small>" : "") +
+                    "</article>";
+            }).join("");
+        } catch (error) {
+            container.textContent = "Riwayat pesanan belum dapat dimuat.";
+            setMessage("memberOrdersMessage", error.message || "Gagal memuat riwayat pesanan.");
+        }
+    }
+
     function renderPriceTable(visible) {
         const columns = window.DRW_PRICE.ROLES.filter((role) => visible.includes(role));
         const own = window.DRW_PRICE.getLevel();
@@ -226,6 +278,7 @@
         }
         show("dashboard");
         renderDashboard(member);
+        renderMemberOrders();
     }
 
     $("requestForm").addEventListener("submit", async (event) => {
@@ -239,6 +292,8 @@
         }
     });
     $("portalLogout").addEventListener("click", () => window.DRW_AUTH.signOut());
+    const refreshMemberOrdersButton = $("refreshMemberOrders");
+    if (refreshMemberOrdersButton) refreshMemberOrdersButton.addEventListener("click", renderMemberOrders);
     $("refreshAdmin").addEventListener("click", renderAdmin);
     const refreshOrdersButton = $("refreshOrders");
     if (refreshOrdersButton) refreshOrdersButton.addEventListener("click", renderAdminOrders);
