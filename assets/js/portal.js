@@ -139,26 +139,74 @@
             if (error) throw error;
             const orders = Array.isArray(data) ? data : [];
             if (!orders.length) {
-                container.innerHTML = "<p class=\"form-subtitle\">Belum ada pesanan tersimpan.</p>";
+                container.innerHTML = "<p class=\\"form-subtitle\\">Belum ada pesanan tersimpan.</p>";
                 return;
             }
+            const statusOptions = [
+                ["pending", "Pending"], ["confirmed", "Dikonfirmasi"],
+                ["processing", "Diproses"], ["shipped", "Dikirim"],
+                ["completed", "Selesai"], ["cancelled", "Dibatalkan"]
+            ];
+            const paymentOptions = [
+                ["unpaid", "Belum dibayar"], ["paid", "Sudah dibayar"],
+                ["failed", "Gagal"], ["refunded", "Dikembalikan"]
+            ];
             container.innerHTML = orders.map((order) => {
+                const id = escapeHtml(order.id);
                 const items = Array.isArray(order.items) ? order.items : [];
                 const itemText = items.map((item) =>
                     escapeHtml(item.product_name) + " × " + Number(item.quantity || 0) +
                     " — " + window.DRW_PRICE.formatRupiah(item.line_total)
                 ).join("<br>");
-                return "<div class=\"approval-row\">" +
-                    "<div><strong>" + escapeHtml(order.order_number) + " · " + escapeHtml(order.customer_name) + "</strong>" +
+                const statusSelect = statusOptions.map(([value, label]) =>
+                    "<option value=\\"" + value + "\\"" + (order.status === value ? " selected" : "") + ">" + label + "</option>"
+                ).join("");
+                const paymentSelect = paymentOptions.map(([value, label]) =>
+                    "<option value=\\"" + value + "\\"" + ((order.payment_status || "unpaid") === value ? " selected" : "") + ">" + label + "</option>"
+                ).join("");
+                return "<article class=\\"order-admin-row\\" data-order-id=\\"" + id + "\\">" +
+                    "<div class=\\"order-admin-summary\\"><div><strong>" + escapeHtml(order.order_number) + " · " + escapeHtml(order.customer_name) + "</strong>" +
                     "<small>" + escapeHtml(order.customer_email) + " · " + escapeHtml(order.customer_phone) + "</small>" +
                     "<small>" + escapeHtml(order.shipping_address) + ", " + escapeHtml(order.shipping_city) + " " + escapeHtml(order.postal_code) + "</small></div>" +
                     "<div><strong>" + window.DRW_PRICE.formatRupiah(order.total) + "</strong><small>" + escapeHtml(order.payment_method) + " · " + escapeHtml(order.status) + "</small></div>" +
-                    "<div class=\"form-subtitle\">" + itemText + "</div>" +
-                    "<small>" + new Date(order.created_at).toLocaleString("id-ID") + "</small></div>";
+                    "<div class=\\"order-admin-items\\">" + itemText + "</div><small>" + new Date(order.created_at).toLocaleString("id-ID") + "</small></div>" +
+                    "<div class=\\"order-admin-controls\\"><label>Status pesanan<select data-field=\\"status\\">" + statusSelect + "</select></label>" +
+                    "<label>Status pembayaran<select data-field=\\"payment_status\\">" + paymentSelect + "</select></label>" +
+                    "<label>Nomor resi<input data-field=\\"tracking_number\\" type=\\"text\\" maxlength=\\"100\\" value=\\"" + escapeHtml(order.tracking_number || "") + "\\" placeholder=\\"Masukkan nomor resi\\"></label>" +
+                    "<label>Catatan<input data-field=\\"note\\" type=\\"text\\" maxlength=\\"250\\" placeholder=\\"Catatan perubahan (opsional)\\"></label>" +
+                    "<button type=\\"button\\" class=\\"btn-secondary order-save-btn\\" data-action=\\"save-order\\" data-id=\\"" + id + "\\">Simpan perubahan</button></div>" +
+                    (order.tracking_number ? "<small class=\\"order-tracking-current\\">Resi tersimpan: " + escapeHtml(order.tracking_number) + "</small>" : "") +
+                    "</article>";
             }).join("");
         } catch (error) {
             container.textContent = "Pesanan belum dapat dimuat.";
             setMessage("ordersMessage", error.message || "Gagal memuat pesanan.");
+        }
+    }
+
+    async function handleOrderAction(event) {
+        const button = event.target.closest("button[data-action='save-order']");
+        if (!button) return;
+        const row = button.closest("[data-order-id]");
+        if (!row) return;
+        const read = (field) => row.querySelector("[data-field='" + field + "']")?.value || "";
+        button.disabled = true;
+        button.textContent = "Menyimpan…";
+        try {
+            const { error } = await window.DRW_SUPABASE.rpc("drw_admin_update_order", {
+                p_order_id: button.dataset.id,
+                p_status: read("status"),
+                p_payment_status: read("payment_status"),
+                p_tracking_number: read("tracking_number"),
+                p_note: read("note")
+            });
+            if (error) throw error;
+            setMessage("ordersMessage", "Perubahan pesanan berhasil disimpan.", true);
+            await renderAdminOrders();
+        } catch (error) {
+            setMessage("ordersMessage", error.message || "Gagal menyimpan perubahan pesanan.");
+            button.disabled = false;
+            button.textContent = "Simpan perubahan";
         }
     }
 
@@ -194,6 +242,8 @@
     $("refreshAdmin").addEventListener("click", renderAdmin);
     const refreshOrdersButton = $("refreshOrders");
     if (refreshOrdersButton) refreshOrdersButton.addEventListener("click", renderAdminOrders);
+    const adminOrdersContainer = $("adminOrders");
+    if (adminOrdersContainer) adminOrdersContainer.addEventListener("click", handleOrderAction);
     $("adminQueue").addEventListener("click", handleAdminClick);
     $("adminMembers").addEventListener("click", handleAdminClick);
     window.addEventListener("drwAuthChanged", render);
