@@ -3,8 +3,8 @@
  */
 (function () {
   "use strict";
-  const SUPABASE_URL = "https://gieabdzwvjcasyyjloud.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ETecSaL2Wr8yNJ1lL1phzA_keTIiB8v";
+  const SUPABASE_URL = "https://kbojppwbmhrxbgzqeigi.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jACY-ud95AAOWeLGJnsi8A_wCJ0RFNM";
 
   const script = document.createElement("script");
   script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
