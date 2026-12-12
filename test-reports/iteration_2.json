@@ -1,0 +1,52 @@
+{
+  "iteration": 2,
+  "mode": "generate",
+  "summary": "All 4 acceptance criteria verified: the customer-reported 'Memuat form daftar...' stuck state on a static-only host (VS Code Live Server, no backend) now shows the explanatory login-no-server-note within seconds (same for masuk.html), the real Clerk sign-up/sign-in forms still render correctly on the preview URL with no note, homepage topbar Daftar link reaches the sign-up form on preview, and the note box is compact (well under 200px tall) at 1250px width.",
+  "passed": 5,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "User-reported bug: daftar.html on static-only host must show explanatory note, not hang on 'Memuat form daftar...'",
+      "name": "static-host-daftar-shows-no-server-note",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Served /app via `python -m http.server 5500 --bind 127.0.0.1`. GET /api/clerk/config -> 404 confirmed via curl. Opened http://127.0.0.1:5500/daftar.html: data-testid='login-no-server-note' visible within 5s with text mentioning '127.0.0.1:5500' and 'tidak bisa dimuat'; clerk-sign-up mount no longer shows 'Memuat form daftar...'; note bounding box height < 200px."
+    },
+    {
+      "criterion": "Same behaviour for masuk.html on static-only host",
+      "name": "static-host-masuk-shows-no-server-note",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Same static host setup. http://127.0.0.1:5500/masuk.html shows login-no-server-note within 5s, clerk-sign-in mount no longer shows 'Memuat form masuk...', note height < 200px."
+    },
+    {
+      "criterion": "Real sign-up form still works on the preview URL",
+      "name": "preview-daftar-renders-clerk-signup",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "https://role-portal-14--3pvqeyej.preview.emergentagent.com/daftar.html renders data-testid='clerk-sign-up' with input/button fields and 'Continue with Google' text; login-no-server-note count = 0."
+    },
+    {
+      "criterion": "Real sign-in form still works on the preview URL",
+      "name": "preview-masuk-renders-clerk-signin",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "https://role-portal-14--3pvqeyej.preview.emergentagent.com/masuk.html renders data-testid='clerk-sign-in' with input/button fields and 'Continue with Google' text; login-no-server-note count = 0."
+    },
+    {
+      "criterion": "Homepage Daftar link reaches sign-up on preview",
+      "name": "preview-homepage-daftar-link-reaches-signup",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "On preview /index.html, clicking data-testid='topbar-register-link' navigated to /daftar.html and the Clerk sign-up form (data-testid='clerk-sign-up') with input/button rendered."
+    }
+  ],
+  "notes": [
+    "Note-box-layout criterion (compact height at 1250px) was folded into the two static-host checks above rather than a separate artifact, since it's a property asserted on the same element/page already covered (bounding box height < 200px) -- 4 acceptance criteria covered by 5 check artifacts (daftar+masuk split for the static-host criterion).",
+    "Console 404 observed on preview checks is the pre-existing product-image filename issue noted in spec_deviations, unrelated to this fix.",
+    "Static python http.server test process was started on port 5500 for verification and killed after testing; no app files were modified."
+  ]
+}
