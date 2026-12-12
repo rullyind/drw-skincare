@@ -1,41 +1,98 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Masuk ke portal anggota DRW Skincare.">
-    <title>Masuk | DRW Skincare</title>
-    <link rel="icon" href="assets/images/logo/favicondrw.png">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/portal.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Masuk ke portal anggota DRW Skincare.">
+  <title>Masuk | DRW Skincare</title>
+  <link rel="icon" href="assets/images/logo/favicondrw.png">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/portal.css">
 </head>
 <body>
 <div class="portal-shell">
-    <header class="portal-header">
-        <a class="portal-brand" href="index.html" data-testid="portal-brand-link">
-            <img src="assets/images/logo/favicondrw.png" alt="Logo DRW Skincare">
-            <span><strong>DRW SKINCARE</strong><small>MEMBER PORTAL</small></span>
-        </a>
-        <nav class="portal-nav"><a href="index.html" data-testid="portal-catalog-link">Katalog</a></nav>
-    </header>
-    <main class="portal-main clerk-page">
-        <div class="clerk-side">
-            <span class="portal-kicker">DRW PARTNER EXPERIENCE</span>
-            <h1 class="form-title" data-testid="sign-in-heading">Masuk ke portal anggota</h1>
-            <p class="form-subtitle">Gunakan Google atau email. Belum punya akun? <a href="daftar.html" data-testid="sign-in-to-sign-up-link" style="color:#c91f67;font-weight:800">Daftar di sini</a>.</p>
-        </div>
-        <div id="clerkMount" class="clerk-mount" data-testid="clerk-sign-in"><p class="form-subtitle">Memuat form masuk…</p></div>
-    </main>
+  <header class="portal-header">
+    <a class="portal-brand" href="index.html"><img src="assets/images/logo/favicondrw.png" alt="Logo DRW Skincare"><span><strong>DRW SKINCARE</strong><small>MEMBER PORTAL</small></span></a>
+    <nav class="portal-nav"><a href="index.html">Katalog</a></nav>
+  </header>
+  <main class="portal-main clerk-page">
+    <div class="clerk-side">
+      <span class="portal-kicker">DRW PARTNER EXPERIENCE</span>
+      <h1 class="form-title">Masuk ke portal anggota</h1>
+      <p class="form-subtitle">Masuk menggunakan email dan kata sandi. Belum punya akun? <a href="daftar.html" style="color:#c91f67;font-weight:800">Daftar di sini</a>.</p>
+    </div>
+    <section class="auth-card" aria-label="Form masuk">
+      <form id="loginForm">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="password">Kata sandi</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn-primary" type="submit" id="loginButton">Masuk</button>
+        <button class="btn-secondary" type="button" id="resetButton" style="margin-top:12px">Kirim tautan reset kata sandi</button>
+        <p id="loginMessage" class="message" role="status" aria-live="polite"></p>
+      </form>
+      <form id="recoveryForm" class="hidden" style="margin-top:22px">
+        <div class="field"><label for="newPassword">Kata sandi baru (minimal 8 karakter)</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+        <button class="btn-primary" type="submit">Simpan kata sandi baru</button>
+      </form>
+    </section>
+  </main>
 </div>
-<script src="assets/js/clerk-client.js"></script>
+<script src="assets/js/supabase-client.js"></script>
 <script>
-window.DRW_CLERK.ready.then(function (clerk) {
-    var mount = document.getElementById("clerkMount");
-    if (!clerk) { mount.innerHTML = "<p class='form-subtitle'>Login belum tersedia. Muat ulang halaman.</p>"; return; }
-    if (clerk.user) { window.location.replace("portal.html"); return; }
-    mount.innerHTML = "";
-    clerk.mountSignIn(mount, { routing: "hash", signUpUrl: "/daftar.html", withSignUp: true, fallbackRedirectUrl: "/portal.html" });
-});
+(function () {
+  const form = document.getElementById("loginForm");
+  const recoveryForm = document.getElementById("recoveryForm");
+  const message = document.getElementById("loginMessage");
+  const login = document.getElementById("loginButton");
+  const reset = document.getElementById("resetButton");
+  function show(text, ok) { message.textContent = text; message.classList.toggle("success", !!ok); }
+  window.addEventListener("drwSupabaseReady", async function () {
+    const supabase = window.DRW_SUPABASE;
+    supabase.auth.onAuthStateChange(function (event) {
+      if (event === "PASSWORD_RECOVERY") {
+        form.classList.add("hidden");
+        recoveryForm.classList.remove("hidden");
+        show("Buat kata sandi baru untuk akun Anda.", true);
+      }
+    });
+    // Also handle recovery links when the URL hash was processed before the listener attached.
+    if (window.location.hash.includes("type=recovery")) {
+      form.classList.add("hidden");
+      recoveryForm.classList.remove("hidden");
+      show("Buat kata sandi baru untuk akun Anda.", true);
+    }
+    const { data } = await supabase.auth.getSession();
+    if (data.session && !window.location.hash.includes("type=recovery")) window.location.replace("portal.html");
+  });
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault(); login.disabled = true; show("Memeriksa akun…");
+    try {
+      if (!window.DRW_SUPABASE) throw new Error("Koneksi Supabase belum siap. Muat ulang halaman.");
+      const result = await window.DRW_SUPABASE.auth.signInWithPassword({ email: form.email.value.trim(), password: form.password.value });
+      if (result.error) throw result.error;
+      show("Berhasil masuk. Mengalihkan…", true); window.location.href = "portal.html";
+    } catch (error) { show(error.message || "Login gagal."); }
+    finally { login.disabled = false; }
+  });
+  reset.addEventListener("click", async function () {
+    try {
+      if (!window.DRW_SUPABASE) throw new Error("Koneksi Supabase belum siap.");
+      const email = form.email.value.trim();
+      if (!email) throw new Error("Isi email terlebih dahulu untuk menerima tautan reset.");
+      const result = await window.DRW_SUPABASE.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/masuk.html" });
+      if (result.error) throw result.error;
+      show("Jika email terdaftar, tautan reset kata sandi akan dikirim.", true);
+    } catch (error) { show(error.message || "Tidak dapat mengirim tautan reset."); }
+  });
+  recoveryForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    try {
+      const result = await window.DRW_SUPABASE.auth.updateUser({ password: document.getElementById("newPassword").value });
+      if (result.error) throw result.error;
+      show("Kata sandi berhasil diperbarui. Silakan masuk kembali.", true);
+      recoveryForm.classList.add("hidden"); form.classList.remove("hidden");
+      await window.DRW_SUPABASE.auth.signOut();
+    } catch (error) { show(error.message || "Tidak dapat memperbarui kata sandi."); }
+  });
+})();
 </script>
 </body>
 </html>
