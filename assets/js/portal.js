@@ -127,6 +127,41 @@
         }
     }
 
+    async function renderAdminOrders() {
+        const container = $("adminOrders");
+        if (!container) return;
+        container.textContent = "Memuat pesanan…";
+        setMessage("ordersMessage", "");
+        try {
+            const client = window.DRW_SUPABASE;
+            if (!client) throw new Error("Koneksi Supabase belum siap.");
+            const { data, error } = await client.rpc("drw_admin_list_orders");
+            if (error) throw error;
+            const orders = Array.isArray(data) ? data : [];
+            if (!orders.length) {
+                container.innerHTML = "<p class=\"form-subtitle\">Belum ada pesanan tersimpan.</p>";
+                return;
+            }
+            container.innerHTML = orders.map((order) => {
+                const items = Array.isArray(order.items) ? order.items : [];
+                const itemText = items.map((item) =>
+                    escapeHtml(item.product_name) + " × " + Number(item.quantity || 0) +
+                    " — " + window.DRW_PRICE.formatRupiah(item.line_total)
+                ).join("<br>");
+                return "<div class=\"approval-row\">" +
+                    "<div><strong>" + escapeHtml(order.order_number) + " · " + escapeHtml(order.customer_name) + "</strong>" +
+                    "<small>" + escapeHtml(order.customer_email) + " · " + escapeHtml(order.customer_phone) + "</small>" +
+                    "<small>" + escapeHtml(order.shipping_address) + ", " + escapeHtml(order.shipping_city) + " " + escapeHtml(order.postal_code) + "</small></div>" +
+                    "<div><strong>" + window.DRW_PRICE.formatRupiah(order.total) + "</strong><small>" + escapeHtml(order.payment_method) + " · " + escapeHtml(order.status) + "</small></div>" +
+                    "<div class=\"form-subtitle\">" + itemText + "</div>" +
+                    "<small>" + new Date(order.created_at).toLocaleString("id-ID") + "</small></div>";
+            }).join("");
+        } catch (error) {
+            container.textContent = "Pesanan belum dapat dimuat.";
+            setMessage("ordersMessage", error.message || "Gagal memuat pesanan.");
+        }
+    }
+
     /* ---------------- Routing ---------------- */
     function render() {
         if (!window.DRW_AUTH.isLoaded()) { show("loading"); return; }
@@ -138,6 +173,7 @@
         if (window.location.hash === "#admin" && member.role === "admin") {
             show("admin");
             renderAdmin();
+            renderAdminOrders();
             return;
         }
         show("dashboard");
@@ -156,6 +192,8 @@
     });
     $("portalLogout").addEventListener("click", () => window.DRW_AUTH.signOut());
     $("refreshAdmin").addEventListener("click", renderAdmin);
+    const refreshOrdersButton = $("refreshOrders");
+    if (refreshOrdersButton) refreshOrdersButton.addEventListener("click", renderAdminOrders);
     $("adminQueue").addEventListener("click", handleAdminClick);
     $("adminMembers").addEventListener("click", handleAdminClick);
     window.addEventListener("drwAuthChanged", render);
