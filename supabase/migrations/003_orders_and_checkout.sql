@@ -63,11 +63,12 @@ declare
   v_item jsonb; v_pid text; v_name text; v_qty integer;
   v_customer_name text; v_email text; v_phone text; v_address text; v_city text; v_postal text;
 begin
-  if jsonb_typeof(p_customer) <> 'object' or jsonb_typeof(p_items) <> 'array'
+  if p_customer is null or p_items is null
+     or jsonb_typeof(p_customer) <> 'object' or jsonb_typeof(p_items) <> 'array'
      or jsonb_array_length(p_items) < 1 or jsonb_array_length(p_items) > 50 then
     raise exception 'Data checkout tidak valid';
   end if;
-  if p_payment_method not in ('bank','cod','ewallet') then raise exception 'Metode pembayaran tidak valid'; end if;
+  if p_payment_method is null or p_payment_method not in ('bank','cod','ewallet') then raise exception 'Metode pembayaran tidak valid'; end if;
 
   v_customer_name := nullif(btrim(p_customer->>'name'),'');
   v_email := nullif(btrim(p_customer->>'email'),'');
