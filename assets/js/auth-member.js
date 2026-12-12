@@ -13,10 +13,16 @@
   let clientPromise;
 
   function client() {
-    if (!clientPromise) clientPromise = new Promise(function (resolve) {
+    if (!clientPromise) clientPromise = new Promise(function (resolve, reject) {
       if (window.DRW_SUPABASE) return resolve(window.DRW_SUPABASE);
-      window.addEventListener("drwSupabaseReady", function () { resolve(window.DRW_SUPABASE); }, { once: true });
-      window.setTimeout(function () { if (window.DRW_SUPABASE) resolve(window.DRW_SUPABASE); }, 12000);
+      const timeout = window.setTimeout(function () {
+        reject(new Error("Supabase belum berhasil dimuat. Periksa koneksi internet atau pemblokir CDN."));
+      }, 12000);
+      window.addEventListener("drwSupabaseReady", function () {
+        window.clearTimeout(timeout);
+        if (window.DRW_SUPABASE) resolve(window.DRW_SUPABASE);
+        else reject(new Error("Supabase gagal diinisialisasi."));
+      }, { once: true });
     });
     return clientPromise;
   }
@@ -125,6 +131,7 @@
     const supabase = await client();
     const result = await supabase.rpc("drw_admin_reject_request", { member_id: userId });
     if (result.error) throw fail(result.error);
+    await refresh();
     return result.data;
   }
   window.DRW_AUTH = {
