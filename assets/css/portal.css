@@ -108,3 +108,17 @@ button { cursor: pointer; }
 .clerk-side .form-title { font-size: clamp(32px, 4vw, 46px); line-height: 1.1; margin-top: 12px; }
 .clerk-mount { display: flex; justify-content: center; align-items: flex-start; min-height: 420px; }
 @media (max-width: 850px) { .clerk-page { grid-template-columns: 1fr; gap: 10px; padding-top: 10px; } .clerk-side { padding-top: 0; } }
+
+/* Admin order management */
+.order-admin-row { display:grid; gap:14px; padding:18px; border:1px solid var(--portal-line); border-radius:17px; background:#fff; }
+.order-admin-summary { display:grid; grid-template-columns:1.2fr .55fr 1fr auto; align-items:center; gap:14px; }
+.order-admin-summary strong,.order-admin-summary small { display:block; }
+.order-admin-summary small { margin-top:4px; color:var(--portal-muted); font-size:11px; }
+.order-admin-items { color:#6b5360; font-size:11px; line-height:1.7; }
+.order-admin-controls { display:grid; grid-template-columns:1fr 1fr 1.2fr 1.2fr auto; align-items:end; gap:10px; padding-top:12px; border-top:1px solid #faeaf1; }
+.order-admin-controls label { display:grid; gap:6px; color:#815065; font-size:10px; font-weight:800; }
+.order-admin-controls select,.order-admin-controls input { width:100%; min-width:0; min-height:40px; padding:0 10px; border:1px solid #edcddd; border-radius:10px; color:#3b2631; background:#fff; font:500 11px "DM Sans",sans-serif; }
+.order-save-btn { min-height:40px; width:auto; padding:0 14px; white-space:nowrap; }
+.order-tracking-current { color:#157347; font-size:11px; font-weight:700; }
+@media (max-width:850px) { .order-admin-summary { grid-template-columns:1fr 1fr; } .order-admin-controls { grid-template-columns:1fr 1fr; } .order-save-btn { width:100%; } }
+@media (max-width:560px) { .order-admin-summary,.order-admin-controls { grid-template-columns:1fr; } }
