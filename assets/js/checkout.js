@@ -438,9 +438,7 @@ if (placeOrderButton) {
            CLEAR CART
         ========================================== */
 
-        localStorage.removeItem
-            "drwCart"
-        );
+        localStorage.removeItem("drwCart");
 
         localStorage.removeItem(
             "drwProduct"
