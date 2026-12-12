@@ -22,7 +22,7 @@ Fondasi database dibuat secara additive. Clerk dan MongoDB belum dihapus atau di
 4. Jadikan akun pemilik admin dengan menjalankan SQL bootstrap di bagian akhir migration, mengganti OWNER_EMAIL dengan email akun pemilik yang sudah terdaftar.
 5. Import data harga lama ke `product_prices` sebelum mengaktifkan tampilan harga anggota.
 
-## Catatan keamanan
+## Pengaturan Supabase Auth\n- Di Authentication → URL Configuration, masukkan domain website pada Site URL dan Redirect URLs, termasuk \`https://DOMAIN/masuk.html\`.\n- Aktifkan Email provider. Jika Confirm email aktif, pendaftar harus membuka email konfirmasi sebelum dapat login.\n- Login menggunakan email/kata sandi dan tersedia tautan reset kata sandi. Login Google belum diaktifkan pada form migrasi awal.\n\n## Catatan keamanan
 - `assets/js/supabase-client.js` hanya berisi URL project dan publishable key. Jangan pernah menaruh service_role key di frontend atau repository.
 - Jangan menghapus data Clerk/MongoDB sebelum akun, profil, pengajuan posisi, dan harga tervalidasi.
 - Password akun Clerk tidak dapat dipindahkan ke Supabase Auth; anggota perlu membuat password Supabase atau melakukan proses reset/invitasi.
