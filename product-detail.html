@@ -661,6 +661,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- Database produk memuat Cara Pakai dan Manfaat berdasarkan ID masing-masing produk. -->
 <script src="assets/js/products-data.js"></script>
+<script src="assets/js/clerk-client.js"></script>
+<script src="assets/js/auth-member.js"></script>
+<script src="assets/js/price-umum-data.js"></script>
+<script src="assets/js/price-level.js"></script>
 
 <script>
 (function(){
@@ -782,8 +786,11 @@ if (
 $("detailCategory").textContent=product.category||"Perawatan Wajah";
 $("infoCategory").textContent=product.category||"Perawatan Wajah";
 
-$("detailPrice").textContent=rupiah(product.price);
-$("detailPriceLevel").textContent=product.priceLevel||"Harga Umum";
+$("detailPrice").textContent=rupiah(window.DRW_PRICE && window.DRW_PRICE.getProductPrice ? window.DRW_PRICE.getProductPrice(product) : product.price);
+$("detailPrice").setAttribute("data-price-value","");
+$("detailPrice").dataset.productId=product.id;
+$("detailPriceLevel").classList.add("drw-price-level");
+$("detailPriceLevel").textContent=(window.DRW_PRICE && window.DRW_PRICE.getLevelName ? "Harga " + window.DRW_PRICE.getLevelName() : (product.priceLevel||"Harga Umum"));
 
 $("detailDescription").textContent=product.description||"Produk DRW Skincare untuk melengkapi rutinitas perawatan kecantikan sehari-hari.";
 $("detailBadge").textContent=product.badge||"DRW SKINCARE";
@@ -834,7 +841,7 @@ existing.quantity=existing.qty;
 cart.push({
 id:product.id,
 name:product.name,
-price:Number(product.price)||0,
+price:window.DRW_PRICE && window.DRW_PRICE.getProductPrice ? window.DRW_PRICE.getProductPrice(product) : (Number(product.price)||0),
 image:product.image||"",
 category:product.category||"",
 qty:qty,
