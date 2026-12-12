@@ -294,178 +294,114 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
    /* =========================================
-   PLACE ORDER
-========================================= */
+      PLACE ORDER - SUPABASE
+   ========================================== */
+   const placeOrderButton = document.querySelector(".place-order-btn");
 
-const placeOrderButton =
-    document.querySelector(".place-order-btn");
+   function getShippingCost() {
+       const city = document.querySelector("#city")?.value || "";
+       return city === "Kota Padang" ? 6000 : 10000;
+   }
 
-if (placeOrderButton) {
+   function refreshShippingDisplay() {
+       const shippingElement = summaryRows.length >= 2
+           ? summaryRows[1].querySelector("strong")
+           : null;
+       const shipping = getShippingCost();
+       if (shippingElement) shippingElement.textContent = formatRupiah(shipping);
+       if (totalElement) totalElement.textContent = formatRupiah(subtotal + shipping);
+   }
 
-    placeOrderButton.addEventListener("click", function () {
+   const citySelect = document.querySelector("#city");
+   if (citySelect) citySelect.addEventListener("change", refreshShippingDisplay);
+   refreshShippingDisplay();
 
-        /* =========================================
-           GET CUSTOMER DATA
-        ========================================== */
+   function waitForSupabase() {
+       if (window.DRW_SUPABASE) return Promise.resolve(window.DRW_SUPABASE);
+       return new Promise((resolve, reject) => {
+           const timeout = setTimeout(() => reject(new Error("Koneksi Supabase belum siap. Muat ulang halaman.")), 12000);
+           window.addEventListener("drwSupabaseReady", () => {
+               clearTimeout(timeout);
+               if (window.DRW_SUPABASE) resolve(window.DRW_SUPABASE);
+               else reject(new Error("Koneksi Supabase gagal dimuat."));
+           }, { once: true });
+       });
+   }
 
-        const nameElement =
-            document.querySelector("#customer-name");
+   if (placeOrderButton) {
+       placeOrderButton.addEventListener("click", async function () {
+           const value = (selector) => document.querySelector(selector)?.value.trim() || "";
+           const customer = {
+               name: value("#customer-name"),
+               email: value("#customer-email"),
+               phone: value("#customer-phone"),
+               address: value("#address"),
+               city: value("#city"),
+               postal: value("#postal")
+           };
+           const paymentMethod = document.querySelector('input[name="payment"]:checked')?.value || "bank";
 
-        const emailElement =
-            document.querySelector("#customer-email");
+           if (!customer.name || !customer.email || !customer.phone || !customer.address || !customer.city || !customer.postal) {
+               alert("Mohon lengkapi informasi pengiriman terlebih dahulu.");
+               return;
+           }
+           if (!Array.isArray(cart) || !cart.length) {
+               alert("Keranjang belanja kosong. Silakan pilih produk terlebih dahulu.");
+               return;
+           }
 
-        const phoneElement =
-            document.querySelector("#customer-phone");
+           placeOrderButton.disabled = true;
+           placeOrderButton.setAttribute("aria-busy", "true");
+           const originalText = placeOrderButton.innerText;
+           placeOrderButton.innerText = "MEMPROSES PESANAN...";
 
-        const addressElement =
-            document.querySelector("#address");
+           try {
+               const supabase = await waitForSupabase();
+               const items = cart.map((product) => ({
+                   id: String(product.id || ""),
+                   name: String(product.name || "Produk DRW Skincare"),
+                   category: String(product.category || ""),
+                   image: String(product.image || ""),
+                   quantity: Math.max(1, parseInt(product.quantity || product.qty, 10) || 1)
+               }));
 
-        const cityElement =
-            document.querySelector("#city");
+               const { data, error } = await supabase.rpc("drw_create_order", {
+                   p_customer: customer,
+                   p_items: items,
+                   p_payment_method: paymentMethod
+               });
+               if (error) throw error;
+               if (!data || !data.order_number) throw new Error("Pesanan belum mendapatkan nomor order.");
 
-        const postalElement =
-            document.querySelector("#postal");
+               const orderData = {
+                   orderNumber: data.order_number,
+                   customer,
+                   products: cart,
+                   subtotal: Number(data.subtotal),
+                   shipping: Number(data.shipping_cost),
+                   total: Number(data.total),
+                   paymentMethod,
+                   status: data.status,
+                   createdAt: new Date().toISOString()
+               };
+               localStorage.setItem("drwOrder", JSON.stringify(orderData));
+               localStorage.setItem("drwOrderNumber", data.order_number);
+               localStorage.removeItem("drwCart");
+               localStorage.removeItem("drwProduct");
 
-
-        const name =
-            nameElement
-                ? nameElement.value.trim()
-                : "";
-
-        const email =
-            emailElement
-                ? emailElement.value.trim()
-                : "";
-
-        const phone =
-            phoneElement
-                ? phoneElement.value.trim()
-                : "";
-
-        const address =
-            addressElement
-                ? addressElement.value.trim()
-                : "";
-
-        const city =
-            cityElement
-                ? cityElement.value.trim()
-                : "";
-
-        const postal =
-            postalElement
-                ? postalElement.value.trim()
-                : "";
-
-
-        /* =========================================
-           VALIDATION
-        ========================================== */
-
-        if (
-            !name ||
-            !email ||
-            !phone ||
-            !address ||
-            !city ||
-            !postal
-        ) {
-
-            alert(
-                "Mohon lengkapi informasi pengiriman terlebih dahulu."
-            );
-
-            return;
-
-        }
-
-
-        /* =========================================
-           CREATE ORDER NUMBER
-        ========================================== */
-
-        const orderNumber =
-            "DRW-" +
-            Date.now().toString().slice(-6);
-
-
-        /* =========================================
-           SAVE ORDER DATA
-        ========================================== */
-
-        const orderData = {
-
-            orderNumber: orderNumber,
-
-            customer: {
-
-                name: name,
-                email: email,
-                phone: phone,
-                address: address,
-                city: city,
-                postal: postal
-
-            },
-
-            products: cart,
-
-            subtotal: subtotal,
-
-            shipping: shippingCost,
-
-            total: total,
-
-            createdAt:
-                new Date().toISOString()
-
-        };
-
-
-        localStorage.setItem(
-            "drwOrder",
-            JSON.stringify(orderData)
-        );
-
-
-        localStorage.setItem(
-            "drwOrderNumber",
-            orderNumber
-        );
-
-
-        /* =========================================
-           CLEAR CART
-        ========================================== */
-
-        localStorage.removeItem("drwCart");
-
-        localStorage.removeItem(
-            "drwProduct"
-        );
-
-
-        /* =========================================
-           SUCCESS MESSAGE
-        ========================================== */
-
-        alert(
-            "Pesanan berhasil dibuat!\n\n" +
-            "Nomor Pesanan: " +
-            orderNumber +
-            "\n\n" +
-            "Terima kasih telah berbelanja di DRW Skincare."
-        );
-
-          /* =========================================
-           GO TO SUCCESS PAGE
-        ========================================== */
-
-        window.location.href =
-            "order-success.html";
-
-    });
-
-} // tutup if (placeOrderButton)
+               alert("Pesanan berhasil disimpan!\n\nNomor Pesanan: " + data.order_number +
+                   "\nTotal: " + formatRupiah(data.total) +
+                   "\n\nTerima kasih telah berbelanja di DRW Skincare.");
+               window.location.href = "order-success.html";
+           } catch (error) {
+               console.error("Gagal membuat pesanan:", error);
+               alert("Pesanan belum berhasil disimpan. Keranjang Anda tetap aman.\n\n" +
+                   (error.message || "Terjadi kesalahan. Silakan coba kembali."));
+               placeOrderButton.disabled = false;
+               placeOrderButton.removeAttribute("aria-busy");
+               placeOrderButton.innerText = originalText || "PLACE ORDER";
+           }
+       });
+   }
 
 }); // tutup DOMContentLoaded
