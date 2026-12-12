@@ -145,6 +145,14 @@ declare updated_profile public.profiles;
 begin
   if public.drw_current_role() <> 'admin' then raise exception 'Not allowed'; end if;
   if new_role not in ('admin', 'Manager', 'Supervisor', 'Consultant', 'Umum') then raise exception 'Role tidak valid'; end if;
+  -- Serialize admin-role changes so two concurrent requests cannot remove the last admin.
+  perform pg_advisory_xact_lock(hashtext('drw_admin_role_change'));
+  if new_role <> 'admin' then
+    if exists (select 1 from public.profiles where id = member_id and role = 'admin')
+       and (select count(*) from public.profiles where role = 'admin') <= 1 then
+      raise exception 'Minimal harus ada satu admin';
+    end if;
+  end if;
   update public.profiles
      set role = new_role,
          request_status = case when request_status = 'pending' then 'approved' else request_status end,
