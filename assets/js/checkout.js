@@ -304,9 +304,12 @@ document.addEventListener("DOMContentLoaded", function () {
    }
 
    function refreshShippingDisplay() {
-       const shippingElement = summaryRows.length >= 2
-           ? summaryRows[1].querySelector("strong")
-           : null;
+       const shippingRow = summaryRows.length >= 2 ? summaryRows[1] : null;
+       let shippingElement = shippingRow ? shippingRow.querySelector("strong") : null;
+       if (shippingRow && !shippingElement) {
+           shippingElement = document.createElement("strong");
+           shippingRow.appendChild(shippingElement);
+       }
        const shipping = getShippingCost();
        if (shippingElement) shippingElement.textContent = formatRupiah(shipping);
        if (totalElement) totalElement.textContent = formatRupiah(subtotal + shipping);
