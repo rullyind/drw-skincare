@@ -1,0 +1,8 @@
+{
+  "name": "drw-skincare-static-preview",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "python3 serve.py"
+  }
+}
