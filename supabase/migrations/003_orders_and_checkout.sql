@@ -32,6 +32,15 @@ create table if not exists public.order_items (
 );
 create index if not exists order_items_order_id_idx on public.order_items(order_id);
 
+-- Product not present in the original tier-price import: retain its catalog price.
+insert into public.product_prices(product_id, price_role, amount)
+values
+  ('bloome-micellar-water-100-ml','Manager',90000),
+  ('bloome-micellar-water-100-ml','Supervisor',90000),
+  ('bloome-micellar-water-100-ml','Consultant',90000),
+  ('bloome-micellar-water-100-ml','Umum',90000)
+on conflict (product_id, price_role) do nothing;
+
 alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
 drop policy if exists "Customers read own orders or admins read all" on public.orders;
@@ -49,7 +58,7 @@ grant select on public.orders, public.order_items to authenticated;
 create or replace function public.drw_create_order(p_customer jsonb, p_items jsonb, p_payment_method text)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
 declare
-  v_id uuid; v_number text; v_role text := coalesce(public.drw_current_role(),'Umum');
+  v_id uuid; v_number text; v_role text := case when public.drw_current_role() = 'admin' then 'Umum' else coalesce(public.drw_current_role(),'Umum') end;
   v_subtotal numeric(14,2) := 0; v_shipping numeric(14,2); v_price numeric(14,2);
   v_item jsonb; v_pid text; v_name text; v_qty integer;
   v_customer_name text; v_email text; v_phone text; v_address text; v_city text; v_postal text;
