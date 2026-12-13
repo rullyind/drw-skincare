@@ -26,7 +26,7 @@
 const IMAGE_FOLDER = "assets/images/products/";
 
 const PLACEHOLDER =
-    IMAGE_FOLDER + "product-placeholder.png";
+    IMAGE_FOLDER + "product-placeholder.svg";
 
 
 /* =====================================================
@@ -172,7 +172,7 @@ const PRODUCTS = [
         id: "day-white-cream",
         name: "Day White Cream",
         category: "Cream Siang",
-        image: IMAGE_FOLDER + "Day White Cream.webp",
+        image: IMAGE_FOLDER + "Day Cream White.webp",
         price: 100000,
         rating: 4.8,
         reviews: 1247,
@@ -396,7 +396,7 @@ const PRODUCTS = [
         id: "breast-cream",
         name: "Breast Cream",
         category: "Body Care",
-        image: IMAGE_FOLDER + "Breast Cream.webp",
+        image: IMAGE_FOLDER + "Breast Cream.png",
         price: 100000,
         badge: "Payudara",
         rating: 4.7,
@@ -407,7 +407,7 @@ const PRODUCTS = [
         id: "daily-ceramoist-hydra-gel",
         name: "Daily Ceramoist Hydra Gel",
         category: "Perawatan Wajah",
-        image: IMAGE_FOLDER + "Daily Ceramoist Hydra Gel.png",
+        image: IMAGE_FOLDER + "daily Ceramoist 3.webp",
         price: 120000,
         badge: "Pelembab & Nutrisi",
         rating: 4.8,
@@ -476,7 +476,7 @@ const PRODUCTS = [
         id: "face-mist-centella-asiatica",
         name: "Face Mist Centella Asiatica",
         category: "Perawatan Wajah",
-        image: IMAGE_FOLDER + "face mist centella asiatica.webp",
+        image: IMAGE_FOLDER + "face mist centella asiatica.jpg",
         price: 75000,
         badge: "Spray",
         rating: 4.7,
