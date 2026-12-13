@@ -2705,6 +2705,85 @@ document.addEventListener(
 }
 </style>
 
+
+<style id="drw-mobile-product-polish">
+/* Mobile: center product photos and make all three actions equal */
+.product-card-image{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100%;
+  aspect-ratio:1 / 1;
+  height:auto !important;
+  overflow:hidden;
+}
+.product-card-image img{
+  display:block;
+  width:100% !important;
+  height:100% !important;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain !important;
+  object-position:center center !important;
+  padding:10px !important;
+  box-sizing:border-box !important;
+  margin:0 auto;
+}
+@media(max-width:600px){
+  #productGrid{align-items:stretch}
+  .product-card{height:100%;display:flex;flex-direction:column}
+  .product-card-content{display:flex;flex:1;flex-direction:column}
+  .product-price{margin-top:auto}
+  .product-actions{
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:5px !important;
+    width:100%;
+    align-items:stretch;
+  }
+  .product-detail-btn,.product-shopee-btn,.product-cart-btn{
+    box-sizing:border-box !important;
+    width:100%;
+    min-width:0 !important;
+    min-height:34px !important;
+    height:34px;
+    margin:0 !important;
+    padding:0 2px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:3px !important;
+    border-radius:8px !important;
+    font-size:9px !important;
+    line-height:1 !important;
+    white-space:nowrap;
+    text-align:center;
+  }
+  .product-detail-btn i,.product-cart-btn i{
+    font-size:10px !important;
+    transform:none !important;
+    margin:0 !important;
+  }
+  .product-shopee-btn svg{
+    width:13px !important;
+    height:13px !important;
+    flex:0 0 13px !important;
+  }
+}
+@media(max-width:360px){
+  .product-actions{gap:3px !important}
+  .product-detail-btn,.product-shopee-btn,.product-cart-btn{
+    min-height:32px !important;
+    height:32px;
+    font-size:8px !important;
+    gap:2px !important;
+  }
+  .product-detail-btn i,.product-cart-btn i{font-size:9px !important}
+  .product-shopee-btn svg{width:12px !important;height:12px !important;flex-basis:12px !important}
+  .product-card-image img{padding:7px !important}
+}
+</style>
+
 </body>
 
 </html>
