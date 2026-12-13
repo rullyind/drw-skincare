@@ -5215,13 +5215,13 @@ raraWaMessage.addEventListener(
 
 <!-- DRW: tombol mengambang dapat digeser satu per satu -->
 <style>
-.rara-wa-button,.rara-shopee-btn,.floating-product-wrapper {
+.rara-wa-container,.rara-shopee-float,.floating-product-wrapper {
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
   cursor: grab;
 }
-.rara-wa-button.is-dragging,.rara-shopee-btn.is-dragging,.floating-product-wrapper.is-dragging {
+.rara-wa-container.is-dragging,.rara-shopee-float.is-dragging,.floating-product-wrapper.is-dragging {
   cursor: grabbing;
   transition: none !important;
   animation: none !important;
@@ -5230,8 +5230,8 @@ raraWaMessage.addEventListener(
 <script>
 (function () {
   const selectors = [
-    [".rara-wa-button", "drw-floating-whatsapp"],
-    [".rara-shopee-btn", "drw-floating-shopee"],
+    [".rara-wa-container", "drw-floating-whatsapp"],
+    [".rara-shopee-float", "drw-floating-shopee"],
     [".floating-product-wrapper", "drw-floating-cart"]
   ];
   selectors.forEach(function (entry) {
