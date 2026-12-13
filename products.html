@@ -2031,6 +2031,21 @@ document.addEventListener(
                                 </a>
 
 
+                                <a
+                                    class="product-shopee-btn"
+                                    href="https://shopee.co.id/drwskincare.indonesia_"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Order ${escapeHTML(product.name)} di Shopee"
+                                    title="Order di Shopee">
+                                    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                                        <path d="M10 16h28l-2.2 25H12.2L10 16Z" fill="currentColor"/>
+                                        <path d="M17 17v-4.2a7 7 0 0 1 14 0V17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                                        <path d="M29.4 24.2c-1.1-1.1-2.6-1.7-4.8-1.7-2.4 0-4.2 1.1-4.2 3 0 4.5 9.6 1.7 9.6 7.4 0 3-2.7 5-6.2 5-2.5 0-4.6-.8-6.1-2.3" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+                                    </svg>
+                                    <span>Shopee</span>
+                                </a>
+
                                 <button
                                     class="product-cart-btn"
                                     type="button"
@@ -2633,6 +2648,63 @@ document.addEventListener(
 })();
 
 </script>
+<style id="drw-product-shopee-order">
+/* Three compact actions: detail, Shopee, cart */
+.product-actions{
+  display:grid !important;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.08fr) minmax(0,1.1fr) !important;
+  gap:6px !important;
+  align-items:stretch;
+}
+.product-detail-btn,.product-shopee-btn,.product-cart-btn{
+  display:flex !important;
+  min-width:0;
+  min-height:34px;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:6px 4px;
+  border-radius:9px;
+  font-family:"DM Sans",sans-serif;
+  font-size:10px;
+  font-weight:700;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.product-shopee-btn{
+  border:1px solid #f05a24;
+  background:#fff5f0;
+  color:#ee4d2d;
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.product-shopee-btn svg{width:17px;height:17px;flex:0 0 17px}
+.product-shopee-btn:hover{
+  background:#ee4d2d;
+  color:#fff;
+  transform:translateY(-1px);
+  box-shadow:0 4px 10px rgba(238,77,45,.2);
+}
+.product-shopee-btn:hover svg path:last-child{stroke:#ee4d2d}
+@media(max-width:600px){
+  .product-actions{grid-template-columns:minmax(0,.8fr) minmax(0,1.12fr) minmax(0,1.08fr) !important;gap:4px !important}
+  .product-detail-btn,.product-shopee-btn,.product-cart-btn{
+    min-height:29px;
+    gap:2px;
+    padding:5px 2px;
+    border-radius:7px;
+    font-size:8px;
+  }
+  .product-shopee-btn svg{width:14px;height:14px;flex-basis:14px}
+}
+@media(max-width:360px){
+  .product-actions{gap:3px !important}
+  .product-detail-btn,.product-shopee-btn,.product-cart-btn{font-size:7px;padding:4px 1px}
+  .product-shopee-btn svg{width:12px;height:12px;flex-basis:12px}
+}
+</style>
+
 </body>
 
 </html>
