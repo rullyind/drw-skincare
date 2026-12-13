@@ -122,3 +122,18 @@ button { cursor: pointer; }
 .order-tracking-current { color:#157347; font-size:11px; font-weight:700; }
 @media (max-width:850px) { .order-admin-summary { grid-template-columns:1fr 1fr; } .order-admin-controls { grid-template-columns:1fr 1fr; } .order-save-btn { width:100%; } }
 @media (max-width:560px) { .order-admin-summary,.order-admin-controls { grid-template-columns:1fr; } }
+
+/* Member order history */
+.member-orders-list { display:grid; gap:12px; }
+.member-order-row { display:grid; gap:12px; padding:17px; border:1px solid var(--portal-line); border-radius:16px; background:#fff; }
+.member-order-top { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+.member-order-top strong,.member-order-top small { display:block; }
+.member-order-top small,.member-order-shipped { margin-top:4px; color:var(--portal-muted); font-size:11px; }
+.member-order-total { color:var(--portal-pink-dark); white-space:nowrap; }
+.member-order-statuses { display:flex; flex-wrap:wrap; gap:8px 20px; color:var(--portal-muted); font-size:12px; }
+.member-order-statuses b { color:#4d3440; }
+.member-order-items { margin:0; padding:10px 0 10px 18px; border-top:1px solid #faeaf1; color:#6b5360; font-size:12px; }
+.member-order-items li { padding:3px 0; }
+.member-order-items li span { color:#38242e; font-weight:700; }
+.member-order-tracking { padding:10px 12px; border-radius:10px; background:#f0faf5; color:#157347; font-size:12px; overflow-wrap:anywhere; }
+@media (max-width:560px) { .member-order-top { flex-direction:column; } .member-order-statuses { flex-direction:column; gap:5px; } }

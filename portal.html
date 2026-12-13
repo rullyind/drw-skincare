@@ -103,6 +103,15 @@
                     <tbody id="priceTableBody"></tbody>
                 </table>
             </div>
+
+            <article class="portal-card member-orders-card" style="margin-top:22px" data-testid="member-orders-card">
+                <div class="section-row" style="margin-top:0">
+                    <div><span class="portal-kicker">RIWAYAT TRANSAKSI</span><h2>Pesanan saya</h2><p>Lihat status pesanan, pembayaran, dan nomor resi pengiriman Anda.</p></div>
+                    <button class="btn-secondary" id="refreshMemberOrders" type="button" style="width:auto;padding:12px 18px" data-testid="refresh-member-orders">Refresh pesanan</button>
+                </div>
+                <div id="memberOrders" class="member-orders-list" aria-live="polite" data-testid="member-orders-list">Memuat riwayat pesanan…</div>
+                <div id="memberOrdersMessage" class="message" role="status"></div>
+            </article>
         </section>
 
         <section id="adminView" class="hidden" data-testid="admin-view">
