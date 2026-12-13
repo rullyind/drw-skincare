@@ -5304,5 +5304,42 @@ raraWaMessage.addEventListener(
 })();
 </script>
 
+
+<!-- DRW: ukuran seragam dan warna tombol mengambang -->
+<style id="drw-floating-button-uniform">
+.rara-wa-button,.rara-shopee-btn,.floating-product-circle {
+  box-sizing:border-box!important;width:48px!important;min-width:48px!important;max-width:48px!important;
+  height:48px!important;min-height:48px!important;max-height:48px!important;border-radius:50%!important;
+}
+.floating-product-circle {
+  background:linear-gradient(135deg,#ff83d1 0%,#ff2eaa 48%,#ec008c 100%)!important;
+  color:#fff!important;font-size:20px!important;border:2px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 5px 18px rgba(255,20,147,.48),0 0 0 3px rgba(255,255,255,.28),0 0 22px rgba(255,72,180,.42)!important;
+}
+.rara-wa-button {
+  background:linear-gradient(135deg,#5cff91 0%,#20df68 52%,#00bd55 100%)!important;
+  border:2px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 5px 18px rgba(0,190,82,.38),0 0 0 3px rgba(255,255,255,.28),0 0 22px rgba(37,211,102,.48)!important;
+}
+.rara-wa-button svg {width:25px!important;height:25px!important;fill:#fff!important}
+.rara-shopee-btn {
+  background:linear-gradient(135deg,#ff805c 0%,#ff6038 52%,#ee4d2d 100%)!important;
+  border:2px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 5px 18px rgba(238,77,45,.38),0 0 0 3px rgba(255,255,255,.28),0 0 22px rgba(255,100,60,.42)!important;
+}
+.rara-shopee-btn svg,.rara-shopee-btn img {
+  width:25px!important;height:25px!important;max-width:25px!important;max-height:25px!important;object-fit:contain;
+}
+.floating-product-label {right:44px!important}
+@media(max-width:600px) {
+  .rara-wa-button,.rara-shopee-btn,.floating-product-circle {
+    width:48px!important;min-width:48px!important;max-width:48px!important;
+    height:48px!important;min-height:48px!important;max-height:48px!important;
+  }
+  .rara-wa-button svg,.rara-shopee-btn svg,.rara-shopee-btn img {width:25px!important;height:25px!important}
+  .floating-product-circle {font-size:20px!important}
+}
+</style>
+
 </body>
 </html>
