@@ -2512,78 +2512,86 @@ document.addEventListener(
 </style>
 <script>
 (function () {
-  const selectors = [
-    [".rara-wa-container", "drw-floating-whatsapp"],
-    [".rara-shopee-float", "drw-floating-shopee"],
-    [".floating-product-wrapper", "drw-floating-cart"]
-  ];
-  selectors.forEach(function (entry) {
-    document.querySelectorAll(entry[0]).forEach(function (el, index) {
-      const key = entry[1] + (index ? "-" + index : "");
-      let startX = 0, startY = 0, originX = 0, originY = 0;
-      let moved = false, active = false;
-      try {
-        const saved = JSON.parse(localStorage.getItem(key) || "null");
-        if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+  function initDrwFloatingDrag() {
+    const selectors = [
+      [".rara-wa-container", "drw-floating-whatsapp"],
+      [".rara-shopee-float", "drw-floating-shopee"],
+      [".floating-product-wrapper", "drw-floating-cart"]
+    ];
+    selectors.forEach(function (entry) {
+      document.querySelectorAll(entry[0]).forEach(function (el, index) {
+        const key = entry[1] + (index ? "-" + index : "");
+        let startX = 0, startY = 0, originX = 0, originY = 0;
+        let moved = false, active = false;
+        try {
+          const saved = JSON.parse(localStorage.getItem(key) || "null");
+          if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+            el.style.position = "fixed";
+            el.style.left = saved.x + "px";
+            el.style.top = saved.y + "px";
+            el.style.right = "auto";
+            el.style.bottom = "auto";
+          }
+        } catch (_) {}
+  
+        el.addEventListener("pointerdown", function (ev) {
+          if (ev.button !== undefined && ev.button !== 0) return;
+          const rect = el.getBoundingClientRect();
+          startX = ev.clientX;
+          startY = ev.clientY;
+          originX = rect.left;
+          originY = rect.top;
+          moved = false;
+          active = true;
+          try { el.setPointerCapture(ev.pointerId); } catch (_) {}
+        });
+  
+        el.addEventListener("pointermove", function (ev) {
+          if (!active) return;
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (!moved && Math.hypot(dx, dy) < 7) return;
+          moved = true;
+          const x = Math.max(4, Math.min(window.innerWidth - el.offsetWidth - 4, originX + dx));
+          const y = Math.max(4, Math.min(window.innerHeight - el.offsetHeight - 4, originY + dy));
+          el.classList.add("is-dragging");
           el.style.position = "fixed";
-          el.style.left = saved.x + "px";
-          el.style.top = saved.y + "px";
+          el.style.left = x + "px";
+          el.style.top = y + "px";
           el.style.right = "auto";
           el.style.bottom = "auto";
-        }
-      } catch (_) {}
-
-      el.addEventListener("pointerdown", function (ev) {
-        if (ev.button !== undefined && ev.button !== 0) return;
-        const rect = el.getBoundingClientRect();
-        startX = ev.clientX;
-        startY = ev.clientY;
-        originX = rect.left;
-        originY = rect.top;
-        moved = false;
-        active = true;
-        try { el.setPointerCapture(ev.pointerId); } catch (_) {}
-      });
-
-      el.addEventListener("pointermove", function (ev) {
-        if (!active) return;
-        const dx = ev.clientX - startX;
-        const dy = ev.clientY - startY;
-        if (!moved && Math.hypot(dx, dy) < 7) return;
-        moved = true;
-        const x = Math.max(4, Math.min(window.innerWidth - el.offsetWidth - 4, originX + dx));
-        const y = Math.max(4, Math.min(window.innerHeight - el.offsetHeight - 4, originY + dy));
-        el.classList.add("is-dragging");
-        el.style.position = "fixed";
-        el.style.left = x + "px";
-        el.style.top = y + "px";
-        el.style.right = "auto";
-        el.style.bottom = "auto";
-        ev.preventDefault();
-      });
-
-      function finish(ev) {
-        if (!active) return;
-        active = false;
-        el.classList.remove("is-dragging");
-        if (moved) {
-          const rect = el.getBoundingClientRect();
-          try { localStorage.setItem(key, JSON.stringify({x: rect.left, y: rect.top})); } catch (_) {}
-          el.dataset.dragged = "yes";
-          setTimeout(function () { delete el.dataset.dragged; }, 350);
-        }
-      }
-      el.addEventListener("pointerup", finish);
-      el.addEventListener("pointercancel", finish);
-      el.addEventListener("click", function (ev) {
-        if (el.dataset.dragged === "yes") {
           ev.preventDefault();
-          ev.stopImmediatePropagation();
-          delete el.dataset.dragged;
+        });
+  
+        function finish(ev) {
+          if (!active) return;
+          active = false;
+          el.classList.remove("is-dragging");
+          if (moved) {
+            const rect = el.getBoundingClientRect();
+            try { localStorage.setItem(key, JSON.stringify({x: rect.left, y: rect.top})); } catch (_) {}
+            el.dataset.dragged = "yes";
+            setTimeout(function () { delete el.dataset.dragged; }, 350);
+          }
         }
-      }, true);
+        el.addEventListener("pointerup", finish);
+        el.addEventListener("pointercancel", finish);
+        el.addEventListener("click", function (ev) {
+          if (el.dataset.dragged === "yes") {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            delete el.dataset.dragged;
+          }
+        }, true);
+      });
     });
-  });
+  
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDrwFloatingDrag, { once: true });
+  } else {
+    initDrwFloatingDrag();
+  }
 })();
 </script>
 
