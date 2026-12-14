@@ -486,6 +486,9 @@
                     <img
                         src="${image}"
                         alt="${name}"
+                        width="600"
+                        height="600"
+                        decoding="async"
                         class="product-image"
                         loading="lazy"
                         onerror="

@@ -1759,6 +1759,8 @@ document.addEventListener(
                             <img
                                 src="${escapeHTML(image)}"
                                 alt="${escapeHTML(product.name)}"
+                                width="600"
+                                height="600"
                                 loading="${index < 4 ? "eager" : "lazy"}"
                                 decoding="async"
                                 ${index < 2 ? 'fetchpriority="high"' : ""}
@@ -3609,6 +3611,9 @@ document.addEventListener(
                                 <img
                                     src="${image}"
                                     alt="${name}"
+                                    width="72"
+                                    height="72"
+                                    decoding="async"
                                     loading="lazy"
                                     onerror="
                                         this.onerror=null;
