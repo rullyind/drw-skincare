@@ -49,3 +49,11 @@ Produk Bloome Micellar Water 100 ml tidak ada dalam daftar harga bertingkat; pro
 - RLS membatasi harga di database, bukan hanya menyembunyikan kolom dengan JavaScript.
 - Fungsi RPC mengatur pengajuan posisi dan perubahan role Admin; anggota biasa tidak diberi hak untuk mengubah role sendiri.
 - Jangan hapus data Clerk/MongoDB sebelum akun, profil, pengajuan posisi, dan harga tervalidasi di Supabase.
+
+
+## News & Update CMS
+1. Jalankan SQL `supabase/migrations/006_news_cms.sql` di Supabase Dashboard → SQL Editor setelah migrasi sebelumnya.
+2. Migrasi membuat tabel `public.news`, RLS untuk berita publik/draf, bucket Storage publik `news-images`, dan kebijakan unggah/hapus foto yang hanya mengizinkan admin.
+3. Login sebagai admin, buka `portal.html#admin`, lalu gunakan panel **Kelola News & Update** untuk menulis berita, mengunggah foto sampul (maks. 5 MB), menyimpan draf, menerbitkan, mengedit, atau menghapus berita.
+4. Pengunjung membaca berita di `news.html`; tiga berita terbaru juga tampil pada halaman utama.
+5. Format gambar yang diterima: JPEG, PNG, WebP, dan AVIF. Jangan unggah gambar yang berisi informasi pribadi atau materi yang tidak memiliki hak penggunaan.
