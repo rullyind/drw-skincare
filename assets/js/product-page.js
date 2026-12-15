@@ -487,6 +487,8 @@
                         src="${image}"
                         alt="${name}"
                         class="product-image"
+                        width="600"
+                        height="600"
                         loading="lazy"
                         onerror="
                             this.onerror=null;
