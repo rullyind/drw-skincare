@@ -8,7 +8,7 @@ async function start(){
   const wait=()=>new Promise((resolve,reject)=>{if(window.DRW_SUPABASE)return resolve(window.DRW_SUPABASE);const t=setTimeout(()=>reject(new Error("Koneksi berita belum siap. Muat ulang halaman.")),12000);window.addEventListener("drwSupabaseReady",()=>{clearTimeout(t);resolve(window.DRW_SUPABASE)}, {once:true})});
   const db=await wait(),slug=new URLSearchParams(location.search).get("slug");
   if(slug){
-   const {data,error}=await db.from("news").select("title,slug,category,excerpt,content,cover_image_url,published_at").eq("slug",slug).eq("is_published",true).maybeSingle();
+   const {data,error}=await db.from("news").select("title,slug,category,excerpt,content,source_url,cover_image_url,published_at").eq("slug",slug).eq("is_published",true).maybeSingle();
    if(error)throw error;if(!data)throw new Error("Berita tidak ditemukan atau belum diterbitkan.");
    grid.hidden=true;article.hidden=false;status.textContent="";
    article.innerHTML='<a class="news-back" href="news.html">← Kembali ke semua berita</a>'+(data.cover_image_url?'<img src="'+esc(data.cover_image_url)+'" alt="'+esc(data.title)+'">':"")+'<div class="news-meta">'+esc(data.category)+' · '+date(data.published_at)+'</div><h1>'+esc(data.title)+'</h1><p>'+esc(data.excerpt||"")+'</p><div class="article-content">'+esc(data.content)+'</div>';
