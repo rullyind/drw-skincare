@@ -132,6 +132,21 @@
                 <div id="adminMembers" class="admin-queue" data-testid="admin-members-list"></div>
                 <div id="adminMessage" class="message" role="status" data-testid="admin-message"></div>
             </article>
+            <article class="portal-card news-admin-panel" style="margin-top:20px">
+                <div class="section-row" style="margin-top:0"><div><h2>Kelola News & Update</h2><p>Tulis berita, unggah foto sampul, simpan sebagai draf, atau terbitkan.</p></div></div>
+                <form id="newsAdminForm" class="news-admin-form">
+                    <label>Judul berita<input id="newsTitle" type="text" maxlength="180" required placeholder="Masukkan judul berita"></label>
+                    <label>Kategori<input id="newsCategory" type="text" maxlength="60" value="Berita" placeholder="Berita, Promo, Edukasi..."></label>
+                    <label>Ringkasan<textarea id="newsExcerpt" rows="2" maxlength="300" placeholder="Ringkasan singkat untuk kartu berita"></textarea></label>
+                    <label>Isi berita<textarea id="newsContent" rows="8" required placeholder="Tulis isi berita lengkap di sini..."></textarea></label>
+                    <label>Foto sampul (JPG, PNG, WebP, AVIF · maks. 5 MB)<input id="newsCover" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+                    <img id="newsImagePreview" class="news-admin-preview" alt="Pratinjau foto berita" hidden>
+                    <label class="news-publish-toggle"><input id="newsPublish" type="checkbox" checked> Terbitkan berita</label>
+                    <div class="news-admin-buttons"><button id="newsSaveButton" class="btn-primary" type="submit">Simpan berita</button><button id="newsCancelEdit" class="btn-secondary" type="button" hidden>Batalkan edit</button></div>
+                    <div id="newsAdminMessage" class="message" role="status"></div>
+                </form>
+                <h3>Daftar berita</h3><div id="newsAdminList" class="news-admin-list">Memuat berita…</div>
+            </article>
             <article class="portal-card" style="margin-top:20px">
                 <div class="section-row" style="margin-top:0">
                     <div><h2>Pesanan masuk</h2><p>100 pesanan terbaru dari checkout website.</p></div>
