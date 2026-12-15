@@ -18,6 +18,13 @@
 </header>
 <main class="news-main">
   <section class="news-intro"><span>DRW SKINCARE JOURNAL</span><h1>News <em>& Update</em></h1><p>Berita, informasi, inspirasi, dan kabar terbaru dari DRW Skincare.</p></section>
+  <section class="weather-panel" aria-labelledby="weatherHeading">
+    <div class="weather-heading"><div><span class="weather-kicker">INFO CUACA TERKINI</span><h2 id="weatherHeading">Cuaca Indonesia <em>& Dunia</em></h2><p>Ringkasan kondisi cuaca di beberapa kota pilihan.</p></div><button id="weatherRefresh" type="button" class="weather-refresh">Perbarui</button></div>
+    <p id="weatherStatus" class="weather-status" aria-live="polite">Memuat informasi cuaca…</p>
+    <div id="weatherIndonesia" class="weather-group"><h3>Indonesia</h3><div class="weather-grid" id="weatherIndonesiaGrid"></div></div>
+    <div id="weatherWorld" class="weather-group"><h3>Dunia</h3><div class="weather-grid" id="weatherWorldGrid"></div></div>
+    <p class="weather-attribution">Data cuaca disediakan oleh <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeather</a>.</p>
+  </section>
   <div id="newsStatus" class="news-status" aria-live="polite">Memuat berita terbaru…</div>
   <section id="newsGrid" class="news-grid" aria-label="Daftar berita"></section>
   <article id="newsArticle" class="news-article" hidden></article>
@@ -25,5 +32,6 @@
 <footer class="news-footer">© 2026 DRW Skincare · News & Update</footer>
 <script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/news.js"></script>
+<script src="assets/js/weather.js" defer></script>
 </body>
 </html>
