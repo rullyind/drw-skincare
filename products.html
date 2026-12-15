@@ -1759,9 +1759,11 @@ document.addEventListener(
                             <img
                                 src="${escapeHTML(image)}"
                                 alt="${escapeHTML(product.name)}"
-                                loading="${index < 4 ? "eager" : "lazy"}"
+                                width="600"
+                                height="600"
+                                loading="${index < 2 ? "eager" : "lazy"}"
                                 decoding="async"
-                                ${index < 2 ? 'fetchpriority="high"' : ""}
+                                ${index === 0 ? 'fetchpriority="high"' : ""}
                                 onerror="
                                     this.onerror=null;
                                     this.src='assets/images/products/product-placeholder.svg';
