@@ -57,3 +57,16 @@ Produk Bloome Micellar Water 100 ml tidak ada dalam daftar harga bertingkat; pro
 3. Login sebagai admin, buka `portal.html#admin`, lalu gunakan panel **Kelola News & Update** untuk menulis berita, mengunggah foto sampul (maks. 5 MB), menyimpan draf, menerbitkan, mengedit, atau menghapus berita.
 4. Pengunjung membaca berita di `news.html`; tiga berita terbaru juga tampil pada halaman utama.
 5. Format gambar yang diterima: JPEG, PNG, WebP, dan AVIF. Jangan unggah gambar yang berisi informasi pribadi atau materi yang tidak memiliki hak penggunaan.
+
+
+## Cuaca otomatis melalui Cloudflare Workers + OpenWeather
+1. Buat akun OpenWeather, aktifkan Free plan untuk Current Weather API, lalu buat API key. Periksa dashboard OpenWeather untuk batas paket yang sedang berlaku.
+2. Di Cloudflare Dashboard → Workers & Pages → Create → Worker, buat Worker bernama misalnya `drw-weather-api`.
+3. Salin isi `cloudflare/weather-worker.js` dari repository ke editor Worker, lalu Deploy.
+4. Buka Worker → Settings → Variables and Secrets. Tambahkan secret bernama `OPENWEATHER_API_KEY` berisi API key OpenWeather. Jangan masukkan key ke JavaScript website atau repository.
+5. Salin URL Worker yang aktif. Buka `assets/js/weather.js` dan isi konstanta `WEATHER_API_URL` dengan URL Worker ditambah `/weather`.
+6. Uji endpoint Worker dan buka `news.html` untuk melihat cuaca Palembang, kota-kota Indonesia, serta kota-kota dunia.
+7. Worker menggunakan cache 15 menit untuk mengurangi permintaan API. Kartu cuaca menampilkan waktu pembaruan terakhir.
+8. Atribusi OpenWeather harus terlihat pada halaman. Paket standar mengizinkan penggunaan komersial sesuai ODbL dengan kewajiban atribusi dan ketentuan lisensi lainnya. Ikuti panduan logo/branding resmi OpenWeather.
+
+**Catatan:** Source Worker dan tampilan website dapat disiapkan di repository, tetapi Worker belum di-deploy dan secret API belum dapat diatur melalui GitHub. Cuaca otomatis baru aktif setelah langkah Cloudflare dan API key dilakukan.
