@@ -2619,6 +2619,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="nav-menu">
         <a href="index.html" class="nav-item active">Home</a>
         <a href="products.html" class="nav-item">Produk</a>
+        <a href="news.html" class="nav-item">News</a>
         <a href="product-detail.html?id=paket-radiant-acne-repair" class="nav-item">Best Seller</a>
         <a href="index.html#kategori-produk" class="nav-item">Kategori Produk</a>
         <a href="index.html#about" class="nav-item">Tentang Kami</a>
@@ -3072,6 +3073,20 @@ body {
      FOOTER
 ====================================================== -->
 
+<style id="drw-home-news-style">
+.home-news-grid{max-width:1250px;margin:24px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.home-news-card{overflow:hidden;border:1px solid #f0d7e4;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(109,55,84,.06)}
+.home-news-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#fff1f7}
+.home-news-body{padding:18px}.home-news-body small{color:#c93482;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.home-news-body h3{margin:9px 0;font:600 21px/1.25 "Playfair Display",serif;color:#422434}
+.home-news-body p{color:#806071;font-size:12px;line-height:1.65}.home-news-body a{color:#c91f67;font-size:12px;font-weight:800;text-decoration:none}
+@media(max-width:800px){.home-news-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.home-news-grid{grid-template-columns:1fr}}
+</style>
+<section class="section section-soft" id="news-update">
+  <div class="section-heading"><span class="section-eyebrow">DRW SKINCARE JOURNAL</span><h2>News <span>& Update</span></h2><p>Berita dan informasi terbaru dari DRW Skincare.</p></div>
+  <div id="homeNewsPreview" class="home-news-grid"><p>Memuat berita terbaru…</p></div>
+  <div class="section-action"><a class="btn btn-primary" href="news.html">Lihat Semua Berita</a></div>
+</section>
 <footer class="footer">
 
 <div class="footer-grid">
@@ -5156,5 +5171,6 @@ raraWaMessage.addEventListener(
 }
 </style>
 
+<script src="assets/js/home-news.js" defer></script>
 </body>
 </html>
