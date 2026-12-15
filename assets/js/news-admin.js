@@ -30,7 +30,8 @@ form.addEventListener("submit",async e=>{
    if(uploadError)throw uploadError;
    cover=db.storage.from("news-images").getPublicUrl(path).data.publicUrl;
   }
-  const sourceRaw=$("newsSourceUrl").value.trim();let sourceUrl=null;if(sourceRaw){const parsed=new URL(sourceRaw);if(!["http:","https:"].includes(parsed.protocol))throw new Error("Tautan sumber harus menggunakan HTTP atau HTTPS.");sourceUrl=parsed.href;}\n  const payload={title,slug:slugify(title),category,excerpt:$("newsExcerpt").value.trim(),content:$("newsContent").value.trim(),source_url:sourceUrl,cover_image_url:cover,is_published:$("newsPublish").checked};
+  const sourceRaw=$("newsSourceUrl").value.trim();let sourceUrl=null;if(sourceRaw){const parsed=new URL(sourceRaw);if(!["http:","https:"].includes(parsed.protocol))throw new Error("Tautan sumber harus menggunakan HTTP atau HTTPS.");sourceUrl=parsed.href};
+  const payload={title,slug:slugify(title),category,excerpt:$("newsExcerpt").value.trim(),content:$("newsContent").value.trim(),source_url:sourceUrl,cover_image_url:cover,is_published:$("newsPublish").checked};
   if(!payload.title||!payload.content)throw new Error("Judul dan isi berita wajib diisi.");
   if(payload.is_published)payload.published_at=editing?.published_at||new Date().toISOString();
   else payload.published_at=null;
