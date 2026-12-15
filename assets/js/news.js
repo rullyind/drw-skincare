@@ -11,7 +11,7 @@ async function start(){
    const {data,error}=await db.from("news").select("title,slug,category,excerpt,content,source_url,cover_image_url,published_at").eq("slug",slug).eq("is_published",true).maybeSingle();
    if(error)throw error;if(!data)throw new Error("Berita tidak ditemukan atau belum diterbitkan.");
    grid.hidden=true;article.hidden=false;status.textContent="";
-   article.innerHTML='<a class="news-back" href="news.html">← Kembali ke semua berita</a>'+(data.cover_image_url?'<img src="'+esc(data.cover_image_url)+'" alt="'+esc(data.title)+'">':"")+'<div class="news-meta">'+esc(data.category)+' · '+date(data.published_at)+'</div><h1>'+esc(data.title)+'</h1><p>'+esc(data.excerpt||"")+'</p><div class="article-content">'+esc(data.content)+'</div>';
+   article.innerHTML='<a class="news-back" href="news.html">← Kembali ke semua berita</a>'+(data.cover_image_url?'<img src="'+esc(data.cover_image_url)+'" alt="'+esc(data.title)+'">':"")+'<div class="news-meta">'+esc(data.category)+' · '+date(data.published_at)+'</div><h1>'+esc(data.title)+'</h1><p>'+esc(data.excerpt||"")+'</p><div class="article-content">'+esc(data.content)+'</div>'+(data.source_url?'<p class="news-source">Sumber / referensi: <a href="'+esc(data.source_url)+'" target="_blank" rel="noopener noreferrer">Baca sumber asli</a></p>':"");
    document.title=data.title+" | DRW Skincare";return;
   }
   const {data,error}=await db.from("news").select("title,slug,category,excerpt,cover_image_url,published_at").eq("is_published",true).order("published_at",{ascending:false}).limit(30);
