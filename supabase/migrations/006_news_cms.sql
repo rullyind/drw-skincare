@@ -6,6 +6,7 @@ create table if not exists public.news (
   category text not null default 'Berita',
   excerpt text not null default '',
   content text not null,
+  source_url text,
   cover_image_url text,
   is_published boolean not null default false,
   published_at timestamptz,
