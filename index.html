@@ -2,28 +2,54 @@
 <html lang="id">
 <head>
 
-    <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TZMFNDRR');</script>
-<!-- End Google Tag Manager -->
+    <!-- Google Tag Manager and AdSense: defer until after initial page load -->
+<script>
+(function(w,d){
+  w.dataLayer=w.dataLayer||[];
+  function loadGoogleScripts(){
+    if(w.__drwGoogleScriptsLoaded) return;
+    w.__drwGoogleScriptsLoaded=true;
 
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YE3BRXYWKK"></script>
+    w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var gtm=d.createElement('script');
+    gtm.async=true;
+    gtm.src='https://www.googletagmanager.com/gtm.js?id=GTM-TZMFNDRR';
+    d.head.appendChild(gtm);
+
+    var ga=d.createElement('script');
+    ga.async=true;
+    ga.src='https://www.googletagmanager.com/gtag/js?id=G-YE3BRXYWKK';
+    d.head.appendChild(ga);
+
+    var ads=d.createElement('script');
+    ads.async=true;
+    ads.crossOrigin='anonymous';
+    ads.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7748262975676486';
+    d.head.appendChild(ads);
+  }
+
+  function scheduleGoogleScripts(){
+    if('requestIdleCallback' in w){
+      w.requestIdleCallback(loadGoogleScripts,{timeout:2500});
+    }else{
+      w.setTimeout(loadGoogleScripts,1200);
+    }
+  }
+
+  if(d.readyState==='complete') scheduleGoogleScripts();
+  else w.addEventListener('load',scheduleGoogleScripts,{once:true});
+})(window,document);
+</script>
+
+    <!-- Google tag configuration is queued before gtag.js loads -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-YE3BRXYWKK');
 </script>
 
     <meta name="google-site-verification" content="Oy8MjnKQ7C5sUFYMG6ms2CS9NEZcFfJsILb6hroN73o" />
-
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7748262975676486"
-     crossorigin="anonymous"></script>
 
     <audio id="drwBackgroundMusic" loop preload="none">
     <source src="assets/audio/drw-music.mp3" type="audio/mpeg">
