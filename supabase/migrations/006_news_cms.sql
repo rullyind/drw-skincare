@@ -13,7 +13,7 @@ create table if not exists public.news (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-create index if not exists news_published_date_idx on public.news (published_at desc) where is_published = true;
+alter table public.news add column if not exists source_url text;\ncreate index if not exists news_published_date_idx on public.news (published_at desc) where is_published = true;
 alter table public.news enable row level security;
 drop policy if exists "Public read published news" on public.news;
 create policy "Public read published news" on public.news for select to anon, authenticated
