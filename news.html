@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Berita, informasi, dan kabar terbaru dari DRW Skincare.">
+  <title>News & Update | DRW Skincare</title>
+  <link rel="icon" href="assets/images/logo/favicondrw.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/news.css">
+</head>
+<body>
+<header class="news-header">
+  <a class="news-brand" href="index.html"><img src="assets/images/logo/favicondrw.png" alt="DRW Skincare"><span><b>DRW SKINCARE</b><small>NEWS & UPDATE</small></span></a>
+  <nav><a href="index.html">Beranda</a><a href="products.html">Produk</a><a href="portal.html">Portal Anggota</a></nav>
+</header>
+<main class="news-main">
+  <section class="news-intro"><span>DRW SKINCARE JOURNAL</span><h1>News <em>& Update</em></h1><p>Berita, informasi, inspirasi, dan kabar terbaru dari DRW Skincare.</p></section>
+  <div id="newsStatus" class="news-status" aria-live="polite">Memuat berita terbaru…</div>
+  <section id="newsGrid" class="news-grid" aria-label="Daftar berita"></section>
+  <article id="newsArticle" class="news-article" hidden></article>
+</main>
+<footer class="news-footer">© 2026 DRW Skincare · News & Update</footer>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/news.js"></script>
+</body>
+</html>
