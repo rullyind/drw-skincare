@@ -607,7 +607,7 @@ const PRODUCTS = [
         id: "serum-aha-bha",
         name: "Serum AHA BHA",
         category: "Serum",
-        image: IMAGE_FOLDER + "Serum AHA BHA.png",
+        image: IMAGE_FOLDER + "Serum AHA BHA.webp",
         price: 110000,
         badge: "Serum",
         rating: 4.9,
