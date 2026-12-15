@@ -30,7 +30,7 @@ form.addEventListener("submit",async e=>{
    if(uploadError)throw uploadError;
    cover=db.storage.from("news-images").getPublicUrl(path).data.publicUrl;
   }
-  const payload={title,slug:slugify(title),category,excerpt:$("newsExcerpt").value.trim(),content:$("newsContent").value.trim(),cover_image_url:cover,is_published:$("newsPublish").checked};
+  const sourceRaw=$("newsSourceUrl").value.trim();let sourceUrl=null;if(sourceRaw){const parsed=new URL(sourceRaw);if(!["http:","https:"].includes(parsed.protocol))throw new Error("Tautan sumber harus menggunakan HTTP atau HTTPS.");sourceUrl=parsed.href;}\n  const payload={title,slug:slugify(title),category,excerpt:$("newsExcerpt").value.trim(),content:$("newsContent").value.trim(),source_url:sourceUrl,cover_image_url:cover,is_published:$("newsPublish").checked};
   if(!payload.title||!payload.content)throw new Error("Judul dan isi berita wajib diisi.");
   if(payload.is_published)payload.published_at=editing?.published_at||new Date().toISOString();
   else payload.published_at=null;
@@ -42,7 +42,7 @@ form.addEventListener("submit",async e=>{
 $("newsAdminList").addEventListener("click",async e=>{
  const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
  try{
-  if(edit){const {data,error}=await window.DRW_SUPABASE.from("news").select("*").eq("id",edit.dataset.edit).single();if(error)throw error;editing=data;$("newsTitle").value=data.title;$("newsCategory").value=data.category;$("newsExcerpt").value=data.excerpt||"";$("newsContent").value=data.content;$("newsPublish").checked=data.is_published;$("newsSaveButton").textContent="Perbarui berita";$("newsCancelEdit").hidden=false;if(data.cover_image_url){$("newsImagePreview").src=data.cover_image_url;$("newsImagePreview").hidden=false}window.scrollTo({top:form.getBoundingClientRect().top+window.scrollY-30,behavior:"smooth"})}
+  if(edit){const {data,error}=await window.DRW_SUPABASE.from("news").select("*").eq("id",edit.dataset.edit).single();if(error)throw error;editing=data;$("newsTitle").value=data.title;$("newsCategory").value=data.category;$("newsExcerpt").value=data.excerpt||"";$("newsContent").value=data.content;$("newsSourceUrl").value=data.source_url||"";$("newsPublish").checked=data.is_published;$("newsSaveButton").textContent="Perbarui berita";$("newsCancelEdit").hidden=false;if(data.cover_image_url){$("newsImagePreview").src=data.cover_image_url;$("newsImagePreview").hidden=false}window.scrollTo({top:form.getBoundingClientRect().top+window.scrollY-30,behavior:"smooth"})}
   if(del&&confirm("Hapus berita ini? Tindakan ini tidak dapat dibatalkan.")){const {error}=await window.DRW_SUPABASE.from("news").delete().eq("id",del.dataset.delete);if(error)throw error;await loadNews();msg("Berita berhasil dihapus.",true)}
  }catch(err){msg(err.message)}
 });
