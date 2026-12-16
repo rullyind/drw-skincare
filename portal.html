@@ -25,9 +25,9 @@
             <details class="admin-menu hidden" id="adminMenuContainer">
                 <summary>Admin <span aria-hidden="true">▾</span></summary>
                 <div class="admin-menu-panel">
-                    <a href="portal.html#adminMembersCard" id="adminNavLink" data-testid="portal-admin-link">Menunggu Persetujuan &amp; Semua Anggota</a>
-                    <a href="portal.html#adminOrdersCard" id="adminOrdersNavLink">Pesanan Masuk</a>
-                    <a href="portal.html#adminNewsCard" id="adminNewsNavLink">Kelola News &amp; Update</a>
+                    <a href="admin-anggota.html" id="adminNavLink" data-testid="portal-admin-link">Menunggu Persetujuan &amp; Semua Anggota</a>
+                    <a href="admin-pesanan.html" id="adminOrdersNavLink">Pesanan Masuk</a>
+                    <a href="admin-news.html" id="adminNewsNavLink">Kelola News &amp; Update</a>
                 </div>
             </details>
             <button type="button" id="portalLogout" class="hidden" data-testid="logout-btn">Keluar</button>
@@ -121,51 +121,7 @@
             </article>
         </section>
 
-        <section id="adminView" class="hidden" data-testid="admin-view">
-            <div class="portal-heading">
-                <span class="portal-kicker" data-testid="admin-kicker">ADMIN CONSOLE</span>
-                <h1 data-testid="admin-heading">Kelola <em>posisi anggota.</em></h1>
-                <p data-testid="admin-description">Setujui pengajuan posisi atau ubah posisi anggota. Posisi menentukan harga yang bisa mereka lihat.</p>
-            </div>
-            <article id="adminMembersCard" class="portal-card" style="margin-bottom:20px">
-                <div class="section-row" style="margin-top:0">
-                    <div><h2 data-testid="approval-heading">Menunggu persetujuan</h2></div>
-                    <button class="btn-secondary" id="refreshAdmin" style="width:auto;padding:12px 18px" type="button" data-testid="admin-refresh-btn">Refresh</button>
-                </div>
-                <div id="adminQueue" class="admin-queue" data-testid="admin-approval-queue"></div>
-            </article>
-            <article class="portal-card">
-                <div class="section-row" style="margin-top:0"><div><h2 data-testid="members-heading">Semua anggota</h2></div></div>
-                <div id="adminMembers" class="admin-queue" data-testid="admin-members-list"></div>
-                <div id="adminMessage" class="message" role="status" data-testid="admin-message"></div>
-            </article>
-            <article id="adminNewsCard" class="portal-card news-admin-panel" style="margin-top:20px">
-                <div class="section-row" style="margin-top:0"><div><h2>Kelola News & Update</h2><p>Tulis berita, unggah foto sampul, simpan sebagai draf, atau terbitkan.</p></div></div>
-                <form id="newsAdminForm" class="news-admin-form">
-                    <label>Judul berita<input id="newsTitle" type="text" maxlength="180" required placeholder="Masukkan judul berita"></label>
-                    <label>Kategori berita<select id="newsCategory" required><option value="DRW Skincare">DRW Skincare — Tentang DRW Skincare</option><option value="Nasional">Nasional</option><option value="Internasional">Internasional</option><option value="Ekonomi &amp; Bisnis">Ekonomi &amp; Bisnis</option><option value="Olahraga">Olahraga</option><option value="Teknologi">Teknologi</option><option value="Hiburan">Hiburan</option><option value="Lifestyle">Lifestyle</option><option value="Pendidikan">Pendidikan</option><option value="Otomotif">Otomotif</option></select><small>Pilih satu kategori yang paling sesuai dengan isi berita.</small></label>
-                    <label>Ringkasan<textarea id="newsExcerpt" rows="2" maxlength="300" placeholder="Ringkasan singkat untuk kartu berita"></textarea></label>
-                    <label>Isi berita<textarea id="newsContent" rows="8" required placeholder="Tulis berita dengan bahasa sendiri, informasi yang bermanfaat, dan konteks yang jelas..."></textarea></label>
-                    <label>Tautan sumber / referensi (opsional)<input id="newsSourceUrl" type="url" maxlength="1000" placeholder="https://... (cantumkan sumber bila mengutip fakta)"></label>
-                    <label>Foto sampul (JPG, PNG, WebP, AVIF · maks. 5 MB)<input id="newsCover" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
-                    <img id="newsImagePreview" class="news-admin-preview" alt="Pratinjau foto berita" hidden>
-                    <label class="news-publish-toggle"><input id="newsPublish" type="checkbox" checked> Terbitkan berita</label>
-                    <div class="news-admin-buttons"><button id="newsSaveButton" class="btn-primary" type="submit">Simpan berita</button><button id="newsCancelEdit" class="btn-secondary" type="button" hidden>Batalkan edit</button></div>
-                    <div id="newsAdminMessage" class="message" role="status"></div>
-                </form>
-                <div id="newsStats" class="news-stats" aria-live="polite"></div><h3>Daftar berita</h3><div id="newsAdminList" class="news-admin-list">Memuat berita…</div>
-            </article>
-            <article id="adminOrdersCard" class="portal-card" style="margin-top:20px">
-                <div class="section-row" style="margin-top:0">
-                    <div><h2>Pesanan masuk</h2><p>100 pesanan terbaru dari checkout website.</p></div>
-                    <button class="btn-secondary" id="refreshOrders" style="width:auto;padding:12px 18px" type="button">Refresh pesanan</button>
-                </div>
-                <div id="adminOrders" class="admin-queue" aria-live="polite">Memuat pesanan…</div>
-                <div id="ordersMessage" class="message" role="status"></div>
-            </article>
-        </section>
-
-        <footer class="portal-footer" data-testid="portal-footer">© 2026 DRW Skincare · Portal harga anggota</footer>
+        <section id="adminView" classal-footer" data-testid="portal-footer">© 2026 DRW Skincare · Portal harga anggota</footer>
     </main>
 </div>
 <script src="assets/js/products-data.js"></script>
