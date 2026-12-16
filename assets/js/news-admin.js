@@ -9,9 +9,9 @@ const number=n=>new Intl.NumberFormat("id-ID").format(Math.max(0,Number(n)||0));
 function slugify(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function clearForm(){editing=null;form.reset();$("newsPublish").checked=true;$("newsSaveButton").textContent="Simpan berita";$("newsCancelEdit").hidden=true;$("newsImagePreview").hidden=true}
 async function loadNews(){
- const {data,error}=await window.DRW_SUPABASE.from("news").select("*").order("created_at",{ascending:false});
+ const {data,error}=await window.DRW_SUPABASE.from("news").select("*");
  if(error)throw error;
- const rows=data||[],published=rows.filter(n=>n.is_published),totalViews=published.reduce((sum,n)=>sum+(Number(n.views_count)||0),0);
+ const rows=(data||[]).sort((a,b)=>new Date(b.created_at||b.published_at||0)-new Date(a.created_at||a.published_at||0)),published=rows.filter(n=>n.is_published),totalViews=published.reduce((sum,n)=>sum+(Number(n.views_count)||0),0);
  const top=[...published].sort((a,b)=>(Number(b.views_count)||0)-(Number(a.views_count)||0)).slice(0,3);
  $("newsStats").innerHTML='<div class="news-stat-grid"><div class="news-stat"><strong>'+number(totalViews)+'</strong><span>Total tayangan</span></div><div class="news-stat"><strong>'+number(published.length)+'</strong><span>Berita terbit</span></div></div><div class="news-top-list"><strong>Berita paling banyak dibaca</strong>'+(top.length?top.map((n,i)=>'<div><span>'+(i+1)+'. '+esc(n.title)+'</span><b>'+number(n.views_count)+' tayangan</b></div>').join(""):'<p>Belum ada berita yang diterbitkan.</p>')+'</div>';
  $("newsAdminList").innerHTML=rows.map(n=>'<div class="news-admin-row"><div><strong>'+esc(n.title)+'</strong><small>'+esc(n.category)+' · '+(n.is_published?"Terbit":"Draf")+' · ◉ '+number(n.views_count)+' kali dilihat</small></div><div class="news-admin-actions"><button type="button" data-edit="'+esc(n.id)+'">Edit</button><button type="button" data-delete="'+esc(n.id)+'">Hapus</button></div></div>').join("")||'<p class="form-subtitle">Belum ada berita.</p>';
