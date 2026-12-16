@@ -878,5 +878,102 @@ updateCartCount();
 console.log("ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ PRODUCT DETAIL AKTIF:",product);
 })();
 </script>
+
+
+<!-- DRW: samakan WhatsApp melayang dengan halaman Katalog Produk -->
+<style id="drw-detail-floating-whatsapp">
+.rara-wa-container {
+  touch-action:none;
+  -webkit-user-select:none;
+  user-select:none;
+  cursor:grab;
+}
+.rara-wa-container.is-dragging {
+  cursor:grabbing;
+  transition:none!important;
+  animation:none!important;
+}
+.rara-wa-button {
+  box-sizing:border-box!important;
+  width:48px!important;
+  min-width:48px!important;
+  max-width:48px!important;
+  height:48px!important;
+  min-height:48px!important;
+  max-height:48px!important;
+  border-radius:50%!important;
+  background:linear-gradient(135deg,#5cff91 0%,#20df68 52%,#00bd55 100%)!important;
+  border:2px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 5px 18px rgba(0,190,82,.38),0 0 0 3px rgba(255,255,255,.28),0 0 22px rgba(37,211,102,.48)!important;
+}
+.rara-wa-button svg {
+  width:25px!important;
+  height:25px!important;
+  fill:#fff!important;
+}
+</style>
+<script>
+(function () {
+  function initDetailWhatsAppDrag() {
+    const el = document.querySelector(".rara-wa-container");
+    if (!el) return;
+    const key = "drw-floating-whatsapp";
+    let startX=0,startY=0,originX=0,originY=0,moved=false,active=false;
+    try {
+      const saved=JSON.parse(localStorage.getItem(key)||"null");
+      if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){
+        el.style.position="fixed";
+        el.style.left=saved.x+"px";
+        el.style.top=saved.y+"px";
+        el.style.right="auto";
+        el.style.bottom="auto";
+      }
+    } catch (_) {}
+    el.addEventListener("pointerdown",function(ev){
+      if(ev.button!==undefined&&ev.button!==0)return;
+      const rect=el.getBoundingClientRect();
+      startX=ev.clientX;startY=ev.clientY;
+      originX=rect.left;originY=rect.top;
+      moved=false;active=true;
+      try{el.setPointerCapture(ev.pointerId)}catch(_){}
+    });
+    el.addEventListener("pointermove",function(ev){
+      if(!active)return;
+      const dx=ev.clientX-startX,dy=ev.clientY-startY;
+      if(!moved&&Math.hypot(dx,dy)<7)return;
+      moved=true;
+      const x=Math.max(4,Math.min(window.innerWidth-el.offsetWidth-4,originX+dx));
+      const y=Math.max(4,Math.min(window.innerHeight-el.offsetHeight-4,originY+dy));
+      el.classList.add("is-dragging");
+      el.style.position="fixed";
+      el.style.left=x+"px";el.style.top=y+"px";
+      el.style.right="auto";el.style.bottom="auto";
+      ev.preventDefault();
+    });
+    function finish(){
+      if(!active)return;
+      active=false;el.classList.remove("is-dragging");
+      if(moved){
+        const rect=el.getBoundingClientRect();
+        try{localStorage.setItem(key,JSON.stringify({x:rect.left,y:rect.top}))}catch(_){}
+        el.dataset.dragged="yes";
+        setTimeout(function(){delete el.dataset.dragged},350);
+      }
+    }
+    el.addEventListener("pointerup",finish);
+    el.addEventListener("pointercancel",finish);
+    el.addEventListener("click",function(ev){
+      if(el.dataset.dragged==="yes"){
+        ev.preventDefault();ev.stopImmediatePropagation();
+        delete el.dataset.dragged;
+      }
+    },true);
+  }
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",initDetailWhatsAppDrag,{once:true});
+  }else{initDetailWhatsAppDrag()}
+})();
+</script>
+
 </body>
 </html>
