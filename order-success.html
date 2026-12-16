@@ -65,6 +65,7 @@ body{margin:0;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;background
 .btn{appearance:none;border:0;border-radius:999px;padding:13px 22px;min-height:46px;font:700 12px 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
 .btn-primary{color:#fff;background:linear-gradient(100deg,var(--pink),#bd2d72);box-shadow:0 8px 18px #d83f8328}
 .btn-secondary{color:#b83272;background:#fff;border:1px solid #e8b4ca}
+ .btn-whatsapp{color:#fff;background:#20a45a;box-shadow:0 8px 18px #20a45a28}
 .btn:hover{transform:translateY(-2px)}
 @media(max-width:680px){.page{padding:20px 12px 36px}.success{margin-bottom:17px}.success p{font-size:12px}.receipt{padding:22px 16px;border-radius:17px}.head{flex-direction:column;gap:16px;padding-bottom:18px}.brand{gap:10px}.brand img{width:86px;max-height:65px}.brand-copy strong{font-size:14px}.doc{text-align:left;width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;gap:5px 10px}.doc h2{font-size:25px;grid-column:1/-1}.doc small{align-self:center}.doc strong{margin:0;text-align:right}.info-grid{grid-template-columns:1fr 1fr;gap:8px;padding:17px 0}.info{padding:11px}.customer{grid-template-columns:1fr;gap:8px;padding:17px 0}.product-head{grid-template-columns:minmax(0,1fr) 42px 88px;padding:0 5px 9px;font-size:9px}.product-row{grid-template-columns:minmax(0,1fr) 42px 88px;gap:7px;padding:12px 5px}.product-name{font-size:11px}.product-detail{font-size:9px}.qty,.price{font-size:10px}.bottom{grid-template-columns:1fr;gap:14px;padding-top:17px}.summary{padding:14px}.grand strong{font-size:18px}.signature{padding-top:20px}.signbox{width:190px}.signbox img{width:145px;height:82px}.actions{gap:8px;margin-top:16px}.btn{flex:1 1 145px;padding:12px 10px;font-size:11px}}
 @media(max-width:360px){.page{padding-left:8px;padding-right:8px}.receipt{padding:18px 12px}.brand img{width:72px}.brand-copy strong{font-size:12px}.product-head{grid-template-columns:minmax(0,1fr) 34px 76px}.product-row{grid-template-columns:minmax(0,1fr) 34px 76px}.product-name{font-size:10px}.price{font-size:9px}.doc h2{font-size:22px}}
@@ -133,6 +134,7 @@ body{margin:0;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;background
 
   <div class="actions">
     <button class="btn btn-primary" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+    <button class="btn btn-whatsapp" type="button" onclick="shareNotaWhatsApp()">Bagikan Nota ke WhatsApp</button>
     <button class="btn btn-secondary" type="button" onclick="window.location.href='index.html'">Kembali ke Beranda</button>
     <button class="btn btn-secondary" type="button" onclick="window.location.href='products.html'">Lanjut Belanja</button>
   </div>
@@ -177,6 +179,34 @@ body{margin:0;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;background
   const discount=Number(first(order,['discount','diskon'],0))||0;
   const total=Number(order.total)||Math.max(0,subtotal+shipping-discount);
   set('receiptSubtotal',money(subtotal));set('receiptShipping',money(shipping));set('receiptDiscount',money(discount));set('receiptTotal',money(total));
+  window.shareNotaWhatsApp=function(){
+    const lines=[
+      '*NOTA PESANAN RARA DRW SKINCARE*',
+      'Nomor Pesanan: '+orderNo,
+      'Tanggal: '+$('receiptDate').textContent,
+      'Nama: '+$('customerName').textContent,
+      'Alamat: '+$('customerAddress').textContent,
+      '',
+      '*Rincian Pesanan:*',
+      ...products.map((p,i)=>{
+        const name=first(p,['name','title','productName','nama'],'Produk DRW Skincare');
+        const price=Number(String(first(p,['price','harga'],0)).replace(/[^0-9.-]/g,''))||0;
+        const qty=Math.max(1,Number(first(p,['quantity','qty','jumlah'],1))||1);
+        return (i+1)+'. '+name+' — '+qty+' x '+money(price)+' = '+money(price*qty);
+      }),
+      '',
+      'Subtotal: '+money(subtotal),
+      'Ongkir: '+money(shipping),
+      ...(discount?['Diskon: '+money(discount)]:[]),
+      '*TOTAL: '+money(total)+'*',
+      'Pembayaran: '+$('receiptPaymentMethod').textContent,
+      'Status: '+$('receiptStatus').textContent,
+      '',
+      'Terima kasih telah berbelanja di Rara DRW Skincare.',
+      'Nota: '+window.location.href
+    ];
+    window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  };
 })();
 </script>
 </body>
