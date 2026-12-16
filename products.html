@@ -718,6 +718,66 @@ main.page{
 }
 </style>
 
+
+<style id="drw-product-action-buttons">
+/* Tombol aksi produk: minimalis, premium, dan konsisten */
+.product-actions{
+  display:grid!important;
+  grid-template-columns:.82fr 1.18fr!important;
+  gap:8px!important;
+  align-items:stretch;
+}
+.product-detail-btn,.product-cart-btn{
+  min-height:38px!important;
+  padding:8px 10px!important;
+  border-radius:11px!important;
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  font-family:"DM Sans",sans-serif!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.15px;
+  line-height:1;
+  text-decoration:none!important;
+  box-shadow:0 3px 9px rgba(91,39,65,.07);
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+.product-detail-btn{
+  border:1px solid #e8c6d6!important;
+  background:linear-gradient(145deg,#fff,#fff5f9)!important;
+  color:#a83d70!important;
+}
+.product-cart-btn{
+  border:1px solid #bd3e76!important;
+  background:linear-gradient(135deg,#d85a91,#b93670)!important;
+  color:#fff!important;
+}
+.product-detail-btn:hover,.product-cart-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 7px 15px rgba(166,55,105,.17);
+}
+.product-detail-btn:focus-visible,.product-cart-btn:focus-visible{
+  outline:3px solid rgba(216,90,145,.25);
+  outline-offset:2px;
+}
+.product-cart-btn i{font-size:11px!important}
+@media(max-width:600px){
+  .product-actions{gap:6px!important}
+  .product-detail-btn,.product-cart-btn{
+    min-height:32px!important;
+    padding:7px 6px!important;
+    border-radius:9px!important;
+    font-size:10px!important;
+  }
+  .product-cart-btn i{font-size:10px!important}
+}
+@media(max-width:360px){
+  .product-detail-btn,.product-cart-btn{font-size:9px!important}
+}
+</style>
+
 </head>
 
 <!-- =======================================================
@@ -1961,7 +2021,6 @@ document.addEventListener(
                                    class="product-detail-btn"
                                   href="product-detail.html?id=${encodeURIComponent(productId)}">
 
-                                    <i class="fa-regular fa-eye" style="transform: translateX(5px)"></i>
                                     Cek
                                 </a>
 
