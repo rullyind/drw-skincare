@@ -2302,6 +2302,11 @@ document.addEventListener(
                 }
 
 
+                window.dispatchEvent(new Event("drw:cart-updated"));
+                if (typeof window.drwUpdateFloatingCartCount === "function") {
+                    window.drwUpdateFloatingCartCount();
+                }
+
                 button.innerHTML =
                     `
                     <i class="fa-solid fa-check"></i>
@@ -2359,10 +2364,61 @@ document.addEventListener(
     <!-- Tombol bulat -->
     <span class="floating-product-circle">
         🛒
+        <span class="floating-cart-count" id="floatingCartCount" aria-live="polite">0</span>
     </span>
 
 
 </a>
+
+<script id="drw-floating-cart-counter">
+(function () {
+    const cartButton = document.querySelector(".floating-product-wrapper");
+    const countBadge = document.getElementById("floatingCartCount");
+    if (!cartButton || !countBadge) return;
+
+    function getCartCount() {
+        try {
+            const cart = JSON.parse(localStorage.getItem("drwCart") || "[]");
+            if (!Array.isArray(cart)) return 0;
+            return cart.reduce(function (total, item) {
+                return total + Math.max(0, Number(item.qty ?? item.quantity ?? 1) || 0);
+            }, 0);
+        } catch (_) { return 0; }
+    }
+
+    function updateCartCount() {
+        const count = getCartCount();
+        countBadge.textContent = count > 99 ? "99+" : String(count);
+        countBadge.hidden = count < 1;
+        cartButton.setAttribute("aria-label", "Lihat Keranjang, " + count + " produk");
+    }
+
+    window.drwUpdateFloatingCartCount = updateCartCount;
+    updateCartCount();
+    window.addEventListener("storage", function (event) {
+        if (!event.key || event.key === "drwCart") updateCartCount();
+    });
+    window.addEventListener("drw:cart-updated", updateCartCount);
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) updateCartCount();
+    });
+})();
+</script>
+
+<style id="drw-floating-cart-counter-style">
+.floating-product-circle{position:relative}
+.floating-cart-count{
+    position:absolute;top:-6px;right:-6px;z-index:5;
+    display:flex;align-items:center;justify-content:center;
+    min-width:21px;height:21px;padding:0 5px;
+    border:2px solid #fff;border-radius:999px;
+    background:#2fbd68;color:#fff;
+    font:800 10px/1 "DM Sans",Arial,sans-serif;
+    box-shadow:0 2px 8px rgba(0,0,0,.22);
+    pointer-events:none;
+}
+.floating-cart-count[hidden]{display:none!important}
+</style>
 
 <style>
 /* ================================
