@@ -9,10 +9,11 @@
  *   raradrwskincare.site/news.html*
  *   www.raradrwskincare.site/news.html*
  *
- * Human visitors are passed through to the GitHub Pages origin.
+ * Human visitors are passed through to the GitHub Pages project-site origin.
  * Social crawlers receive server-rendered Open Graph metadata.
  */
-const ORIGIN = "https://raradrwskincare.site";
+const ORIGIN = "https://rullyind.github.io";
+const BASE_PATH = "/drw-skincare";
 const BOT_UA = /WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|TelegramBot|Discordbot|Slackbot|Pinterest|SkypeUriPreview|Google-InspectionTool|Googlebot/i;
 
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => ({
@@ -21,7 +22,9 @@ const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => 
 
 function passthrough(request) {
   const source = new URL(request.url);
-  const target = new URL(source.pathname + source.search, ORIGIN);
+  // Use GitHub Pages' project URL directly so this fetch cannot re-enter
+  // the Cloudflare route on raradrwskincare.site.
+  const target = new URL(BASE_PATH + source.pathname + source.search, ORIGIN);
   return fetch(new Request(target, request));
 }
 
