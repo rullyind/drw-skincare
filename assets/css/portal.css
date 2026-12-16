@@ -160,7 +160,8 @@ body[data-admin-page="news"] #adminView > .portal-heading { display:none!importa
 .admin-menu>summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;user-select:none;padding:10px 14px;border:1px solid #edcddd;border-radius:999px;color:var(--portal-pink-dark);background:#fff;font-size:12px;font-weight:800}
 .admin-menu>summary::-webkit-details-marker{display:none}
 .admin-menu[open]>summary{background:#fff5f9;border-color:var(--portal-pink)}
-.admin-menu-panel{position:absolute;top:calc(100% + 9px);right:0;display:grid;gap:4px;min-width:255px;padding:8px;border:1px solid #f0d7e4;border-radius:16px;background:#fff;box-shadow:0 14px 35px rgba(70,30,48,.16)}
+.admin-menu-panel{position:absolute;top:calc(100% + 9px);right:0;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;gap:4px;min-width:255px;padding:8px;border:1px solid #f0d7e4;border-radius:16px;background:#fff;box-shadow:0 14px 35px rgba(70,30,48,.16)}
+.admin-menu-panel>a{display:block!important;width:100%;box-sizing:border-box}
 .admin-menu-panel a{display:block;padding:12px 13px;border-radius:10px;color:var(--portal-ink);font-size:12px;font-weight:700;text-decoration:none;white-space:normal}
 .admin-menu-panel a:hover,.admin-menu-panel a:focus-visible{color:var(--portal-pink-dark);background:#fff2f7;outline:none}
 @media(max-width:560px){.admin-menu-panel{right:0;min-width:min(270px,84vw)}}
