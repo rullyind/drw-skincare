@@ -72,47 +72,48 @@ body{margin:0;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;background
 @media print{
 @page{size:105mm 148mm;margin:5mm}
 html,body{width:100%;min-height:0;background:#fff!important;color:#171219!important}
-body{font-family:Arial,Helvetica,sans-serif;font-size:9pt;line-height:1.3}
+body{font-family:Arial,Helvetica,sans-serif;font-size:7.5pt;line-height:1.18}
 .page{width:100%;max-width:none;margin:0;padding:0}
 .success,.actions{display:none!important}
-.receipt{width:100%;border:0;box-shadow:none;border-radius:0;padding:2mm 0 0;overflow:visible}
+.receipt{width:100%;border:0;box-shadow:none;border-radius:0;padding:1mm 0 0;overflow:visible}
 .receipt:before{height:1.2mm}
 .receipt:after{font-size:13pt;color:#c77a970d;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.head{gap:2mm;padding:1mm 0 1.5mm}
-.brand-copy strong{font-size:11pt;letter-spacing:0}
-.brand-copy span{font-size:8pt;margin-top:.4mm}
-.doc h2{font-size:15pt;margin-bottom:.4mm}
-.doc small{font-size:7.5pt;letter-spacing:.3px}
-.doc strong{font-size:9.5pt;margin-top:.7mm}
-.section-title{font-size:9pt;letter-spacing:.2px;margin-bottom:.8mm;color:#74304f}
-.info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2mm;padding:1.5mm 0}
-.info{padding:1.2mm 1.8mm;border-radius:1.5mm;background:#fff}
-.info span{font-size:8pt;margin-bottom:.3mm}
-.info strong{font-size:9pt;line-height:1.3}
-.customer{grid-template-columns:1fr;gap:1mm;padding:1.5mm 0}
-.customer .info{padding:1.2mm 1.8mm}
-.products{padding:1.5mm 0}
-.product-head{grid-template-columns:minmax(0,1fr) 12mm 25mm;gap:2mm;padding:0 1mm .8mm;font-size:8pt;letter-spacing:.2px}
-.product-row{grid-template-columns:minmax(0,1fr) 12mm 25mm;gap:2mm;padding:1.4mm 1mm}
-.product-name{font-size:9pt;line-height:1.25}
-.product-detail{font-size:7.5pt;margin-top:.3mm}
-.qty,.price{font-size:8.5pt}
-.empty{font-size:8.5pt;padding:2mm 1mm}
-.bottom{grid-template-columns:1fr;gap:1.2mm;padding-top:1.5mm}
-.note{font-size:8pt;line-height:1.35}
-.summary{border-radius:2mm;padding:1.3mm 2mm;background:#fff}
-.sumline{font-size:8.5pt;padding:.5mm 0}
-.grand{font-size:9.5pt;margin-top:.4mm;padding-top:.8mm}
-.grand strong{font-size:13pt}
-.signature{padding-top:1.5mm}
+.head{gap:1mm;padding:.5mm 0 1mm}
+.brand-copy strong{font-size:9pt;letter-spacing:0}
+.brand-copy span{font-size:7pt;margin-top:.2mm}
+.doc h2{font-size:12pt;margin-bottom:.2mm}
+.doc small{font-size:6.5pt;letter-spacing:.2px}
+.doc strong{font-size:8pt;margin-top:.3mm}
+.section-title{font-size:7.5pt;letter-spacing:.1px;margin-bottom:.4mm;color:#74304f}
+.info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6mm;padding:.8mm 0}
+.info{padding:.6mm 1mm;border-radius:1mm;background:#fff}
+.info span{font-size:6.5pt;margin-bottom:.1mm}
+.info strong{font-size:7.5pt;line-height:1.15}
+.customer{grid-template-columns:1fr 1fr;gap:1mm;padding:.8mm 0}
+.customer .info{padding:.6mm 1mm}
+.products{padding:.8mm 0}
+.product-head{grid-template-columns:minmax(0,1fr) 9mm 22mm;gap:1mm;padding:0 1mm .4mm;font-size:6.5pt;letter-spacing:.1px}
+.product-row{grid-template-columns:minmax(0,1fr) 9mm 22mm;gap:1mm;padding:.65mm 1mm}
+.product-name{font-size:7.5pt;line-height:1.12}
+.product-detail{display:none}
+.qty,.price{font-size:7pt}
+.empty{font-size:7pt;padding:1mm}
+.bottom{grid-template-columns:1fr;gap:.6mm;padding-top:.8mm}
+.note{font-size:7pt;line-height:1.15}
+.summary{border-radius:1mm;padding:.6mm 1.2mm;background:#fff}
+.sumline{font-size:7pt;padding:.25mm 0}
+.grand{font-size:8pt;margin-top:.2mm;padding-top:.4mm}
+.grand strong{font-size:10pt}
+.signature{padding-top:.7mm}
 .signbox{width:48mm}
-.signbox .place{font-size:8pt}
-.signbox img{width:35mm;height:14mm;margin:0 auto}
-.signbox strong{font-size:9pt}
-.signbox span{font-size:7.5pt;margin-top:0.4mm}
-.footer{margin-top:1.2mm;padding-top:.8mm;font-size:7.5pt;line-height:1.25}
+.signbox .place{font-size:7pt}
+.signbox img{width:28mm;height:9mm;margin:0 auto}
+.signbox strong{font-size:7.5pt}
+.signbox span{font-size:6.5pt;margin-top:.2mm}
+.footer{margin-top:.6mm;padding-top:.4mm;font-size:6.5pt;line-height:1.1}
 .info,.summary{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .product-row,.info,.summary,.signature{break-inside:avoid}
+.product-row.page-two-start{break-before:page;page-break-before:always}
 }
 </style>
 </head>
@@ -211,7 +212,7 @@ body{font-family:Arial,Helvetica,sans-serif;font-size:9pt;line-height:1.3}
     const name=first(p,['name','title','productName','nama'],'Produk DRW Skincare');
     const price=Number(String(first(p,['price','harga'],0)).replace(/[^0-9.-]/g,''))||0;
     const qty=Math.max(1,Number(first(p,['quantity','qty','jumlah'],1))||1);
-    const row=document.createElement('div');row.className='product-row';
+    const row=document.createElement('div');row.className='product-row'+(products.indexOf(p)===10?' page-two-start':'');
     const info=document.createElement('div');const title=document.createElement('div');title.className='product-name';title.textContent=name;
     const detail=document.createElement('span');detail.className='product-detail';detail.textContent='Harga satuan: '+money(price);info.append(title,detail);
     const q=document.createElement('div');q.className='qty';q.textContent=qty;
