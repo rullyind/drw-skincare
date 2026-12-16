@@ -263,15 +263,20 @@
     }
 
     /* ---------------- Routing ---------------- */
+    function isAdminMember(member) {
+        return Boolean(member && String(member.role || "").trim().toLowerCase() === "admin");
+    }
+
     function render() {
         if (!window.DRW_AUTH.isLoaded()) { show("loading"); return; }
         const member = window.DRW_AUTH.getCurrentUser();
+        const isAdmin = isAdminMember(member);
         $("portalLogout").classList.toggle("hidden", !member);
-        $("adminMenuContainer")?.classList.toggle("hidden", !member || member.role !== "admin");
-        $("dashboardNavLink")?.classList.toggle("hidden", !member || member.role !== "admin");
+        $("adminMenuContainer")?.classList.toggle("hidden", !isAdmin);
+        $("dashboardNavLink")?.classList.toggle("hidden", !isAdmin);
         if (!member) { show("auth"); return; }
         const adminPage = document.body.dataset.adminPage;
-        if ((adminPage || window.location.hash === "#admin") && member.role === "admin") {
+        if ((adminPage || window.location.hash === "#admin") && isAdmin) {
             show("admin");
             if (!adminPage || adminPage === "anggota") renderAdmin();
             if (!adminPage || adminPage === "pesanan") renderAdminOrders();
