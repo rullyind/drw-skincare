@@ -340,11 +340,10 @@ document.addEventListener("DOMContentLoaded", function () {
                phone: value("#customer-phone"),
                address: value("#address"),
                city: value("#city"),
-               postal: value("#postal")
-           };
+            };
            const paymentMethod = document.querySelector('input[name="payment"]:checked')?.value || "bank";
 
-           if (!customer.name || !customer.email || !customer.phone || !customer.address || !customer.city || !customer.postal) {
+           if (!customer.name || !customer.email || !customer.phone || !customer.address || !customer.city) {
                alert("Mohon lengkapi informasi pengiriman terlebih dahulu.");
                return;
            }
