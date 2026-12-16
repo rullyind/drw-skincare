@@ -21,11 +21,7 @@
     ga.src='https://www.googletagmanager.com/gtag/js?id=G-YE3BRXYWKK';
     d.head.appendChild(ga);
 
-    var ads=d.createElement('script');
-    ads.async=true;
-    ads.crossOrigin='anonymous';
-    ads.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7748262975676486';
-    d.head.appendChild(ads);
+
   }
 
   function scheduleGoogleScripts(){
@@ -40,6 +36,9 @@
   else w.addEventListener('load',scheduleGoogleScripts,{once:true});
 })(window,document);
 </script>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7748262975676486"
+     crossorigin="anonymous"></script>
 
     <!-- Google tag configuration is queued before gtag.js loads -->
 <script>
