@@ -34,6 +34,9 @@
         tier.textContent = member.role === "admin" ? "Admin" : member.role;
         tier.className = "tier-badge " + tierClass(member.role);
 
+        const privilegeCard = $("memberPrivilegeCard");
+        if (privilegeCard) privilegeCard.classList.toggle("hidden", member.request_status !== "approved");
+        
         const visible = window.DRW_PRICE.visibleRoles();
         $("dashboardVisible").textContent = visible.join(" · ");
         $("dashboardVisibleText").textContent = window.DRW_AUTH.roleMeta(member.role).note;
