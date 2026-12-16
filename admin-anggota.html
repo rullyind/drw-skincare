@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/portal.css?v=20261217-member-list">
+    <link rel="stylesheet" href="assets/css/portal.css">
 </head>
 <body data-admin-page="anggota">
 <div class="portal-shell">
@@ -130,8 +130,8 @@
                 </div>
                 <div id="adminQueue" class="admin-queue" data-testid="admin-approval-queue"></div>
             </article>
-            <article id="allMembersCard" class="portal-card">
-                <div class="section-row" style="margin-top:0"><div><h2 id="membersHeading" data-testid="members-heading">Semua Anggota Terdaftar</h2><p class="form-subtitle">Daftar seluruh akun yang sudah mendaftar, termasuk yang masih menunggu persetujuan.</p></div></div>
+            <article class="portal-card">
+                <div class="section-row" style="margin-top:0"><div><h2 data-testid="members-heading">Semua anggota</h2></div></div>
                 <div id="adminMembers" class="admin-queue" data-testid="admin-members-list"></div>
                 <div id="adminMessage" class="message" role="status" data-testid="admin-message"></div>
             </article>
@@ -145,7 +145,7 @@
 <script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/auth-member.js"></script>
 <script src="assets/js/price-level.js"></script>
-<script src="assets/js/portal.js?v=20261217-member-list"></script>
+<script src="assets/js/portal.js?v=20261217-allmembers"></script>
 <script src="assets/js/news-admin.js"></script>
 </body>
 </html>
