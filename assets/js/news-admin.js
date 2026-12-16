@@ -2,6 +2,7 @@
 "use strict";
 const $=id=>document.getElementById(id),form=$("newsAdminForm");if(!form)return;
 let editing=null;
+const isNewsPage=()=>document.body.dataset.adminPage==="news"||location.hash==="#admin";
 const msg=(s,ok)=>{const el=$("newsAdminMessage");el.textContent=s;el.classList.toggle("success",!!ok)};
 const esc=s=>String(s??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
 const number=n=>new Intl.NumberFormat("id-ID").format(Math.max(0,Number(n)||0));
@@ -53,7 +54,7 @@ $("newsAdminList").addEventListener("click",async e=>{
 });
 $("newsCancelEdit").addEventListener("click",clearForm);
 $("newsCover").addEventListener("change",()=>{const f=$("newsCover").files[0];if(f){$("newsImagePreview").src=URL.createObjectURL(f);$("newsImagePreview").hidden=false}});
-window.addEventListener("drwAuthChanged",()=>{if(location.hash==="#admin")start()});
-window.addEventListener("hashchange",()=>{if(location.hash==="#admin")start()});
+window.addEventListener("drwAuthChanged",()=>{if(isNewsPage())start()});
+window.addEventListener("hashchange",()=>{if(isNewsPage())start()});
 window.DRW_AUTH.ready.then(()=>{if(location.hash==="#admin")start()});
 })();

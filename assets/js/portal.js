@@ -13,7 +13,7 @@
     }
 
     function show(name) {
-        Object.keys(views).forEach((key) => views[key].classList.toggle("hidden", key !== name));
+        Object.keys(views).forEach((key) => { if (views[key]) views[key].classList.toggle("hidden", key !== name); });
     }
 
     function tierClass(role) {
@@ -267,13 +267,16 @@
         if (!window.DRW_AUTH.isLoaded()) { show("loading"); return; }
         const member = window.DRW_AUTH.getCurrentUser();
         $("portalLogout").classList.toggle("hidden", !member);
-        $("adminNavLink").classList.toggle("hidden", !member || member.role !== "admin");
-        $("dashboardNavLink").classList.toggle("hidden", !member || member.role !== "admin");
+        $("adminNavLink")?.classList.toggle("hidden", !member || member.role !== "admin");
+        $("adminOrdersNavLink")?.classList.toggle("hidden", !member || member.role !== "admin");
+        $("adminNewsNavLink")?.classList.toggle("hidden", !member || member.role !== "admin");
+        $("dashboardNavLink")?.classList.toggle("hidden", !member || member.role !== "admin");
         if (!member) { show("auth"); return; }
-        if (window.location.hash === "#admin" && member.role === "admin") {
+        const adminPage = document.body.dataset.adminPage;
+        if ((adminPage || window.location.hash === "#admin") && member.role === "admin") {
             show("admin");
-            renderAdmin();
-            renderAdminOrders();
+            if (!adminPage || adminPage === "anggota") renderAdmin();
+            if (!adminPage || adminPage === "pesanan") renderAdminOrders();
             return;
         }
         show("dashboard");
