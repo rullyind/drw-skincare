@@ -200,3 +200,36 @@ body[data-admin-page="news"] #adminView > .portal-heading { display:none!importa
 /* Login view tanpa informasi hak harga khusus untuk pengunjung umum */
 .auth-layout-private{grid-template-columns:minmax(0,560px);justify-content:center}
 .auth-layout-private .auth-card{width:100%}
+
+/* Admin dropdown: stack submenu links vertically beneath the Admin label */
+.portal-nav > details.admin-menu{position:relative!important;display:block!important}
+.portal-nav > details.admin-menu > .admin-menu-panel{
+  position:absolute!important;
+  top:calc(100% + 8px)!important;
+  left:0!important;
+  right:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:5px!important;
+  min-width:270px!important;
+  padding:9px!important;
+  z-index:1000!important;
+}
+.portal-nav > details.admin-menu > .admin-menu-panel > a{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  white-space:normal!important;
+  text-align:left!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:560px){
+  .portal-nav > details.admin-menu > .admin-menu-panel{
+    left:auto!important;
+    right:0!important;
+    min-width:min(270px,84vw)!important;
+  }
+}
