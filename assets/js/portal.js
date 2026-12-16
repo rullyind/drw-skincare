@@ -155,20 +155,14 @@
                 "<button type=\"button\" data-action=\"reject\" data-id=\"" + id + "\" data-testid=\"admin-reject-btn-" + id + "\">Tolak</button></div></div>";
         }).join("") : "<p class=\"form-subtitle\" data-testid=\"admin-empty-state\">Tidak ada pengajuan baru.</p>";
 
-        const allMembersCard = $("allMembersCard");
-        if (allMembersCard) {
-            allMembersCard.style.display = "block";
-            allMembersCard.style.visibility = "visible";
-        }
-        const allUsers = Array.isArray(data.users) ? data.users : [];
-        $("adminMembers").innerHTML = allUsers.length ? allUsers.map((u) => {
+        $("adminMembers").innerHTML = data.users.map((u) => {
             const id = escapeHtml(u.user_id);
             return "<div class=\"approval-row\" data-testid=\"admin-member-row-" + id + "\"><div><strong>" + escapeHtml(u.name) + "</strong><small>" + escapeHtml(u.email) + "</small></div>" +
                 "<span class=\"tier-badge " + tierClass(u.role) + "\" data-testid=\"admin-member-role-" + id + "\">" + (u.role === "admin" ? "Admin" : escapeHtml(u.role)) + "</span>" +
                 "<small>" + (u.created_at ? "Bergabung " + new Date(u.created_at).toLocaleDateString("id-ID") : "") + "</small>" +
                 "<div class=\"approval-actions\"><select id=\"role-" + id + "\" data-testid=\"admin-role-select-" + id + "\">" + roleOptions(u.role) + "</select>" +
                 "<button type=\"button\" data-action=\"set\" data-id=\"" + id + "\" data-testid=\"admin-save-role-btn-" + id + "\">Simpan</button></div></div>";
-        }).join("") : "<p class=\"form-subtitle\">Belum ada data anggota yang dapat ditampilkan.</p>";
+        }).join("");
     }
 
     async function handleAdminClick(event) {
