@@ -276,10 +276,14 @@
         $("dashboardNavLink")?.classList.toggle("hidden", !isAdmin);
         if (!member) { show("auth"); return; }
         const adminPage = document.body.dataset.adminPage;
-        if ((adminPage || window.location.hash === "#admin") && isAdmin) {
+        const adminHash = window.location.hash.startsWith("#admin");
+        if ((adminPage || adminHash) && isAdmin) {
             show("admin");
-            if (!adminPage || adminPage === "anggota") renderAdmin();
-            if (!adminPage || adminPage === "pesanan") renderAdminOrders();
+            if (!adminPage || adminPage === "anggota" || window.location.hash === "#adminMembersCard") renderAdmin();
+            if (!adminPage || adminPage === "pesanan" || window.location.hash === "#adminOrdersCard") renderAdminOrders();
+            if (adminHash && window.location.hash !== "#admin") {
+                window.setTimeout(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+            }
             return;
         }
         show("dashboard");
