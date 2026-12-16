@@ -56,5 +56,5 @@ $("newsCancelEdit").addEventListener("click",clearForm);
 $("newsCover").addEventListener("change",()=>{const f=$("newsCover").files[0];if(f){$("newsImagePreview").src=URL.createObjectURL(f);$("newsImagePreview").hidden=false}});
 window.addEventListener("drwAuthChanged",()=>{if(isNewsPage())start()});
 window.addEventListener("hashchange",()=>{if(isNewsPage())start()});
-window.DRW_AUTH.ready.then(()=>{if(location.hash==="#admin")start()});
+window.DRW_AUTH.ready.then(()=>{if(isNewsPage())start()});
 })();
