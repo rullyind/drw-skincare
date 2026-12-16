@@ -136,7 +136,7 @@
                 <div class="section-row" style="margin-top:0"><div><h2>Kelola News & Update</h2><p>Tulis berita, unggah foto sampul, simpan sebagai draf, atau terbitkan.</p></div></div>
                 <form id="newsAdminForm" class="news-admin-form">
                     <label>Judul berita<input id="newsTitle" type="text" maxlength="180" required placeholder="Masukkan judul berita"></label>
-                    <label>Kategori<input id="newsCategory" type="text" maxlength="60" value="Berita" placeholder="Berita, Promo, Edukasi..."></label>
+                    <label>Kategori berita<select id="newsCategory" required><option value="DRW Skincare">DRW Skincare — Tentang DRW Skincare</option><option value="Nasional">Nasional</option><option value="Internasional">Internasional</option><option value="Ekonomi &amp; Bisnis">Ekonomi &amp; Bisnis</option><option value="Olahraga">Olahraga</option><option value="Teknologi">Teknologi</option><option value="Hiburan">Hiburan</option><option value="Lifestyle">Lifestyle</option><option value="Pendidikan">Pendidikan</option><option value="Otomotif">Otomotif</option></select><small>Pilih satu kategori yang paling sesuai dengan isi berita.</small></label>
                     <label>Ringkasan<textarea id="newsExcerpt" rows="2" maxlength="300" placeholder="Ringkasan singkat untuk kartu berita"></textarea></label>
                     <label>Isi berita<textarea id="newsContent" rows="8" required placeholder="Tulis berita dengan bahasa sendiri, informasi yang bermanfaat, dan konteks yang jelas..."></textarea></label>
                     <label>Tautan sumber / referensi (opsional)<input id="newsSourceUrl" type="url" maxlength="1000" placeholder="https://... (cantumkan sumber bila mengutip fakta)"></label>
