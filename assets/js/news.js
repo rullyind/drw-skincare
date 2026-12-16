@@ -6,8 +6,8 @@ const number=n=>new Intl.NumberFormat("id-ID").format(Math.max(0,Number(n)||0));
 function date(s){return s?new Date(s).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):""}
 async function registerView(db,slug,current){
  const key="drw-news-view:"+slug;
- try{if(sessionStorage.getItem(key))return current;sessionStorage.setItem(key,"1")}catch(_){}
- try{const {data,error}=await db.rpc("increment_news_view",{p_slug:slug});if(error)throw error;return Number(data)||current+1}catch(error){console.warn("Jumlah tayangan berita belum dapat diperbarui:",error);return current}
+ try{if(sessionStorage.getItem(key))return current}catch(_){}
+ try{const {data,error}=await db.rpc("increment_news_view",{p_slug:slug});if(error)throw error;try{sessionStorage.setItem(key,"1")}catch(_){}return Number(data)||current+1}catch(error){console.warn("Jumlah tayangan berita belum dapat diperbarui:",error);return current}
 }
 async function start(){
  try{
