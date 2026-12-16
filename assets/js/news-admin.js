@@ -4,12 +4,13 @@ const $=id=>document.getElementById(id),form=$("newsAdminForm");if(!form)return;
 let editing=null;
 const msg=(s,ok)=>{const el=$("newsAdminMessage");el.textContent=s;el.classList.toggle("success",!!ok)};
 const esc=s=>String(s??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
+const number=n=>new Intl.NumberFormat("id-ID").format(Math.max(0,Number(n)||0));
 function slugify(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function clearForm(){editing=null;form.reset();$("newsPublish").checked=true;$("newsSaveButton").textContent="Simpan berita";$("newsCancelEdit").hidden=true;$("newsImagePreview").hidden=true}
 async function loadNews(){
  const {data,error}=await window.DRW_SUPABASE.from("news").select("*").order("created_at",{ascending:false}).limit(100);
  if(error)throw error;
- $("newsAdminList").innerHTML=(data||[]).map(n=>'<div class="news-admin-row"><div><strong>'+esc(n.title)+'</strong><small>'+esc(n.category)+' · '+(n.is_published?"Terbit":"Draf")+'</small></div><div class="news-admin-actions"><button type="button" data-edit="'+esc(n.id)+'">Edit</button><button type="button" data-delete="'+esc(n.id)+'">Hapus</button></div></div>').join("")||'<p class="form-subtitle">Belum ada berita.</p>';
+ $("newsAdminList").innerHTML=(data||[]).map(n=>'<div class="news-admin-row"><div><strong>'+esc(n.title)+'</strong><small>'+esc(n.category)+' · '+(n.is_published?"Terbit":"Draf")+' · ◉ '+number(n.views_count)+' kali dilihat</small></div><div class="news-admin-actions"><button type="button" data-edit="'+esc(n.id)+'">Edit</button><button type="button" data-delete="'+esc(n.id)+'">Hapus</button></div></div>').join("")||'<p class="form-subtitle">Belum ada berita.</p>';
 }
 async function start(){
  await window.DRW_AUTH.ready;
