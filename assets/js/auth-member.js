@@ -151,7 +151,7 @@
     const loginButton = document.getElementById("loginButton");
     const registerButton = document.getElementById("registerButton");
     if (loginButton) {
-      loginButton.textContent = member ? "Portal Anggota" : "Login";
+      loginButton.textContent = member ? "Akun Beauty Consultan" : "Login";
       if (loginButton.tagName === "A") loginButton.href = member ? "portal.html" : "masuk.html";
       else loginButton.onclick = function () { window.location.href = member ? "portal.html" : "masuk.html"; };
     }
@@ -167,11 +167,11 @@
         link = document.createElement("a");
         link.className = "nav-icon portal-account-link";
         link.setAttribute("data-testid", "portal-nav-link");
-        link.setAttribute("aria-label", "Portal anggota");
+        link.setAttribute("aria-label", "Akun Beauty Consultan");
         container.appendChild(link);
       }
       link.href = member ? "portal.html" : "masuk.html";
-      link.title = member ? "Portal Anggota" : "Login / Daftar";
+      link.title = member ? "Akun Beauty Consultan" : "Login / Daftar";
       link.textContent = member ? "✦" : "♙";
     });
   }
