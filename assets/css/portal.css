@@ -196,3 +196,7 @@ body[data-admin-page="news"] #adminView > .portal-heading { display:none!importa
     color: #fff;
     background: var(--portal-pink);
 }
+
+/* Login view tanpa informasi hak harga khusus untuk pengunjung umum */
+.auth-layout-private{grid-template-columns:minmax(0,560px);justify-content:center}
+.auth-layout-private .auth-card{width:100%}
