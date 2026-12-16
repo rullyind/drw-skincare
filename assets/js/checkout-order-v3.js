@@ -62,14 +62,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // Jangan hentikan seluruh script ketika cart kosong.
+    // Listener PLACE ORDER tetap harus aktif agar pengguna mendapat pesan yang jelas.
     if (!cart.length) {
-
-        console.log(
-            "Tidak ada produk di cart."
-        );
-
-        return;
-
+        console.log("Tidak ada produk di cart. Tombol PLACE ORDER tetap diaktifkan untuk menampilkan pesan.");
     }
 
 
