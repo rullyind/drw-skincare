@@ -274,18 +274,31 @@
         $("portalLogout").classList.toggle("hidden", !member);
         $("adminMenuContainer")?.classList.toggle("hidden", !isAdmin);
         $("dashboardNavLink")?.classList.toggle("hidden", !isAdmin);
-        if (!member) { show("auth"); return; }
         const adminPage = document.body.dataset.adminPage;
         const adminHash = window.location.hash.startsWith("#admin");
-        if ((adminPage || adminHash) && isAdmin) {
+        if (!member) { show("auth"); return; }
+
+        // Halaman Admin terpisah: setiap halaman hanya memuat fitur miliknya.
+        if (adminPage) {
+            if (!isAdmin) { show("auth"); return; }
             show("admin");
-            if (!adminPage || adminPage === "anggota" || window.location.hash === "#adminMembersCard") renderAdmin();
-            if (!adminPage || adminPage === "pesanan" || window.location.hash === "#adminOrdersCard") renderAdminOrders();
-            if (adminHash && window.location.hash !== "#admin") {
+            if (adminPage === "anggota") renderAdmin();
+            if (adminPage === "pesanan") renderAdminOrders();
+            // admin-news.html dikelola oleh assets/js/news-admin.js.
+            return;
+        }
+
+        // Kompatibilitas tautan lama jika ada yang membuka hash Admin dari Portal.
+        if (adminHash && isAdmin) {
+            show("admin");
+            if (window.location.hash === "#adminMembersCard") renderAdmin();
+            if (window.location.hash === "#adminOrdersCard") renderAdminOrders();
+            if (window.location.hash !== "#admin") {
                 window.setTimeout(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
             }
             return;
         }
+
         show("dashboard");
         renderDashboard(member);
         renderMemberOrders();
