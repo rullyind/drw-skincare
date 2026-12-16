@@ -267,9 +267,7 @@
         if (!window.DRW_AUTH.isLoaded()) { show("loading"); return; }
         const member = window.DRW_AUTH.getCurrentUser();
         $("portalLogout").classList.toggle("hidden", !member);
-        $("adminNavLink")?.classList.toggle("hidden", !member || member.role !== "admin");
-        $("adminOrdersNavLink")?.classList.toggle("hidden", !member || member.role !== "admin");
-        $("adminNewsNavLink")?.classList.toggle("hidden", !member || member.role !== "admin");
+        $("adminMenuContainer")?.classList.toggle("hidden", !member || member.role !== "admin");
         $("dashboardNavLink")?.classList.toggle("hidden", !member || member.role !== "admin");
         if (!member) { show("auth"); return; }
         const adminPage = document.body.dataset.adminPage;
