@@ -19,8 +19,10 @@ async function loadNews(){
 async function start(){
  await window.DRW_AUTH.ready;
  const user=window.DRW_AUTH.getCurrentUser();
- if(!user||user.role!=="admin"){msg("Akses hanya untuk admin.");form.querySelectorAll("input,textarea,select,button").forEach(x=>x.disabled=true);return}
- try{await loadNews()}catch(e){msg(e.message)}
+ const role=String(user?.role||"").trim().toLowerCase();
+ if(!user||role!=="admin"){msg("Akses hanya untuk admin. Status akun saat ini: "+(user?.role||"belum login")+".");form.querySelectorAll("input,textarea,select,button").forEach(x=>x.disabled=true);$("newsAdminList").textContent="Daftar berita tidak dapat dimuat karena akun belum dikenali sebagai Admin.";return}
+ $("newsAdminList").textContent="Mengambil daftar berita dari database…";
+ try{await loadNews()}catch(e){msg("Gagal memuat daftar berita: "+(e.message||"Periksa koneksi dan izin akses Supabase."));$("newsAdminList").textContent="Berita belum dapat dimuat. Pesan kesalahan ditampilkan di atas.";console.error("DRW news admin load:",e)}
 }
 form.addEventListener("submit",async e=>{
  e.preventDefault();const button=$("newsSaveButton");button.disabled=true;msg("Menyimpan berita…");
