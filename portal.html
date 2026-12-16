@@ -25,9 +25,9 @@
             <details class="admin-menu hidden" id="adminMenuContainer">
                 <summary>Admin <span aria-hidden="true">▾</span></summary>
                 <div class="admin-menu-panel">
-                    <a href="admin-anggota.html" id="adminNavLink" data-testid="portal-admin-link">Menunggu Persetujuan &amp; Semua Anggota</a>
-                    <a href="admin-pesanan.html" id="adminOrdersNavLink">Pesanan Masuk</a>
-                    <a href="admin-news.html" id="adminNewsNavLink">Kelola News &amp; Update</a>
+                    <a href="portal.html#adminMembersCard" id="adminNavLink" data-testid="portal-admin-link">Menunggu Persetujuan &amp; Semua Anggota</a>
+                    <a href="portal.html#adminOrdersCard" id="adminOrdersNavLink">Pesanan Masuk</a>
+                    <a href="portal.html#adminNewsCard" id="adminNewsNavLink">Kelola News &amp; Update</a>
                 </div>
             </details>
             <button type="button" id="portalLogout" class="hidden" data-testid="logout-btn">Keluar</button>
@@ -127,7 +127,7 @@
                 <h1 data-testid="admin-heading">Kelola <em>posisi anggota.</em></h1>
                 <p data-testid="admin-description">Setujui pengajuan posisi atau ubah posisi anggota. Posisi menentukan harga yang bisa mereka lihat.</p>
             </div>
-            <article class="portal-card" style="margin-bottom:20px">
+            <article id="adminMembersCard" class="portal-card" style="margin-bottom:20px">
                 <div class="section-row" style="margin-top:0">
                     <div><h2 data-testid="approval-heading">Menunggu persetujuan</h2></div>
                     <button class="btn-secondary" id="refreshAdmin" style="width:auto;padding:12px 18px" type="button" data-testid="admin-refresh-btn">Refresh</button>
@@ -139,7 +139,7 @@
                 <div id="adminMembers" class="admin-queue" data-testid="admin-members-list"></div>
                 <div id="adminMessage" class="message" role="status" data-testid="admin-message"></div>
             </article>
-            <article class="portal-card news-admin-panel" style="margin-top:20px">
+            <article id="adminNewsCard" class="portal-card news-admin-panel" style="margin-top:20px">
                 <div class="section-row" style="margin-top:0"><div><h2>Kelola News & Update</h2><p>Tulis berita, unggah foto sampul, simpan sebagai draf, atau terbitkan.</p></div></div>
                 <form id="newsAdminForm" class="news-admin-form">
                     <label>Judul berita<input id="newsTitle" type="text" maxlength="180" required placeholder="Masukkan judul berita"></label>
@@ -155,7 +155,7 @@
                 </form>
                 <div id="newsStats" class="news-stats" aria-live="polite"></div><h3>Daftar berita</h3><div id="newsAdminList" class="news-admin-list">Memuat berita…</div>
             </article>
-            <article class="portal-card" style="margin-top:20px">
+            <article id="adminOrdersCard" class="portal-card" style="margin-top:20px">
                 <div class="section-row" style="margin-top:0">
                     <div><h2>Pesanan masuk</h2><p>100 pesanan terbaru dari checkout website.</p></div>
                     <button class="btn-secondary" id="refreshOrders" style="width:auto;padding:12px 18px" type="button">Refresh pesanan</button>
