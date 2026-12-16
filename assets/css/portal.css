@@ -164,3 +164,34 @@ body[data-admin-page="news"] #adminView > .portal-heading { display:none!importa
 .admin-menu-panel a{display:block;padding:12px 13px;border-radius:10px;color:var(--portal-ink);font-size:12px;font-weight:700;text-decoration:none;white-space:normal}
 .admin-menu-panel a:hover,.admin-menu-panel a:focus-visible{color:var(--portal-pink-dark);background:#fff2f7;outline:none}
 @media(max-width:560px){.admin-menu-panel{right:0;min-width:min(270px,84vw)}}
+
+
+/* Keep the Admin dropdown label aligned with the portal navigation links. */
+.portal-nav > .admin-menu {
+    display: flex;
+    align-items: center;
+    align-self: center;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+}
+.portal-nav > .admin-menu > summary {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border-color: var(--portal-line);
+    color: #684452;
+    background: rgba(255,255,255,.7);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+    transition: transform .22s ease, background .22s ease, color .22s ease;
+}
+.portal-nav > .admin-menu > summary:hover {
+    transform: translateY(-2px);
+    color: #fff;
+    background: var(--portal-pink);
+}
