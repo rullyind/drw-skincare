@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 const status=document.getElementById("newsStatus"),grid=document.getElementById("newsGrid"),article=document.getElementById("newsArticle"),filters=document.getElementById("newsCategoryFilters");
-const CATEGORIES=["Semua","DRW Skincare","Berita Olahraga","Berita Dunia"];
+const CATEGORIES=["Semua","DRW Skincare","Nasional","Internasional","Ekonomi & Bisnis","Olahraga","Teknologi","Hiburan","Lifestyle","Pendidikan","Otomotif"];
 const esc=s=>String(s??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
 const number=n=>new Intl.NumberFormat("id-ID").format(Math.max(0,Number(n)||0));
 function date(s){return s?new Date(s).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):""}
