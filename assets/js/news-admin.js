@@ -24,7 +24,7 @@ async function start(){
 form.addEventListener("submit",async e=>{
  e.preventDefault();const button=$("newsSaveButton");button.disabled=true;msg("Menyimpan berita…");
  try{
-  const db=window.DRW_SUPABASE,title=$("newsTitle").value.trim(),category=$("newsCategory").value.trim()||"Berita",file=$("newsCover").files[0];
+  const db=window.DRW_SUPABASE,title=$("newsTitle").value.trim(),category=$("newsCategory").value,file=$("newsCover").files[0];
   let cover=editing?.cover_image_url||null;
   if(file){
    if(!file.type.startsWith("image/"))throw new Error("Pilih file gambar yang valid.");
@@ -47,7 +47,7 @@ form.addEventListener("submit",async e=>{
 $("newsAdminList").addEventListener("click",async e=>{
  const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
  try{
-  if(edit){const {data,error}=await window.DRW_SUPABASE.from("news").select("*").eq("id",edit.dataset.edit).single();if(error)throw error;editing=data;$("newsTitle").value=data.title;$("newsCategory").value=data.category;$("newsExcerpt").value=data.excerpt||"";$("newsContent").value=data.content;$("newsSourceUrl").value=data.source_url||"";$("newsPublish").checked=data.is_published;$("newsSaveButton").textContent="Perbarui berita";$("newsCancelEdit").hidden=false;if(data.cover_image_url){$("newsImagePreview").src=data.cover_image_url;$("newsImagePreview").hidden=false}window.scrollTo({top:form.getBoundingClientRect().top+window.scrollY-30,behavior:"smooth"})}
+  if(edit){const {data,error}=await window.DRW_SUPABASE.from("news").select("*").eq("id",edit.dataset.edit).single();if(error)throw error;editing=data;$("newsTitle").value=data.title;$("newsCategory").value=["DRW Skincare","Berita Olahraga","Berita Dunia"].includes(data.category)?data.category:"DRW Skincare";$("newsExcerpt").value=data.excerpt||"";$("newsContent").value=data.content;$("newsSourceUrl").value=data.source_url||"";$("newsPublish").checked=data.is_published;$("newsSaveButton").textContent="Perbarui berita";$("newsCancelEdit").hidden=false;if(data.cover_image_url){$("newsImagePreview").src=data.cover_image_url;$("newsImagePreview").hidden=false}window.scrollTo({top:form.getBoundingClientRect().top+window.scrollY-30,behavior:"smooth"})}
   if(del&&confirm("Hapus berita ini? Tindakan ini tidak dapat dibatalkan.")){const {error}=await window.DRW_SUPABASE.from("news").delete().eq("id",del.dataset.delete);if(error)throw error;await loadNews();msg("Berita berhasil dihapus.",true)}
  }catch(err){msg(err.message)}
 });
