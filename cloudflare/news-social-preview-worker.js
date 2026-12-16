@@ -12,7 +12,7 @@
  * Human visitors are passed through to the GitHub Pages origin.
  * Social crawlers receive server-rendered Open Graph metadata.
  */
-const ORIGIN = "https://rullyind.github.io";
+const ORIGIN = "https://raradrwskincare.site";
 const BOT_UA = /WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|TelegramBot|Discordbot|Slackbot|Pinterest|SkypeUriPreview|Google-InspectionTool|Googlebot/i;
 
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => ({
