@@ -343,8 +343,20 @@ document.addEventListener("DOMContentLoaded", function () {
             };
            const paymentMethod = document.querySelector('input[name="payment"]:checked')?.value || "bank";
 
-           if (!customer.name || !customer.email || !customer.phone || !customer.address || !customer.city) {
-               alert("Mohon lengkapi informasi pengiriman terlebih dahulu.");
+           const missingFields = [];
+           if (!customer.name) missingFields.push("Nama lengkap");
+           if (!customer.email) missingFields.push("Email");
+           if (!customer.phone) missingFields.push("Nomor telepon");
+           if (!customer.address) missingFields.push("Alamat lengkap");
+           if (!customer.city) missingFields.push("Kota/Kabupaten");
+
+           if (missingFields.length) {
+               alert("Mohon lengkapi data berikut sebelum PLACE ORDER:\\n\\n• " + missingFields.join("\\n• "));
+               const firstMissing = !customer.name ? "#customer-name" :
+                   !customer.email ? "#customer-email" :
+                   !customer.phone ? "#customer-phone" :
+                   !customer.address ? "#address" : "#city";
+               document.querySelector(firstMissing)?.focus();
                return;
            }
            if (!Array.isArray(cart) || !cart.length) {
