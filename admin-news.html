@@ -121,25 +121,9 @@
             </article>
         </section>
 
-        <section id="adminView" class="hidden" data-testid="admin-view">
-            <div class="portal-heading">
-                <span class="portal-kicker" data-testid="admin-kicker">ADMIN CONSOLE</span>
-                <h1 data-testid="admin-heading">Admin <em>Kelola News & Update.</em></h1>
-                <p data-testid="admin-description">Kelola kelola news & update melalui halaman khusus Portal Admin DRW Skincare.</p>
-            </div>
-            <article class="portal-card" style="margin-bottom:20px">
-                <div class="section-row" style="margin-top:0">
-                    <div><h2 data-testid="approval-heading">Menunggu persetujuan</h2></div>
-                    <button class="btn-secondary" id="refreshAdmin" style="width:auto;padding:12px 18px" type="button" data-testid="admin-refresh-btn">Refresh</button>
-                </div>
-                <div id="adminQueue" class="admin-queue" data-testid="admin-approval-queue"></div>
-            </article>
-            <article class="portal-card">
-                <div class="section-row" style="margin-top:0"><div><h2 data-testid="members-heading">Semua anggota</h2></div></div>
-                <div id="adminMembers" class="admin-queue" data-testid="admin-members-list"></div>
-                <div id="adminMessage" class="message" role="status" data-testid="admin-message"></div>
-            </article>
-            <article class="portal-card news-admin-panel" style="margin-top:20px">
+        <section id="adminView" data-testid="admin-view">
+            <div class="portal-heading"><span class="portal-kicker">ADMIN CONSOLE</span><h1>Admin <em>Kelola News & Update</em></h1><p>Tulis, edit, terbitkan, dan kelola berita DRW Skincare.</p></div>
+            <article id="adminNewsCard" class="portal-card news-admin-panel" style="margin-top:20px">
                 <div class="section-row" style="margin-top:0"><div><h2>Kelola News & Update</h2><p>Tulis berita, unggah foto sampul, simpan sebagai draf, atau terbitkan.</p></div></div>
                 <form id="newsAdminForm" class="news-admin-form">
                     <label>Judul berita<input id="newsTitle" type="text" maxlength="180" required placeholder="Masukkan judul berita"></label>
@@ -155,14 +139,6 @@
                 </form>
                 <div id="newsStats" class="news-stats" aria-live="polite"></div><h3>Daftar berita</h3><div id="newsAdminList" class="news-admin-list">Memuat berita…</div>
             </article>
-            <article class="portal-card" style="margin-top:20px">
-                <div class="section-row" style="margin-top:0">
-                    <div><h2>Pesanan masuk</h2><p>100 pesanan terbaru dari checkout website.</p></div>
-                    <button class="btn-secondary" id="refreshOrders" style="width:auto;padding:12px 18px" type="button">Refresh pesanan</button>
-                </div>
-                <div id="adminOrders" class="admin-queue" aria-live="polite">Memuat pesanan…</div>
-                <div id="ordersMessage" class="message" role="status"></div>
-            </article>
         </section>
 
         <footer class="portal-footer" data-testid="portal-footer">© 2026 DRW Skincare · Portal harga anggota</footer>
@@ -173,7 +149,7 @@
 <script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/auth-member.js"></script>
 <script src="assets/js/price-level.js"></script>
-<script src="assets/js/portal.js"></script>
+<script src="assets/js/portal.js?v=20261216-adminpages1"></script>
 <script src="assets/js/news-admin.js"></script>
 </body>
 </html>
