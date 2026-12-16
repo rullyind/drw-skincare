@@ -147,7 +147,7 @@ button { cursor: pointer; }
 
 /* Dedicated Admin pages: one workspace per URL. */
 body[data-admin-page="anggota"] .news-admin-panel,
-body[data-admin-page="anggota"] #adminOrders { display:none!important; }
+body[data-admin-page="anggota"] #adminView > .portal-card:last-child { display:none!important; }
 body[data-admin-page="pesanan"] #adminView > .portal-card:not(:last-child),
 body[data-admin-page="pesanan"] #adminView > .portal-heading,
 body[data-admin-page="pesanan"] #adminView > .news-admin-panel { display:none!important; }
