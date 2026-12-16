@@ -291,7 +291,8 @@
         renderMemberOrders();
     }
 
-    $("requestForm").addEventListener("submit", async (event) => {
+    const requestForm = $("requestForm");
+    if (requestForm) requestForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         setMessage("requestMessage", "Mengirim…");
         try {
@@ -301,16 +302,16 @@
             setMessage("requestMessage", error.message);
         }
     });
-    $("portalLogout").addEventListener("click", () => window.DRW_AUTH.signOut());
+    $("portalLogout")?.addEventListener("click", () => window.DRW_AUTH.signOut());
     const refreshMemberOrdersButton = $("refreshMemberOrders");
     if (refreshMemberOrdersButton) refreshMemberOrdersButton.addEventListener("click", renderMemberOrders);
-    $("refreshAdmin").addEventListener("click", renderAdmin);
+    $("refreshAdmin")?.addEventListener("click", renderAdmin);
     const refreshOrdersButton = $("refreshOrders");
     if (refreshOrdersButton) refreshOrdersButton.addEventListener("click", renderAdminOrders);
     const adminOrdersContainer = $("adminOrders");
     if (adminOrdersContainer) adminOrdersContainer.addEventListener("click", handleOrderAction);
-    $("adminQueue").addEventListener("click", handleAdminClick);
-    $("adminMembers").addEventListener("click", handleAdminClick);
+    $("adminQueue")?.addEventListener("click", handleAdminClick);
+    $("adminMembers")?.addEventListener("click", handleAdminClick);
     window.addEventListener("drwAuthChanged", render);
     window.addEventListener("hashchange", render);
     render();
