@@ -559,6 +559,165 @@ main.page{
   .product-card,.product-card-image img,.product-cart-btn{transition:none}
 }
 </style>
+
+<style id="drw-products-elegant-layout">
+/* Tata letak katalog yang lebih rapi dan elegan */
+.products-page{
+  background:linear-gradient(180deg,#fff7fa 0,#fff 420px);
+}
+.products-hero{
+  max-width:1180px;
+  margin:22px auto 18px;
+  padding:38px 28px 34px;
+  text-align:center;
+  border:1px solid rgba(231,190,208,.55);
+  border-radius:26px;
+  background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(255,244,249,.94));
+  box-shadow:0 14px 40px rgba(111,49,78,.055);
+}
+.products-eyebrow{
+  margin:0 auto 15px;
+  padding:8px 15px;
+  background:#fff;
+  border-color:#f0d8e3;
+  letter-spacing:2px;
+}
+.products-title{
+  max-width:none;
+  margin:0 auto;
+  font-family:"Playfair Display",serif;
+  font-size:clamp(32px,4vw,49px);
+  line-height:1.14;
+  letter-spacing:-.8px;
+}
+.products-subtitle{
+  max-width:620px;
+  margin:13px auto 0;
+  font-size:14px;
+  line-height:1.75;
+}
+main.page{
+  max-width:1240px;
+  padding:0 26px;
+}
+.breadcrumb{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:0 0 18px;
+  padding:11px 15px;
+  border:1px solid #f1e4ea;
+  border-radius:12px;
+  background:rgba(255,255,255,.85);
+  color:#a18d97;
+  font-size:11px;
+}
+.breadcrumb a{
+  color:#b64a7a;
+  text-decoration:none;
+  font-weight:600;
+}
+.breadcrumb a:hover{color:#8e2d5b}
+.breadcrumb i{font-size:9px;color:#d6b8c6}
+.products-toolbar{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:15px;
+  padding:19px;
+  border:1px solid #f0e1e9;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 8px 28px rgba(91,48,67,.045);
+}
+.products-search{
+  width:min(100%,620px);
+  margin:0 auto;
+}
+.products-search input{
+  height:48px;
+  border:1px solid #ead9e2;
+  border-radius:13px;
+  background:#fffafd;
+}
+.category-filter{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  width:100%;
+  overflow:visible;
+  padding:2px 0;
+}
+.category-btn{
+  min-height:36px;
+  padding:9px 15px;
+  border:1px solid #eddee6;
+  border-radius:999px;
+  background:#fff;
+  color:#725d68;
+  font-size:11px;
+  line-height:1.2;
+  white-space:nowrap;
+  transition:all .2s ease;
+}
+.category-btn:hover,.category-btn.active{
+  border-color:#c94d83;
+  background:linear-gradient(135deg,#cf4c86,#e477a5);
+  color:#fff;
+  box-shadow:0 5px 13px rgba(201,77,131,.17);
+}
+.products-section{padding-top:25px}
+.products-info{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 2px 14px;
+}
+@media(max-width:900px){
+  .products-hero{margin:16px 18px;padding:30px 22px}
+  main.page{padding:0 18px}
+  .products-toolbar{padding:16px}
+  .category-filter{justify-content:center}
+}
+@media(max-width:600px){
+  .products-hero{
+    margin:10px 10px 14px;
+    padding:23px 16px 21px;
+    border-radius:19px;
+  }
+  .products-eyebrow{margin-bottom:11px;font-size:8px;letter-spacing:1.5px}
+  .products-title{font-size:29px;line-height:1.16}
+  .products-subtitle{margin-top:9px;font-size:11px;line-height:1.55}
+  main.page{padding:0 10px}
+  .breadcrumb{gap:7px;margin-bottom:11px;padding:9px 11px;font-size:10px}
+  .products-toolbar{
+    position:relative;
+    top:auto;
+    gap:12px;
+    padding:12px 10px;
+    border-radius:14px;
+    background:#fff;
+    backdrop-filter:none;
+  }
+  .products-search input{height:42px}
+  .category-filter{
+    justify-content:flex-start;
+    flex-wrap:wrap;
+    gap:7px;
+    overflow:visible;
+  }
+  .category-btn{
+    min-height:32px;
+    padding:7px 10px;
+    font-size:9px;
+  }
+  .products-section{padding:15px 0 40px}
+}
+</style>
+
 </head>
 
 <!-- =======================================================
