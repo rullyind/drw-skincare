@@ -5548,5 +5548,38 @@ raraWaMessage.addEventListener(
 }
 </style>
 
+
+<style id="drw-category-text-emerge">
+/* Kilau putih dan efek tulisan muncul dari bayangan */
+#kategori-produk .category-card strong{
+  color:#6f3654!important;
+  text-shadow:
+    0 1px 0 #ffffff,
+    0 2px 0 #ffffff,
+    0 3px 5px rgba(105,43,75,.24),
+    0 5px 10px rgba(105,43,75,.10)!important;
+  filter:drop-shadow(0 1px 2px rgba(255,255,255,.9))!important;
+  transform-origin:center center;
+  animation:drwCategoryTextEmerge .85s cubic-bezier(.18,.75,.25,1) both;
+}
+/* Urutan kemunculan: Serum, Paket Perawatan, lalu kategori lainnya */
+#kategori-produk .category-card:nth-child(4) strong{animation-delay:.15s}
+#kategori-produk .category-card:nth-child(8) strong{animation-delay:.65s}
+#kategori-produk .category-card:nth-child(1) strong{animation-delay:1.15s}
+#kategori-produk .category-card:nth-child(2) strong{animation-delay:1.65s}
+#kategori-produk .category-card:nth-child(3) strong{animation-delay:2.15s}
+#kategori-produk .category-card:nth-child(5) strong{animation-delay:2.65s}
+#kategori-produk .category-card:nth-child(6) strong{animation-delay:3.15s}
+#kategori-produk .category-card:nth-child(7) strong{animation-delay:3.65s}
+@keyframes drwCategoryTextEmerge{
+  0%{opacity:0;transform:translateY(12px) scale(.72);filter:blur(7px) drop-shadow(0 0 14px rgba(255,255,255,.95));text-shadow:0 0 18px rgba(255,255,255,.98),0 0 28px rgba(238,170,202,.75)}
+  55%{opacity:1;transform:translateY(-2px) scale(1.08);filter:blur(1px) drop-shadow(0 1px 3px rgba(255,255,255,.9))}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 1px 2px rgba(255,255,255,.9))}
+}
+@media(prefers-reduced-motion:reduce){
+  #kategori-produk .category-card strong{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
+</style>
+
 </body>
 </html>
