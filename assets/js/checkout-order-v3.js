@@ -2,7 +2,9 @@
    DRW SKINCARE - CHECKOUT
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
+
+    if (window.DRW_DYNAMIC_PRODUCTS_READY) await window.DRW_DYNAMIC_PRODUCTS_READY;
 
     /* =========================================
        GET CART
