@@ -5512,12 +5512,14 @@ raraWaMessage.addEventListener(
 <style id="drw-home-category-marquee">
 
 /* DRW: marquee pink dengan tulisan putih dan font tipis */
-#kategori-produk .section-heading{overflow:hidden!important}
+#kategori-produk .section-heading{overflow:visible!important}
 #kategori-produk .section-heading h1.drw-category-marquee{
-  display:block!important;width:100%!important;overflow:hidden!important;white-space:nowrap!important;
-  margin:0!important;padding:9px 0 11px!important;
+  display:block!important;position:relative!important;left:50%!important;
+  width:100vw!important;max-width:none!important;margin:0 0 0 -50vw!important;
+  box-sizing:border-box!important;overflow:hidden!important;white-space:nowrap!important;
+  padding:9px 0 11px!important;
   background:linear-gradient(100deg,#e987ad,#d96f9c,#e987ad)!important;
-  border-radius:9px!important;
+  border-radius:0!important;
   font-family:'DM Sans',Arial,sans-serif!important;
   font-size:clamp(19px,2.5vw,29px)!important;font-weight:300!important;
   letter-spacing:.35px!important;color:#fff!important;line-height:1.35!important;
