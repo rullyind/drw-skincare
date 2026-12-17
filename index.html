@@ -5480,23 +5480,33 @@ raraWaMessage.addEventListener(
   #kategori-produk .category-grid{gap:10px!important}
 }
 @media(max-width:600px){
-  #kategori-produk{padding:32px 4% 40px!important}
-  #kategori-produk .section-heading{margin-bottom:16px!important}
-  #kategori-produk .section-heading h1{font-size:22px!important}
+  #kategori-produk{padding:28px 3% 34px!important}
+  #kategori-produk .section-heading{margin-bottom:13px!important}
+  #kategori-produk .section-heading h1{font-size:21px!important}
+  /* Tampilan HP: 4 kategori per baris, total 2 baris */
   #kategori-produk .category-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;
   }
-  #kategori-produk .category-card{border-radius:9px!important;padding-bottom:9px!important}
-  #kategori-produk .category-card img{aspect-ratio:1/1!important}
-  #kategori-produk .category-icon{top:7px!important;left:7px!important;width:25px!important;height:25px!important;font-size:10px!important}
+  #kategori-produk .category-card{
+    min-width:0!important;border-radius:7px!important;padding:0 0 6px!important;
+  }
+  #kategori-produk .category-card img{
+    width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+  }
+  #kategori-produk .category-icon{display:none!important}
   #kategori-produk .category-card strong{
-    min-height:2.5em!important;padding:7px 8px 0!important;font-size:11px!important;
+    min-height:2.6em!important;padding:5px 3px 0!important;
+    font-size:9px!important;line-height:1.25!important;text-align:center!important;
   }
-  #kategori-produk .category-card small{margin:3px 8px 0!important;font-size:9px!important}
+  #kategori-produk .category-card small{
+    margin:2px 3px 0!important;font-size:7px!important;line-height:1.2!important;
+    text-align:center!important;
+  }
 }
 @media(max-width:360px){
-  #kategori-produk .category-grid{gap:7px!important}
-  #kategori-produk .category-card strong{font-size:10px!important}
+  #kategori-produk .category-grid{gap:5px!important}
+  #kategori-produk .category-card strong{font-size:8px!important}
+  #kategori-produk .category-card small{font-size:6.5px!important}
 }
 </style>
 
