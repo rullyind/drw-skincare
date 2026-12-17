@@ -395,10 +395,12 @@ body {
     border-right:1px solid rgba(255,255,255,.28);
   }
   .drw-mobile-cart i{font-size:27px}
-  .drw-mobile-buy{
+  .drw-mobile-shopee{
     background:#ee4d2d;color:#fff;font-size:14px;font-weight:700;
-    line-height:1.2;padding:8px 10px;text-align:center;
+    line-height:1.2;padding:8px 10px;text-align:center;gap:7px;
   }
+  .drw-mobile-shopee svg{width:25px;height:25px;flex:0 0 25px;fill:#fff}
+  .drw-mobile-shopee svg .shopee-cutout{fill:#ee4d2d}
 }
 @media (min-width:601px){
   .drw-mobile-buybar{display:none!important}
@@ -1051,15 +1053,20 @@ console.log("ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ PRODUCT DETAIL AKTIF:",product)
   <button class="drw-mobile-cart" id="drwMobileAddCart" type="button" aria-label="Tambah ke keranjang">
     <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
   </button>
-  <button class="drw-mobile-buy" id="drwMobileBuyNow" type="button">Beli Langsung</button>
+  <a class="drw-mobile-shopee" href="https://shopee.co.id/drwskincare.indonesia_" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi toko DRW Skincare di Shopee">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M18 20C18 12 24 7 32 7s14 5 14 13h7c2 0 4 2 4 4l-3 29c0 3-2 5-5 5H15c-3 0-5-2-5-5L7 24c0-2 2-4 4-4h7Z"/>
+      <path class="shopee-cutout" d="M22 20c0-6 4-9 10-9s10 3 10 9h-4c0-3-2-5-6-5s-6 2-6 5Z"/>
+      <path class="shopee-cutout" d="M39 31c-2-3-5-5-9-5-5 0-8 3-8 7s3 6 9 8c4 1 6 2 6 5 0 2-2 3-5 3-4 0-6-2-8-5l-4 3c3 4 7 6 12 6 6 0 10-3 10-8s-3-7-9-9c-4-1-6-2-6-4s2-3 4-3 5 2 6 4Z"/>
+    </svg>
+    <span>Shopee</span>
+  </a>
 </nav>
 
 <script>
 (function(){
  const cartBtn=document.getElementById('drwMobileAddCart');
- const buyBtn=document.getElementById('drwMobileBuyNow');
  cartBtn?.addEventListener('click',function(){document.getElementById('addToCart')?.click();});
- buyBtn?.addEventListener('click',function(){document.getElementById('buyNow')?.click();});
 })();
 </script>
 </body>
