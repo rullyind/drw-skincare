@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kelola katalog produk DRW Skincare.">
+<title>Kelola Produk | DRW Skincare Admin</title>
+<link rel="icon" href="assets/images/logo/favicondrw.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/portal.css">
+<style>
+.product-admin-panel{margin-top:20px}.product-admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product-admin-form label{display:grid;gap:7px;color:#5c4652;font-size:12px;font-weight:700}
+.product-admin-form input,.product-admin-form select,.product-admin-form textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid #eadde5;border-radius:11px;background:#fff;color:#33252d;font:inherit;font-size:13px}
+.product-admin-form textarea{min-height:100px;resize:vertical}.product-admin-form .wide{grid-column:1/-1}
+.product-admin-prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.product-admin-prices label{font-size:11px}.product-admin-prices input{font-variant-numeric:tabular-nums}
+.product-admin-preview{width:130px;height:130px;object-fit:contain;border:1px solid #f0e1e9;border-radius:13px;background:#fff8fb;padding:7px}
+.product-admin-actions{display:flex;gap:10px;flex-wrap:wrap}.product-admin-list{display:grid;gap:10px;margin-top:14px}
+.product-admin-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:13px;padding:12px;border:1px solid #f0e4eb;border-radius:13px;background:#fff}
+.product-admin-row img{width:64px;height:64px;object-fit:contain;border-radius:9px;background:#fff7fa}
+.product-admin-row strong{display:block;color:#392832;font-size:13px}.product-admin-row small{display:block;margin-top:4px;color:#927e89;font-size:11px}
+.product-admin-row-actions{display:flex;gap:7px}.product-admin-row-actions button{padding:8px 11px;border:1px solid #ead7e1;border-radius:9px;background:#fff;color:#b43d76;font-weight:700;font-size:11px}
+#productAdminMessage{grid-column:1/-1}.product-admin-note{color:#927e89;font-size:11px;line-height:1.6}
+@media(max-width:650px){.product-admin-form{grid-template-columns:1fr}.product-admin-form .wide{grid-column:auto}.product-admin-prices{grid-template-columns:repeat(2,minmax(0,1fr))}.product-admin-row{grid-template-columns:54px minmax(0,1fr)}.product-admin-row img{width:54px;height:54px}.product-admin-row-actions{grid-column:1/-1;justify-content:flex-end}}
+</style>
+</head>
+<body data-admin-page="products">
+<div class="portal-shell">
+<header class="portal-header">
+<a class="portal-brand" href="index.html"><img src="assets/images/logo/favicondrw.png" alt="Logo DRW Skincare"><span><strong>DRW SKINCARE</strong><small>ADMIN CONSOLE</small></span></a>
+<nav class="portal-nav" aria-label="Navigasi admin">
+<a href="index.html">Katalog</a><a href="products.html">Produk</a><a href="portal.html">Dashboard</a>
+<details class="admin-menu"><summary>Admin <span aria-hidden="true">▾</span></summary><div class="admin-menu-panel">
+<a href="admin-anggota.html">Menunggu Persetujuan &amp; Semua Anggota</a><a href="admin-pesanan.html">Pesanan Masuk</a><a href="admin-news.html">Kelola News &amp; Update</a><a href="admin-products.html">Kelola Produk</a>
+</div></details>
+<button type="button" id="portalLogout">Keluar</button>
+</nav>
+</header>
+<main class="portal-main">
+<section id="productAdminLoading" class="portal-card">Memeriksa akses admin…</section>
+<section id="productAdminDenied" class="portal-card hidden"><h2>Akses khusus Admin</h2><p>Silakan masuk menggunakan akun Admin DRW Skincare.</p><a class="btn-primary" href="masuk.html">Masuk</a></section>
+<section id="productAdminView" class="hidden">
+<div class="portal-heading"><span class="portal-kicker">ADMIN CONSOLE</span><h1>Kelola <em>Produk DRW Skincare</em></h1><p>Tambah produk, unggah foto, atur harga setiap tingkat member, rating, dan jumlah terjual.</p></div>
+<article class="portal-card product-admin-panel">
+<div class="section-row" style="margin-top:0"><div><h2 id="productFormHeading">Tambah Produk Baru</h2><p>Data produk akan disimpan di Supabase dan ditampilkan pada katalog.</p></div></div>
+<form id="productAdminForm" class="product-admin-form">
+<label>Nama produk<input id="productName" maxlength="180" required placeholder="Contoh: Day Cream Baru"></label>
+<label>Kategori<select id="productCategory" required><option>Perawatan Wajah</option><option>Facial Wash</option><option>Cream Siang</option><option>Cream Malam</option><option>Serum</option><option>Toner</option><option>Body Care</option><option>Make up & Riasan</option><option>Masker</option><option>Paket Perawatan</option><option>Hair Care</option><option>Supplement</option><option>Spray</option><option>Lainnya</option></select></label>
+<label class="wide">Deskripsi produk<textarea id="productDescription" maxlength="5000" placeholder="Jelaskan fungsi, manfaat, isi, dan informasi produk. Gunakan keterangan resmi produk."></textarea></label>
+<label>Label / badge (opsional)<input id="productBadge" maxlength="60" placeholder="Best Seller"></label>
+<label>Foto produk (JPG, PNG, WebP, AVIF · maks. 5 MB)<input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
+<div class="wide"><img id="productImagePreview" class="product-admin-preview" alt="Pratinjau foto produk" hidden></div>
+<div class="wide"><strong>Harga produk per tingkat member (Rp)</strong><div class="product-admin-prices" style="margin-top:10px">
+<label>Manager<input id="priceManager" type="number" min="0" step="1" required placeholder="0"></label>
+<label>Supervisor<input id="priceSupervisor" type="number" min="0" step="1" required placeholder="0"></label>
+<label>Consultant<input id="priceConsultant" type="number" min="0" step="1" required placeholder="0"></label>
+<label>Umum<input id="priceUmum" type="number" min="0" step="1" required placeholder="0"></label>
+</div></div>
+<label>Rating (0–5)<input id="productRating" type="number" min="0" max="5" step="0.1" value="0"></label>
+<label>Banyak terjual<input id="productSold" type="number" min="0" step="1" value="0"></label>
+<label class="wide">Status produk<select id="productActive"><option value="true">Tampilkan di katalog</option><option value="false">Sembunyikan dari katalog</option></select></label>
+<div class="product-admin-actions wide"><button id="productSaveButton" class="btn-primary" type="submit">Simpan Produk</button><button id="productCancelEdit" class="btn-secondary" type="button" hidden>Batalkan Edit</button></div>
+<div id="productAdminMessage" class="message" role="status"></div>
+<p class="product-admin-note wide">Catatan: jumlah terjual dapat diisi atau diperbarui admin. Harga checkout tetap divalidasi oleh Supabase berdasarkan tingkat member.</p>
+</form>
+</article>
+<article class="portal-card" style="margin-top:20px"><div class="section-row" style="margin-top:0"><div><h2>Daftar Produk</h2><p id="productAdminCount">Memuat produk…</p></div><button id="productAdminRefresh" type="button" class="btn-secondary" style="width:auto;padding:12px 16px">Refresh</button></div><div id="productAdminList" class="product-admin-list">Mengambil data…</div></article>
+</section>
+<footer class="portal-footer">© 2026 DRW Skincare · Admin Produk</footer>
+</main></div>
+<script src="assets/js/supabase-client.js"></script><script src="assets/js/auth-member.js"></script><script src="assets/js/products-admin.js?v=20261217-1"></script>
+</body></html>
