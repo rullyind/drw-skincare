@@ -4815,6 +4815,7 @@ raraWaMessage.addEventListener(
                 );
 
                 showResults("");
+        window.addEventListener("drwProductsReady", function () { showResults(searchInput.value); });
 
             }
         );
