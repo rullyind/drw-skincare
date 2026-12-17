@@ -5300,89 +5300,92 @@ raraWaMessage.addEventListener(
   background:linear-gradient(135deg,rgba(255,128,92,.86) 0%,rgba(255,96,56,.86) 52%,rgba(238,77,45,.86) 100%)!important;
 }
 
-/* DRW PREMIUM BOUTIQUE CATEGORY — stronger editorial treatment */
+/* DRW PEARL WHITE LUMINOUS CATEGORY */
 #kategori-produk{
   position:relative!important;isolation:isolate!important;overflow:hidden!important;
   padding:88px 4.5% 94px!important;
   background:
-    radial-gradient(ellipse at 8% 10%,rgba(236,196,208,.55),transparent 34%),
-    radial-gradient(ellipse at 96% 88%,rgba(202,164,112,.34),transparent 40%),
-    linear-gradient(125deg,#fffaf7 0%,#f8eee9 48%,#efe0d3 100%)!important;
+    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.98),transparent 42%),
+    radial-gradient(ellipse at 92% 88%,rgba(255,231,242,.58),transparent 42%),
+    linear-gradient(135deg,#ffffff 0%,#fffafd 48%,#f8f5ff 100%)!important;
 }
 #kategori-produk:before{
   content:"";position:absolute;inset:18px;z-index:-1;pointer-events:none;
-  border:1px solid rgba(177,137,101,.24);border-radius:34px;
+  border:1px solid rgba(224,194,211,.48);border-radius:34px;
+  box-shadow:inset 0 0 45px rgba(255,255,255,.85);
 }
 #kategori-produk .section-heading{margin:0 auto 42px!important;text-align:center!important}
 #kategori-produk .section-eyebrow{
   display:inline-flex!important;align-items:center;gap:12px!important;
-  color:#a87955!important;font-size:10px!important;font-weight:800!important;
+  color:#cf6f9b!important;font-size:10px!important;font-weight:800!important;
   letter-spacing:4px!important;margin-bottom:16px!important;
 }
 #kategori-produk .section-eyebrow:before,#kategori-produk .section-eyebrow:after{
-  content:"";display:block;width:30px;height:1px;background:linear-gradient(90deg,transparent,#b89468);
+  content:"";display:block;width:30px;height:1px;background:linear-gradient(90deg,transparent,#d9a9c2);
 }
 #kategori-produk .section-eyebrow:after{transform:rotate(180deg)}
 #kategori-produk .section-heading h1{
-  color:#38212c!important;font-family:Georgia,'Times New Roman',serif!important;
+  color:#382432!important;font-family:Georgia,'Times New Roman',serif!important;
   font-size:clamp(34px,4vw,52px)!important;font-weight:600!important;
   letter-spacing:-1.5px!important;line-height:1.12!important;
 }
 #kategori-produk .category-grid{
   width:min(1320px,100%)!important;box-sizing:border-box!important;
   padding:24px!important;gap:18px!important;
-  border:1px solid rgba(183,145,111,.48)!important;border-radius:30px!important;
-  background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(249,239,232,.78))!important;
-  box-shadow:0 28px 75px rgba(71,39,48,.12),inset 0 1px 0 #fff!important;
+  border:1px solid rgba(225,203,218,.72)!important;border-radius:30px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,250,253,.90))!important;
+  box-shadow:0 25px 70px rgba(118,75,105,.09),inset 0 1px 0 #fff, inset 0 0 35px rgba(255,255,255,.95)!important;
+  backdrop-filter:blur(16px);
 }
 #kategori-produk .category-card{
   counter-increment:category-item;position:relative!important;isolation:isolate!important;
   min-height:278px!important;padding:22px 21px 20px!important;
   display:flex!important;flex-direction:column!important;justify-content:flex-end!important;
-  overflow:hidden!important;border:1px solid rgba(185,151,126,.52)!important;
+  overflow:hidden!important;border:1px solid rgba(230,211,224,.9)!important;
   border-radius:24px!important;
-  background:linear-gradient(155deg,#fff 0%,#fffaf7 56%,#f5e9e4 100%)!important;
-  box-shadow:0 10px 26px rgba(74,43,51,.075),inset 0 1px 0 #fff!important;
+  background:
+    radial-gradient(ellipse at 50% 38%,rgba(255,255,255,1),rgba(255,255,255,.25) 55%,transparent 75%),
+    linear-gradient(150deg,#ffffff 0%,#fff 56%,#fff7fb 100%)!important;
+  box-shadow:0 9px 26px rgba(105,70,94,.07),inset 0 1px 0 #fff,inset 0 -12px 28px rgba(255,238,247,.42)!important;
   transition:transform .38s ease,box-shadow .38s ease,border-color .38s ease!important;
 }
 #kategori-produk .category-grid{counter-reset:category-item}
 #kategori-produk .category-card:before{
   content:"";position:absolute!important;z-index:-1!important;
   width:210px!important;height:210px!important;right:-82px!important;top:-90px!important;
-  border-radius:50%!important;background:radial-gradient(circle,rgba(210,174,133,.27),rgba(210,174,133,0) 70%)!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle,rgba(255,232,244,.9),rgba(255,255,255,0) 72%)!important;
 }
 #kategori-produk .category-card:after{
   content:"0" counter(category-item)!important;position:absolute!important;
-  top:19px!important;right:19px!important;color:#b89a7a!important;
+  top:19px!important;right:19px!important;color:#d6b2c6!important;
   font:italic 14px Georgia,serif!important;letter-spacing:1px!important;
 }
 #kategori-produk .category-card:hover{
-  transform:translateY(-9px)!important;border-color:#b99270!important;
-  box-shadow:0 25px 48px rgba(75,39,53,.16)!important;
+  transform:translateY(-9px)!important;border-color:#e7b9d0!important;
+  box-shadow:0 24px 48px rgba(130,78,112,.13),0 0 22px rgba(255,255,255,.95)!important;
 }
 #kategori-produk .category-card img{
   position:relative!important;z-index:1!important;
   width:165px!important;height:165px!important;max-width:100%!important;
-  object-fit:contain!important;align-self:center!important;
-  margin:0 auto 10px!important;
-  filter:drop-shadow(0 16px 14px rgba(64,37,47,.17))!important;
+  object-fit:contain!important;align-self:center!important;margin:0 auto 10px!important;
+  filter:drop-shadow(0 15px 15px rgba(77,47,67,.13))!important;
   transition:transform .45s cubic-bezier(.2,.7,.2,1)!important;
 }
 #kategori-produk .category-card:hover img{transform:translateY(-6px) scale(1.055)!important}
 #kategori-produk .category-icon{
   top:18px!important;left:18px!important;width:39px!important;height:39px!important;
   display:grid!important;place-items:center!important;border-radius:50%!important;
-  color:#a96e79!important;background:linear-gradient(145deg,#fff,#f4e2e6)!important;
-  border:1px solid rgba(183,135,133,.36)!important;
-  box-shadow:0 5px 14px rgba(95,56,66,.09)!important;
+  color:#d15f96!important;background:linear-gradient(145deg,#fff,#fff0f7)!important;
+  border:1px solid rgba(231,190,214,.72)!important;
+  box-shadow:0 5px 16px rgba(170,105,145,.10)!important;
 }
 #kategori-produk .category-card strong{
-  position:relative!important;color:#432b35!important;font-size:15px!important;
+  position:relative!important;color:#402b38!important;font-size:15px!important;
   font-weight:750!important;letter-spacing:.15px!important;
 }
 #kategori-produk .category-card small{
-  margin-top:5px!important;color:#927c7b!important;font-size:11px!important;
-  letter-spacing:.2px!important;
+  margin-top:5px!important;color:#927e8b!important;font-size:11px!important;letter-spacing:.2px!important;
 }
 @media(max-width:950px){
   #kategori-produk{padding:66px 4% 72px!important}
@@ -5397,13 +5400,8 @@ raraWaMessage.addEventListener(
   #kategori-produk .section-heading h1{font-size:31px!important;line-height:1.15!important}
   #kategori-produk .section-eyebrow{font-size:9px!important;letter-spacing:2.5px!important}
   #kategori-produk .section-eyebrow:before,#kategori-produk .section-eyebrow:after{width:19px}
-  #kategori-produk .category-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    padding:10px!important;gap:10px!important;border-radius:22px!important;
-  }
-  #kategori-produk .category-card{
-    min-height:196px!important;padding:13px 12px 14px!important;border-radius:17px!important;
-  }
+  #kategori-produk .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:10px!important;gap:10px!important;border-radius:22px!important}
+  #kategori-produk .category-card{min-height:196px!important;padding:13px 12px 14px!important;border-radius:17px!important}
   #kategori-produk .category-card img{width:112px!important;height:112px!important;margin-bottom:8px!important}
   #kategori-produk .category-icon{width:30px!important;height:30px!important;top:10px!important;left:10px!important;font-size:11px!important}
   #kategori-produk .category-card:after{top:12px!important;right:12px!important;font-size:12px!important}
