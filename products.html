@@ -1989,10 +1989,10 @@ document.addEventListener(
             const safeRating = Math.min(5, rating);
 
             return `
-                <div class="product-rating" aria-label="Rating ${safeRating.toFixed(1)} dari 5, ${reviews} ulasan">
+                <div class="product-rating" aria-label="Rating ${safeRating.toFixed(1)} dari 5, ${reviews} terjual">
                     <i class="fa-solid fa-star" aria-hidden="true"></i>
                     <strong>${safeRating.toFixed(1)}</strong>
-                    <span>${reviews.toLocaleString("id-ID")} ulasan</span>
+                    <span>${reviews.toLocaleString("id-ID")} terjual</span>
                 </div>
             `;
         }
