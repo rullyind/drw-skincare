@@ -368,6 +368,43 @@ body {
     }
 }
 </style>
+
+<style id="drw-mobile-shopee-bottom-bar">
+@media (max-width:600px){
+  body{padding-bottom:68px!important}
+  .detail-info>.action-buttons{display:none!important}
+  .rara-wa-container{display:none!important}
+  .drw-mobile-buybar{
+    position:fixed;left:0;right:0;bottom:0;z-index:1000000;
+    display:grid;grid-template-columns:1fr .72fr 1.55fr;
+    min-height:64px;background:#fff;
+    box-shadow:0 -4px 18px rgba(45,25,35,.14);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .drw-mobile-buybar a,.drw-mobile-buybar button{
+    min-width:0;border:0;border-radius:0;text-decoration:none;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;font-family:inherit;
+  }
+  .drw-mobile-wa{
+    background:#16a99b;color:#fff;font-size:13px;font-weight:700;gap:7px;
+  }
+  .drw-mobile-wa i{font-size:23px}
+  .drw-mobile-cart{
+    background:#159f94;color:#fff;border-left:1px solid rgba(255,255,255,.28);
+    border-right:1px solid rgba(255,255,255,.28);
+  }
+  .drw-mobile-cart i{font-size:27px}
+  .drw-mobile-buy{
+    background:#ee4d2d;color:#fff;font-size:14px;font-weight:700;
+    line-height:1.2;padding:8px 10px;text-align:center;
+  }
+}
+@media (min-width:601px){
+  .drw-mobile-buybar{display:none!important}
+}
+</style>
+
 </head>
 
 <!-- =======================================================
@@ -975,5 +1012,26 @@ console.log("ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¦ PRODUCT DETAIL AKTIF:",product)
 })();
 </script>
 
+
+<!-- Mobile marketplace-style fixed purchase bar -->
+<nav class="drw-mobile-buybar" aria-label="Aksi pembelian produk">
+  <a class="drw-mobile-wa" href="https://wa.me/6282381432222" target="_blank" rel="noopener noreferrer" aria-label="Hubungi melalui WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span>WhatsApp</span>
+  </a>
+  <button class="drw-mobile-cart" id="drwMobileAddCart" type="button" aria-label="Tambah ke keranjang">
+    <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
+  </button>
+  <button class="drw-mobile-buy" id="drwMobileBuyNow" type="button">Beli Langsung</button>
+</nav>
+
+<script>
+(function(){
+ const cartBtn=document.getElementById('drwMobileAddCart');
+ const buyBtn=document.getElementById('drwMobileBuyNow');
+ cartBtn?.addEventListener('click',function(){document.getElementById('addToCart')?.click();});
+ buyBtn?.addEventListener('click',function(){document.getElementById('buyNow')?.click();});
+})();
+</script>
 </body>
 </html>
