@@ -1870,6 +1870,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <script defer src="assets/js/products-data.js"></script>
 <script defer src="assets/js/supabase-client.js"></script>
+<script defer src="assets/js/dynamic-products.js?v=20261217-1"></script>
 <script defer src="assets/js/auth-member.js"></script>
 <script defer src="assets/js/price-umum-data.js"></script>
 <script defer src="assets/js/price-level.js"></script>
@@ -1878,7 +1879,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 document.addEventListener(
     "DOMContentLoaded",
-    function () {
+    async function () {
+
+        if (window.DRW_DYNAMIC_PRODUCTS_READY) await window.DRW_DYNAMIC_PRODUCTS_READY;
 
         const grid =
             document.getElementById(
