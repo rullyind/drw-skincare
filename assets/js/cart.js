@@ -15,6 +15,7 @@
 
 document.addEventListener("DOMContentLoaded", async function () {
     if (window.DRW_DYNAMIC_PRODUCTS_READY) await window.DRW_DYNAMIC_PRODUCTS_READY;
+    if (window.DRW_AUTH && window.DRW_AUTH.ready) await window.DRW_AUTH.ready;
 
     /* =========================================
        ELEMENTS
