@@ -2897,6 +2897,13 @@ body {
             </div>
 </section>
 
+<!-- DRW: tulisan berjalan tepat di bawah gambar utama -->
+<div class="drw-marquee-after-hero">
+<h1 class="drw-category-marquee" aria-label="Pesan inspiratif DRW Skincare">
+        <span>💖 Temukan Rahasia Kulit Sehat dan Terawat Bersama Rara Drw Skincare. &nbsp;&nbsp; | &nbsp;&nbsp; 💖 Waktunya Upgrade Skincare Routine Kamu! &nbsp;&nbsp; | &nbsp;&nbsp; 💖 Investasi Terbaik Adalah Merawat Kulitmu. &nbsp;&nbsp; | &nbsp;&nbsp; 💖 Yuk, Mulai Perjalanan Kulit Sehatmu Bersama Kami! &nbsp;&nbsp; | &nbsp;&nbsp;</span>
+    </h1>
+</div>
+
 <!-- =====================================================
      SEARCH
 ====================================================== -->
@@ -2965,16 +2972,8 @@ body {
     id="kategori-produk">
 
 
-<div class="section-heading">
-
-    <span class="section-eyebrow">
-        SHOP BY CATEGORY
-    </span>
-
-    <h1 class="drw-category-marquee" aria-label="Pesan inspiratif DRW Skincare">
-        <span>💖 Temukan Rahasia Kulit Sehat dan Terawat Bersama Rara Drw Skincare. &nbsp;&nbsp; | &nbsp;&nbsp; 💖 Waktunya Upgrade Skincare Routine Kamu! &nbsp;&nbsp; | &nbsp;&nbsp; 💖 Investasi Terbaik Adalah Merawat Kulitmu. &nbsp;&nbsp; | &nbsp;&nbsp; 💖 Yuk, Mulai Perjalanan Kulit Sehatmu Bersama Kami! &nbsp;&nbsp; | &nbsp;&nbsp;</span>
-    </h1>
-
+<div class="section-heading drw-category-heading">
+    <h2 class="drw-category-prompt">PILIH SESUAI KEBUTUHANMU</h2>
 </div>
 
 
@@ -5480,9 +5479,9 @@ raraWaMessage.addEventListener(
 </style>
 <style id="drw-home-category-marquee">
 
-/* DRW: marquee pink dengan tulisan putih dan font tipis */
-#kategori-produk .section-heading{overflow:visible!important}
-#kategori-produk .section-heading h1.drw-category-marquee{
+/* DRW: marquee pink tepat di bawah gambar utama, diikuti judul kategori */
+.drw-marquee-after-hero{position:relative!important;z-index:3!important;margin-top:-18px!important;overflow:visible!important}
+.drw-category-marquee{
   display:block!important;position:relative!important;left:50%!important;
   width:100vw!important;max-width:none!important;margin:0 0 0 -50vw!important;
   box-sizing:border-box!important;overflow:hidden!important;white-space:nowrap!important;
@@ -5493,9 +5492,15 @@ raraWaMessage.addEventListener(
   font-size:clamp(13px,1.5vw,18px)!important;font-weight:300!important;
   letter-spacing:.35px!important;color:#fff!important;line-height:1.35!important;
 }
-#kategori-produk .drw-category-marquee span{
+.drw-category-marquee span{
   display:inline-block!important;width:max-content!important;max-width:none!important;
   padding-left:100%!important;animation:drwCategoryMarquee 23s linear infinite!important;
+}
+.drw-category-heading{margin:17px auto 18px!important;text-align:center!important}
+.drw-category-prompt{
+  margin:0!important;font-family:'DM Sans',Arial,sans-serif!important;
+  font-size:clamp(15px,2vw,21px)!important;font-weight:600!important;
+  letter-spacing:1.2px!important;color:#553447!important;
 }
 @keyframes drwCategoryMarquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 #kategori-produk .category-card img{
@@ -5504,10 +5509,13 @@ raraWaMessage.addEventListener(
 }
 #kategori-produk .category-card strong{font-family:'DM Sans',Arial,sans-serif!important;font-weight:600!important}
 @media(max-width:600px){
-  #kategori-produk .section-heading h1.drw-category-marquee{font-size:11px!important;padding:5px 0 6px!important}
+  .drw-category-marquee{font-size:11px!important;padding:5px 0 6px!important}
+  .drw-marquee-after-hero{margin-top:-10px!important}
+  .drw-category-heading{margin:12px auto 14px!important}
+  .drw-category-prompt{font-size:14px!important;letter-spacing:.8px!important}
   #kategori-produk .category-card img{width:76%!important;margin:8% auto 0!important}
 }
-@media(prefers-reduced-motion:reduce){#kategori-produk .drw-category-marquee span{animation:none!important;padding-left:0!important;white-space:normal!important}}
+@media(prefers-reduced-motion:reduce){.drw-category-marquee span{animation:none!important;padding-left:0!important;white-space:normal!important}}
 </style>
 
 <!-- DRW: sembunyikan tombol Shopee dan keranjang melayang hanya di homepage -->
