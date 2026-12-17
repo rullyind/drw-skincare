@@ -405,6 +405,35 @@ body {
 }
 </style>
 
+
+<style id="drw-mobile-cart-toast-center">
+@media (max-width:600px){
+  #toast{
+    left:50%!important;
+    right:auto!important;
+    top:50%!important;
+    bottom:auto!important;
+    width:max-content;
+    max-width:calc(100vw - 40px);
+    padding:17px 24px!important;
+    border-radius:16px!important;
+    background:rgba(52,30,43,.94)!important;
+    color:#fff!important;
+    text-align:center!important;
+    font-size:15px!important;
+    font-weight:700!important;
+    box-shadow:0 12px 36px rgba(0,0,0,.24)!important;
+    transform:translate(-50%,-50%) scale(.92)!important;
+    opacity:0!important;
+    pointer-events:none;
+  }
+  #toast.show{
+    transform:translate(-50%,-50%) scale(1)!important;
+    opacity:1!important;
+  }
+}
+</style>
+
 </head>
 
 <!-- =======================================================
@@ -898,7 +927,7 @@ setTimeout(()=>el.classList.remove("show"),1800);
 
 $("addToCart").onclick=()=>{
 addProductToCart();
-toast("ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Produk berhasil masuk keranjang");
+toast("✓ Dimasukkan ke Keranjang");
 };
 
 $("buyNow").onclick=()=>{
