@@ -5414,13 +5414,15 @@ raraWaMessage.addEventListener(
 <script src="assets/js/home-news.js" defer></script>
 
 <style id="drw-index-category-match-products">
-/* Samakan kategori beranda dengan chip kategori di halaman Products */
+/* Kartu 8 kategori mengikuti grid marketplace di halaman Products */
 #kategori-produk{
-  padding:48px 4% 54px!important;
+  padding:48px 4% 56px!important;
   background:#fffafd!important;
 }
 #kategori-produk:before{display:none!important}
-#kategori-produk .section-heading{margin:0 auto 22px!important;text-align:left!important;max-width:1320px}
+#kategori-produk .section-heading{
+  max-width:1320px;margin:0 auto 22px!important;text-align:left!important;
+}
 #kategori-produk .section-eyebrow{display:none!important}
 #kategori-produk .section-heading h1{
   font-family:inherit!important;font-size:clamp(22px,2.5vw,30px)!important;
@@ -5428,47 +5430,72 @@ raraWaMessage.addEventListener(
 }
 #kategori-produk .category-grid{
   width:min(1320px,100%)!important;box-sizing:border-box!important;
-  display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;
-  align-items:center!important;gap:9px!important;padding:0!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;backdrop-filter:none!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:14px!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
 }
 #kategori-produk .category-card{
-  counter-increment:none!important;min-height:38px!important;height:auto!important;
-  width:auto!important;flex:0 0 auto!important;padding:9px 16px!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  border:1px solid #eddee6!important;border-radius:999px!important;
-  background:#fff!important;box-shadow:none!important;overflow:visible!important;
-  transition:all .2s ease!important;text-decoration:none!important;
+  position:relative!important;min-width:0!important;min-height:0!important;
+  padding:0 0 12px!important;display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:flex-start!important;overflow:hidden!important;
+  border:1px solid #eee7eb!important;border-radius:10px!important;background:#fff!important;
+  box-shadow:0 2px 8px rgba(45,25,35,.055)!important;
+  text-decoration:none!important;transition:box-shadow .2s ease,transform .2s ease!important;
 }
-#kategori-produk .category-card:before,
-#kategori-produk .category-card:after,
-#kategori-produk .category-card img,
-#kategori-produk .category-icon,
-#kategori-produk .category-card small{display:none!important;content:none!important}
+#kategori-produk .category-card:before{display:none!important}
+#kategori-produk .category-card:after{
+  content:""!important;position:absolute!important;inset:0 0 auto!important;
+  width:100%!important;height:100%!important;border:0!important;border-radius:0!important;
+  background:transparent!important;pointer-events:none!important;
+}
+#kategori-produk .category-card:hover{
+  transform:translateY(-2px)!important;border-color:#efd1df!important;
+  box-shadow:0 7px 18px rgba(85,40,60,.10)!important;
+}
+#kategori-produk .category-card img{
+  display:block!important;position:relative!important;z-index:0!important;
+  width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+  max-width:none!important;object-fit:contain!important;align-self:stretch!important;
+  margin:0!important;padding:0!important;background:#fff!important;
+  filter:none!important;transition:none!important;
+}
+#kategori-produk .category-icon{
+  position:absolute!important;z-index:2!important;top:9px!important;left:9px!important;
+  width:29px!important;height:29px!important;display:grid!important;place-items:center!important;
+  border-radius:50%!important;color:#d15f96!important;
+  background:rgba(255,255,255,.94)!important;border:1px solid #f1dce7!important;
+  box-shadow:0 2px 8px rgba(45,25,35,.08)!important;
+}
 #kategori-produk .category-card strong{
-  position:static!important;color:#725d68!important;font-size:11px!important;
-  line-height:1.2!important;font-weight:700!important;white-space:nowrap!important;
+  position:relative!important;z-index:1!important;display:block!important;
+  min-height:2.5em!important;margin:0!important;padding:9px 10px 0!important;
+  color:#343036!important;font-size:13px!important;font-weight:600!important;
+  line-height:1.3!important;letter-spacing:0!important;text-align:left!important;
 }
-#kategori-produk .category-card:hover,
-#kategori-produk .category-card:focus-visible{
-  transform:translateY(-1px)!important;border-color:#c94d83!important;
-  background:linear-gradient(135deg,#cf4c86,#e477a5)!important;
-  box-shadow:0 5px 13px rgba(201,77,131,.17)!important;
+#kategori-produk .category-card small{
+  display:block!important;margin:4px 10px 0!important;color:#81747b!important;
+  font-size:10px!important;line-height:1.3!important;text-align:left!important;
 }
-#kategori-produk .category-card:hover strong,
-#kategori-produk .category-card:focus-visible strong{color:#fff!important}
+@media(max-width:900px){
+  #kategori-produk .category-grid{gap:10px!important}
+}
 @media(max-width:600px){
-  #kategori-produk{padding:32px 4% 38px!important}
+  #kategori-produk{padding:32px 4% 40px!important}
   #kategori-produk .section-heading{margin-bottom:16px!important}
   #kategori-produk .section-heading h1{font-size:22px!important}
   #kategori-produk .category-grid{
-    flex-wrap:nowrap!important;justify-content:flex-start!important;
-    overflow-x:auto!important;overflow-y:hidden!important;
-    padding:2px 1px 8px!important;gap:7px!important;
-    scrollbar-width:thin!important;-webkit-overflow-scrolling:touch;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;
   }
-  #kategori-produk .category-card{min-height:36px!important;padding:8px 13px!important}
+  #kategori-produk .category-card{border-radius:9px!important;padding-bottom:9px!important}
+  #kategori-produk .category-card img{aspect-ratio:1/1!important}
+  #kategori-produk .category-icon{top:7px!important;left:7px!important;width:25px!important;height:25px!important;font-size:10px!important}
+  #kategori-produk .category-card strong{
+    min-height:2.5em!important;padding:7px 8px 0!important;font-size:11px!important;
+  }
+  #kategori-produk .category-card small{margin:3px 8px 0!important;font-size:9px!important}
+}
+@media(max-width:360px){
+  #kategori-produk .category-grid{gap:7px!important}
   #kategori-produk .category-card strong{font-size:10px!important}
 }
 </style>
