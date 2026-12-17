@@ -730,13 +730,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- Database produk memuat Cara Pakai dan Manfaat berdasarkan ID masing-masing produk. -->
 <script src="assets/js/products-data.js"></script>
 <script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/dynamic-products.js?v=20261217-1"></script>
 <script src="assets/js/auth-member.js"></script>
 <script src="assets/js/price-umum-data.js"></script>
 <script src="assets/js/price-level.js"></script>
 
 <script>
-(function(){
+(async function(){
 "use strict";
+
+if (window.DRW_DYNAMIC_PRODUCTS_READY) await window.DRW_DYNAMIC_PRODUCTS_READY;
 
 let products = [];
 if(typeof DRW_PRODUCTS !== "undefined" && Array.isArray(DRW_PRODUCTS)) products=DRW_PRODUCTS;
