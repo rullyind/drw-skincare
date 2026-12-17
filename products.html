@@ -778,6 +778,13 @@ main.page{
 }
 </style>
 
+<style id="drw-product-card-click-only-cart">
+  #productGrid .product-card{cursor:pointer}
+  #productGrid .product-card:focus-within{outline:2px solid rgba(211,91,145,.28);outline-offset:3px}
+  #productGrid .product-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+  #productGrid .product-cart-btn{width:100%!important;min-height:38px!important}
+  #productGrid .product-cart-btn:focus-visible{outline:3px solid rgba(216,90,145,.3);outline-offset:3px}
+</style>
 </head>
 
 <!-- =======================================================
@@ -2017,20 +2024,13 @@ document.addEventListener(
 
                             <div class="product-actions">
 
-                                <a
-                                   class="product-detail-btn"
-                                  href="product-detail.html?id=${encodeURIComponent(productId)}">
-
-                                    Cek
-                                </a>
-
                                 <button
                                     class="product-cart-btn"
                                     type="button"
-                                    data-product-id="${escapeHTML(productId)}">
+                                    data-product-id="${escapeHTML(productId)}"
+                                    aria-label="Tambah ${escapeHTML(product.name)} ke keranjang">
 
                                     <i class="fa-solid fa-bag-shopping"></i>
-
                                     Cart
 
                                 </button>
@@ -2330,6 +2330,23 @@ document.addEventListener(
             }
         );
 
+
+        /* =========================================
+           PRODUCT CARD CLICK — OPEN DETAIL
+        ========================================== */
+        grid.addEventListener("click", function(event) {
+            if (event.target.closest(".product-cart-btn")) return;
+            if (event.target.closest("a, button, input, select, textarea")) return;
+
+            const card = event.target.closest(".product-card");
+            if (!card) return;
+
+            const cartButton = card.querySelector(".product-cart-btn");
+            const productId = cartButton && cartButton.dataset.productId;
+            if (!productId) return;
+
+            window.location.href = "product-detail.html?id=" + encodeURIComponent(productId);
+        });
 
         /* =========================================
            START
