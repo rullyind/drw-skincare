@@ -2094,6 +2094,7 @@ document.addEventListener(
 
                     card.className =
                         "product-card";
+                    card.dataset.productId = product.id || product.slug || product.name || "";
 
 
                     const image =
@@ -2158,20 +2159,7 @@ document.addEventListener(
 
                             ${renderProductRating(product)}
 
-                            <div class="product-actions">
 
-                                <button
-                                    class="product-cart-btn"
-                                    type="button"
-                                    data-product-id="${escapeHTML(productId)}"
-                                    aria-label="Tambah ${escapeHTML(product.name)} ke keranjang">
-
-                                    <i class="fa-solid fa-plus"></i>
-                                    Cart
-
-                                </button>
-
-                            </div>
 
                         </div>
 
@@ -2472,14 +2460,12 @@ document.addEventListener(
            PRODUCT CARD CLICK — OPEN DETAIL
         ========================================== */
         grid.addEventListener("click", function(event) {
-            if (event.target.closest(".product-cart-btn")) return;
             if (event.target.closest("a, button, input, select, textarea")) return;
 
             const card = event.target.closest(".product-card");
             if (!card) return;
 
-            const cartButton = card.querySelector(".product-cart-btn");
-            const productId = cartButton && cartButton.dataset.productId;
+            const productId = card.dataset.productId;
             if (!productId) return;
 
             window.location.href = "product-detail.html?id=" + encodeURIComponent(productId);
