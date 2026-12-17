@@ -2697,9 +2697,9 @@
   .nav-menu{display:none!important}
 }
 @media(max-width:600px){
-  .top-bar{min-height:42px!important;height:auto!important;padding:6px 12px!important;gap:8px!important;font-size:8px!important;align-items:center!important;box-sizing:border-box!important}
-  .top-bar-left{gap:7px!important;position:relative!important;top:3px!important;line-height:1.4!important;white-space:nowrap!important}
-  .top-bar-right{gap:7px!important;align-items:center!important}
+  .top-bar{min-height:42px!important;height:auto!important;padding:6px 12px!important;gap:8px!important;font-size:8px!important;align-items:center!important;justify-content:space-between!important;flex-direction:row!important;box-sizing:border-box!important}
+  .top-bar-left{display:flex!important;gap:7px!important;position:static!important;line-height:1.4!important;white-space:nowrap!important}
+  .top-bar-right{display:flex!important;gap:7px!important;align-items:center!important;white-space:nowrap!important}
   .top-bar .auth-link{font-size:8px!important}
   .main-navbar{min-height:66px!important;padding:0 15px!important;gap:10px!important}
   .brand-logo img{width:128px!important;max-width:48vw!important;max-height:48px!important}
@@ -2733,8 +2733,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="masuk.html" class="auth-link login-link" id="loginButton">LOGIN</a>
         <span class="top-divider">|</span>
         <a href="daftar.html" class="auth-link register-link" id="registerButton">DAFTAR</a>
-        <span class="top-divider">|</span>
-        <span>Indonesia</span>
     </div>
 </div>
 
