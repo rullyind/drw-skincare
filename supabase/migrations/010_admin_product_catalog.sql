@@ -60,3 +60,35 @@ with check (bucket_id='product-images' and public.drw_current_role()='admin');
 drop policy if exists "Admins delete DRW product images" on storage.objects;
 create policy "Admins delete DRW product images" on storage.objects
 for delete to authenticated using (bucket_id='product-images' and public.drw_current_role()='admin');
+
+
+-- Count a new product's completed/paid sales once, without changing legacy products.
+alter table public.orders add column if not exists products_sales_counted_at timestamptz;
+create or replace function public.drw_count_product_sales()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.products_sales_counted_at is null
+     and (new.status = 'completed' or coalesce(new.payment_status, '') = 'paid') then
+    update public.products p
+       set sold_count = p.sold_count + sales.quantity,
+           updated_at = now()
+      from (
+        select product_id, sum(quantity)::integer as quantity
+          from public.order_items
+         where order_id = new.id
+         group by product_id
+      ) sales
+     where p.id = sales.product_id;
+    new.products_sales_counted_at := now();
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists drw_count_product_sales_on_order on public.orders;
+create trigger drw_count_product_sales_on_order
+before update of status, payment_status on public.orders
+for each row execute function public.drw_count_product_sales();
