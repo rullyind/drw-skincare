@@ -339,6 +339,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                phone: value("#customer-phone"),
                address: value("#address"),
                city: value("#city"),
+               shipping_payment_method: document.querySelector('input[name="shipping-payment"]:checked')?.value || "prepaid"
             };
            const paymentMethod = document.querySelector('input[name="payment"]:checked')?.value || "bank";
 
