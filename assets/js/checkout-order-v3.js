@@ -395,6 +395,13 @@ document.addEventListener("DOMContentLoaded", async function () {
                    shipping: Number(data.shipping_cost),
                    total: Number(data.total),
                    paymentMethod,
+                   paymentMethodLabel: ({
+                       bank: "Transfer Bank",
+                       cod: "Bayar di Tempat (COD)",
+                       ewallet: "E-Wallet"
+                   }[paymentMethod] || paymentMethod) +
+                   (customer.shipping_payment_method === "cod" ? " • Ongkir dibayar di tempat (COD)" : " • Ongkir dibayar bersama pesanan"),
+                   shippingPaymentMethod: customer.shipping_payment_method,
                    status: data.status,
                    createdAt: new Date().toISOString()
                };
