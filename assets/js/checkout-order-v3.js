@@ -310,12 +310,18 @@ document.addEventListener("DOMContentLoaded", async function () {
            shippingRow.appendChild(shippingElement);
        }
        const shipping = getShippingCost();
+       const shippingIsCod = document.querySelector('input[name="shipping-payment"]:checked')?.value === "cod";
+       const shippingLabel = shippingRow ? shippingRow.querySelector("span") : null;
+       if (shippingLabel) shippingLabel.textContent = shippingIsCod ? "Ongkir (dibayar ke kurir)" : "Ongkir";
        if (shippingElement) shippingElement.textContent = formatRupiah(shipping);
-       if (totalElement) totalElement.textContent = formatRupiah(subtotal + shipping);
+       if (totalElement) totalElement.textContent = formatRupiah(subtotal + (shippingIsCod ? 0 : shipping));
    }
 
    const citySelect = document.querySelector("#city");
    if (citySelect) citySelect.addEventListener("change", refreshShippingDisplay);
+   document.querySelectorAll('input[name="shipping-payment"]').forEach((input) => {
+       input.addEventListener("change", refreshShippingDisplay);
+   });
    refreshShippingDisplay();
 
    function waitForSupabase() {
