@@ -3836,3 +3836,125 @@ body::after {
 
 }
  
+
+
+/* =========================================================
+   DRW CRYSTAL GLASS LUXURY — PEARL WHITE FINISH
+   Polesan putih kristal, kaca bening, dan kilau lembut.
+   ========================================================= */
+:root {
+    --crystal-white: #fffefe;
+    --crystal-pearl: #fff9fd;
+    --crystal-edge: rgba(255,255,255,.94);
+    --crystal-line: rgba(226,160,190,.25);
+    --crystal-shadow: 0 16px 42px rgba(151,83,116,.10), 0 3px 12px rgba(255,255,255,.92) inset;
+}
+
+body {
+    background-color: #fffafd !important;
+    background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 38%),
+        radial-gradient(ellipse at 88% 14%, rgba(255,225,239,.62) 0%, rgba(255,225,239,0) 34%),
+        radial-gradient(ellipse at 50% 78%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 46%),
+        linear-gradient(135deg, #fff 0%, #fff9fd 34%, #fff 66%, #fff5fa 100%) !important;
+    background-attachment: fixed !important;
+}
+
+.navbar,
+.mobile-navigation {
+    background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,250,253,.78), rgba(255,255,255,.91)) !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    box-shadow: 0 8px 30px rgba(174,105,137,.08), 0 1px 0 rgba(255,255,255,.98) inset, 0 -1px 0 rgba(232,190,210,.16) inset !important;
+    backdrop-filter: blur(24px) saturate(155%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
+}
+
+.category-card,
+.product-card,
+.news-card,
+.feature-card,
+.benefit-card,
+.testimonial-card,
+.about-card,
+.stat-card,
+.value-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(255,255,255,.98) 0%, rgba(255,252,254,.90) 48%, rgba(255,246,251,.94) 100%) !important;
+    border: 1px solid var(--crystal-edge) !important;
+    outline: 1px solid var(--crystal-line);
+    box-shadow: var(--crystal-shadow), 0 12px 30px rgba(197,128,158,.07) !important;
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+}
+
+.category-card::before,
+.product-card::before,
+.news-card::before,
+.feature-card::before,
+.benefit-card::before,
+.testimonial-card::before,
+.about-card::before,
+.stat-card::before,
+.value-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 42%;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.76), rgba(255,255,255,0));
+    opacity: .72;
+    z-index: 0;
+}
+
+.category-card > *,
+.product-card > *,
+.news-card > *,
+.feature-card > *,
+.benefit-card > *,
+.testimonial-card > *,
+.about-card > *,
+.stat-card > *,
+.value-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.icon-btn,
+.search-box,
+input,
+select,
+textarea {
+    border-color: rgba(226,160,190,.25);
+}
+
+.icon-btn {
+    background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,247,251,.86));
+    box-shadow: 0 4px 14px rgba(164,103,132,.09), 0 1px 0 #fff inset;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .category-card,
+    .product-card,
+    .news-card,
+    .feature-card,
+    .benefit-card,
+    .testimonial-card,
+    .about-card,
+    .stat-card,
+    .value-card {
+        transition: box-shadow .35s ease, transform .35s ease, border-color .35s ease;
+    }
+
+    .category-card:hover,
+    .product-card:hover,
+    .news-card:hover,
+    .feature-card:hover,
+    .benefit-card:hover,
+    .testimonial-card:hover,
+    .about-card:hover,
+    .stat-card:hover,
+    .value-card:hover {
+        box-shadow: 0 20px 48px rgba(197,96,143,.15), 0 2px 0 rgba(255,255,255,.98) inset !important;
+    }
+}
