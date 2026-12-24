@@ -201,7 +201,8 @@ body[data-admin-page="news"] #adminView > .portal-heading { display:none!importa
 .auth-layout-private .auth-card{width:100%}
 
 /* Admin dropdown: stack submenu links vertically beneath the Admin label */
-.portal-nav > details.admin-menu{position:relative!important;display:block!important}
+.portal-nav > details.admin-menu:not(.hidden){position:relative!important;display:block!important}
+.portal-nav > details.admin-menu.hidden{display:none!important}
 .portal-nav > details.admin-menu > .admin-menu-panel{
   position:absolute!important;
   top:calc(100% + 8px)!important;
